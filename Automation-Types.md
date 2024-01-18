@@ -1,0 +1,21 @@
+Currently, there are 2 main automation types:
+# 1. `IAutomation`
+This is the primary interface used to trigger all calls into your automations. It exposes 3 members.
+```
+public interface IAutomation
+{
+    virtual EventTiming EventTimings { get => EventTiming.PostStartup; }
+    IEnumerable<string> TriggerEntityIds();
+    Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken);
+}
+```
+
+You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an `IAutomationRegistry`. Please see the topic on the right of this page for more information.
+## `EventTimings`
+By default, this is set to `EventTiming.PostStartup`. This means that when your application starts, your automation will not handle any state changes from before application startup. Internally, HaKafkaNet reviews all messages to ensure the latest state changes are reflected in the cache. You can also get access to these messages by implementing the `EventTimings` property in your automation. 
+
+The `EventTiming` enumeration has several values for you to choose from. The most common value aside from `PostStartup` that you may use is `PreStartupPostLastCached`. This means that if event was not previously put into the cache, and it happened before your application started, the state change will be sent to your automation. In other words, if it was not previously handled by the famework, you will be notified. This could be beneficial for scenarios where you need to capture every envent. For example, if you have an automation that runs at sunset, and your application was down at sunset, upon restart, you can handle that event.
+## `TriggerEntityIds`
+All state changes for all entities with an ID that matches any of the ID's returned by this method will cause the `Execute` method of your automation to run, assuming the event timing matches as described above. This method will be called one time for each automation at start up.
+## `Execute`
+Finally, assuming the above conditions are true, the `Execute` method will be called with a `HaEntityStateChange` model and a `CancelationToken`. The state change object has 3 properties: `EntityId`, `Old`, and `New`. The Old and New properties represent the state of an entity at different points in time. The `New` property will always represent the current message being handled by the framework, and the `Old` will always represent what was previously stored in the cache. 
