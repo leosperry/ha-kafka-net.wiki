@@ -1,9 +1,9 @@
 This is a more detailed set of instructions than is found on the main `readme`
 ## 1. Set up infrastructure
 * Set up Kafka and optionally a distributed cache.
+  - If you have your own Kafka instance and Redis, you can skip this step
   - In the infrastructure folder you will find a `docker-compose.yml` file to help you.
     - To use this file, you will need to edit the values for the external listner of `KAFKA_CFG_ADVERTISED_LISTENERS` and persistent storage.
-  - If you have your own Kafka instance and Redis, you can skip this step
 * Create 2 Topics in Kafka
   - If you used the above mentioned `docker-compose.yml`, you will have a Kafka-UI instance exposed on port `8080`
   - The first topic is where Home Assistant will deposit messages for all state changes. 
