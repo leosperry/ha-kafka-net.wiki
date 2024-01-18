@@ -30,6 +30,7 @@ public interface IConditionalAutomation
 }
 ```
 At the moment `IConditionalAutomation` does not handle pre-startup events. The `TriggerEntityIds()` method behaves exactly like in `IAutomation`. You interpret this interface as follows : 
+
 If conditions continue to be X for Y amount of time, execute Z.
 ## `ContinuesToBeTrue`
 Internally, HaKafkaNet wraps your `IConditionalAutomation` as an `IAutomation`. Whereas in the `IAutomation`, the `Execute` method was called for all state changes, in the `IConditionalAutomation` the `ContinuesToBeTrue` method is called. If the method ever returns false, the delayed execution is canceled.
