@@ -19,3 +19,14 @@ The `EventTiming` enumeration has several values for you to choose from. The mos
 All state changes for all entities with an ID that matches any of the ID's returned by this method will cause the `Execute` method of your automation to run, assuming the event timing matches as described above. This method will be called one time for each automation at start up.
 ## `Execute`
 Finally, assuming the above conditions are true, the `Execute` method will be called with a `HaEntityStateChange` model and a `CancelationToken`. The state change object has 3 properties: `EntityId`, `Old`, and `New`. The Old and New properties represent the state of an entity at different points in time. The `New` property will always represent the current message being handled by the framework, and the `Old` will always represent what was previously stored in the cache. 
+# 2. `IConditionalAutomation`
+The conditional automation is intended to ensure a state remains constant for a duration of time before it is executed. The same rules for discovery at start up apply to `IConditionalAutomation` as do `IAutomation`. In other words, if you want to contruct multiple instances, you should decorate with the `ExcludeFromDiscoveryAttribute`. The interface exposes 4 members:
+```
+public interface IConditionalAutomation
+{
+    IEnumerable<string> TriggerEntityIds();
+    TimeSpan For{ get; }
+    Task<bool> ContinuesToBeTrue(HaEntityStateChange haEntityStateChange, CancellationToken cancellationToken);
+    Task Execute(CancellationToken cancellationToken);
+}
+```
