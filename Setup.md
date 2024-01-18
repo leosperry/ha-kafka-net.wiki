@@ -23,7 +23,7 @@ This is a more detailed set of instructions than is found on the main `readme`
   - Other common domains include `binary_sensor` for motion detectors and `sensor` for other sensors. You might also want to add other helper domains, usually prefixed with `input_*`
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
-## 2. Set up your dev environment.
+## 2. Choose a set-up for your dev environment.
 You have 3 options for this:
 * Clone this repository and use the example app. This is not the recommended approach.
 * Create your own repository and add this repository as a submodule. This will allow you to get all the latest changes but could come with some instability. This is how I have my environment set up while I actively add features to HaKafkaNet
@@ -31,7 +31,7 @@ You have 3 options for this:
   - `dotnet new web -o <your output directory>`
   - `cd <your output directory>`
   - `dotnet add package HaKafkaNet` 
-## 2.1 Configure your environment
+## 3 Configure your environment
 * Regardless of the set-up option you have selected, the following are required
   - appsettings.json
     - copy from the `example/HaKafkaNet.ExampleApp` directory and modify appropriately
