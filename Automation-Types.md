@@ -25,8 +25,16 @@ The conditional automation is intended to ensure a state remains constant for a 
 public interface IConditionalAutomation
 {
     IEnumerable<string> TriggerEntityIds();
-    TimeSpan For{ get; }
     Task<bool> ContinuesToBeTrue(HaEntityStateChange haEntityStateChange, CancellationToken cancellationToken);
+    TimeSpan For{ get; }
     Task Execute(CancellationToken cancellationToken);
 }
 ```
+At the moment `IConditionalAutomation` does not handle pre-startup events. The `TriggerEntityIds()` method behaves exactly like in `IAutomation`. You interpret this interface as follows : If conditions continue to be X for Y amount of time, execute Z.
+## `ContinuesToBeTrue`
+Internally, HaKafkaNet wraps your `IConditionalAutomation` as an `IAutomation`. Whereas in the `IAutomation`, the `Execute` method was called for all state changes, in the `IConditionalAutomation` the `ContinuesToBeTrue` method is called. If the method ever returns false, the delayed execution is canceled.
+## `For`
+This represents the amount of time to delay execution after the first time that `ContinuesToBeTrue` does return true.
+## 'Execute`
+When the `Execute` method is called, it happens at some amount of time after a state change occurred and there could have been multiple state changes during that time. Therefore, there is no single state change that relates to the execution and no `HaEntityStateChange` object is passed in. After this method executes, your automation will be in a state as if `ContinuesToBeTrue` had returned false. This means that as long as the condition remains true your automation could execute on an interval of the `For` time plus the time between state changes. If you do not want this behavior, it is recommended to internally track when execute was called to have subsequent calls to `ContinuesToBeTrue` return false until some other condition occurs. 
+
