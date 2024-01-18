@@ -1,4 +1,3 @@
-# Setup instructions
 This is a more detailed set of instructions than is found on the main `readme`
 ## 1. Set up infrastructure
 * Set up Kafka and optionally a distributed cache.
