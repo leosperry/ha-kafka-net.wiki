@@ -16,6 +16,9 @@ You can add as many implementations of `IAutomation` as you need. All of them wi
 By default, this is set to `EventTiming.PostStartup`. This means that when your application starts, your automation will not handle any state changes from before application startup. Internally, HaKafkaNet reviews all messages to ensure the latest state changes are reflected in the cache. You can also get access to these messages by implementing the `EventTimings` property in your automation. 
 
 The `EventTiming` enumeration has several values for you to choose from. The most common value aside from `PostStartup` that you may use is `PreStartupPostLastCached`. This means that if event was not previously put into the cache, and it happened before your application started, the state change will be sent to your automation. In other words, if it was not previously handled by the famework, you will be notified. This could be beneficial for scenarios where you need to capture every envent. For example, if you have an automation that runs at sunset, and your application was down at sunset, upon restart, you can handle that event.
+
+See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/AutomationWithPreStartup.cs) for an example of how to consume pre-startup events.
+
 ## `TriggerEntityIds`
 All state changes for all entities with an ID that matches any of the ID's returned by this method will cause the `Execute` method of your automation to run, assuming the event timing matches as described above. This method will be called one time for each automation at start up.
 ## `Execute`
@@ -41,3 +44,4 @@ This represents the amount of time to delay execution after the first time that 
 ## `Execute`
 When the `Execute` method is called, it happens at some amount of time after a state change occurred and there could have been multiple state changes during that time. Therefore, there is no single state change that relates to the execution and no `HaEntityStateChange` object is passed in. After this method executes, your automation will be in a state as if `ContinuesToBeTrue` had returned false. This means that as long as the condition remains true your automation could execute on an interval of the `For` time plus the time between state changes. If you do not want this behavior, it is recommended to internally track when `Execute` was called to have subsequent calls to `ContinuesToBeTrue` return false until some other condition occurs. (e.g. Motion was detected again or a light turned on)
 
+See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ConditionalAutomationExample.cs) for an example of using `IConditionalAutomation`
