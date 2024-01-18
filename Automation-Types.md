@@ -9,7 +9,6 @@ public interface IAutomation
     Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken);
 }
 ```
-
 You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an `IAutomationRegistry`. Please see the topic on the right of this page for more information.
 ## `EventTimings`
 By default, this is set to `EventTiming.PostStartup`. This means that when your application starts, your automation will not handle any state changes from before application startup. Internally, HaKafkaNet reviews all messages to ensure the latest state changes are reflected in the cache. You can also get access to these messages by implementing the `EventTimings` property in your automation. 
@@ -30,7 +29,8 @@ public interface IConditionalAutomation
     Task Execute(CancellationToken cancellationToken);
 }
 ```
-At the moment `IConditionalAutomation` does not handle pre-startup events. The `TriggerEntityIds()` method behaves exactly like in `IAutomation`. You interpret this interface as follows : If conditions continue to be X for Y amount of time, execute Z.
+At the moment `IConditionalAutomation` does not handle pre-startup events. The `TriggerEntityIds()` method behaves exactly like in `IAutomation`. You interpret this interface as follows : 
+If conditions continue to be X for Y amount of time, execute Z.
 ## `ContinuesToBeTrue`
 Internally, HaKafkaNet wraps your `IConditionalAutomation` as an `IAutomation`. Whereas in the `IAutomation`, the `Execute` method was called for all state changes, in the `IConditionalAutomation` the `ContinuesToBeTrue` method is called. If the method ever returns false, the delayed execution is canceled.
 ## `For`
