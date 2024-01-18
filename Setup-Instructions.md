@@ -65,4 +65,10 @@ app.MapGet("/", () => "HaKafkaNet is running");
 
 app.Run();
 ```
+## 4. Run your application
+* HaKafkaNet uses Kafkaflow and exposes the admin functionality from Kafkaflow.
+* View your consumers by opening `<your app url>/kafkaflow`
+* You should see 2 consumers running for the 2 topics you set up earlier.
+## 5. Create your automations
+* Please see other topics on the right side of this page
 
