@@ -35,6 +35,7 @@ You have 3 options for this:
 * Regardless of the set-up option you have selected, the following are required
   - appsettings.json
     - copy from the `example/HaKafkaNet.ExampleApp` directory and modify appropriately
+    - You will need a long lived access token for Home Assistant, which you can get from Home Assitant UI or follow directions here: [Long Lived Access Tokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) 
   - Provide an implementation of `IDistributedCache`
     - The example code uses Redis
 * Here is an example of what your `program.cs` might look like:
