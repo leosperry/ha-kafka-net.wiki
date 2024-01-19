@@ -2,6 +2,8 @@ There are two ways of creating automations. You can either use the `IAutomationR
 
 Use the `IAutomationRegistry` if you want to reuse automations for multiple places in your home. For example, you could write one automation to turn on lights when motion is detected or off when no motion is detected and reuse those automations for multiple sensors/lights.
 
+See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/AutomationRegistry.cs) for an example of setting up a registry
+
 # `IAutomationRegistry` interface
 The `IAutomationRegistry` has two methods.
 ```
