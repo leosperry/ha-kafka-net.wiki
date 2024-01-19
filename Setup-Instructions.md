@@ -30,6 +30,7 @@ You have 3 options for this:
   - `dotnet new web -o <your output directory>`
   - `cd <your output directory>`
   - `dotnet add package HaKafkaNet` 
+  - `dotnet add package Microsoft.Extensions.Caching.StackExchangeRedis` (or a distributed cache of your choosing)
 ## 3 Configure your environment
 * Regardless of the set-up option you have selected, the following are required
   - appsettings.json
