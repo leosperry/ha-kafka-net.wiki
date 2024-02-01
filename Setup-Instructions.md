@@ -62,14 +62,16 @@ var app = builder.Build();
 
 await app.StartHaKafkaNet(config);
 
-app.MapGet("/", () => "HaKafkaNet is running");
+app.MapGet("/", () => Results.Redirect("dashboard.html"));
 
 app.Run();
 ```
 ## 4. Run your application
-* HaKafkaNet uses Kafkaflow and exposes the admin functionality from Kafkaflow.
-* View your consumers by opening `<your app url>/kafkaflow`
-* You should see 2 consumers running for the 2 topics you set up earlier.
+* If you set up with the `program.cs` above, you will be presented with the dashboard, or you can navigate to `/dashboard.html`
+* HaKafkaNet uses Kafkaflow and exposes the admin functionality from Kafkaflow. 
+  - You can view it by clicking the link in the upper right corner of the UI.
+  - You should see 2 consumers running for the 2 topics you set up earlier.
+
 ## 5. Create your automations
 * Please see other topics [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) and [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) or browse the topics on the right side of this page.
 
