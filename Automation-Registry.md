@@ -41,9 +41,39 @@ You can see an example of how to use them [here](https://github.com/leosperry/ha
 You could also write extension methods of the Automation Factory and call them in your registry. The interface includes a reference to `IHaServices` for your convenience.
 
 # `IAutomationBuilder` interface
-The automation builder allow for quickly creating automations using a fluent syntax.
+The automation builder allow for quickly creating automations using a fluent syntax. It has 4 methods for creating automations.
 
-[documentation in progress]
+```
+public interface IAutomationBuilder
+{
+    SimpleAutomationBuildingInfo CreateSimple(bool enabledAtStartup = true);
+    SimpleAutomationWithServicesBuildingInfo CreateSimpleWithServices(bool enabledAtStartup = true);
+    ConditionalAutomationBuildingInfo CreateConditional(bool enabledAtStartup = true);
+    ConditionalAutomationWithServicesBuildingInfo CreateConditionalWithServices(bool enabledAtStartup = true);
+}
 
+```
+Two are for creating simple `IAutomation` and two are for creating `IConditionalAutomation`. Those types are described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types). For each type there two methods: 1 with services and 1 without. The difference being that you can choose to have the `IHaServices` injected into the call back methods or not. If you inject the `IHaServices` or other interfaces into your registry yourself, you can call the methods without services injected. It's a subtle difference, but it may make your code more readable.
+
+Each of these methods will return some version of a `AutomationBuildingInfo` object, which in turn has extension methods for setting up the automation. Depending on the method you call, you will have different options for setting up the automation. 
+
+Many of the extension methods are completely optional for setting up things like meta data to display on your dashboard. These methods will have defaults. For example, if you omit the `WithName` method, it will default to the type name of the automation.
+
+Some methods are required. For simple automations, you must call `WithExecution`. For conditional automations, you must call `When` and `Then`.
+
+For all automations created with the builder, you must call the `Build` method which will construct your automation with all the options you provided.
+
+Here's just one example of how you could use a builder.
+```
+    _builder.CreateConditional(false)
+        .WithName("Office Light Off When No Motion")
+        .WithDescription("from builder")
+        .WithTriggers(OFFICE_MOTION)
+        .When(stateChange => stateChange.New.State == "off")
+        .ForMinutes(5)
+        .Then(ct => _services.Api.LightTurnOff(OFFICE_LIGHT, ct))
+        .Build();
+```
+In this example the `IHaServices` object named `_services` had been injected into the constructor.
 
 
