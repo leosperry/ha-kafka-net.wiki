@@ -1,4 +1,4 @@
-The `AutomationMetaData` model is used by the framework to display information about your automation and to track if it is enabled or not.
+The `AutomationMetaData` model is used by the framework to display information in the [UI](https://github.com/leosperry/ha-kafka-net/wiki/UI) about your automation and to track if it is enabled or not.
 ```
 public record AutomationMetaData
 {
