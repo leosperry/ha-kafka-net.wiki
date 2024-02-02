@@ -12,7 +12,7 @@ If your automations are created via the `IAutomationRegistry` interface as descr
 There are no restrictions for unit testing your automations. HaKafkaNet has been designed with heavy use of interfaces. Choose any testing framework you are comfortable with. 
 
 # Component Testing
-When creating automations with either the `IAutomationFactory` or `IAutomationBuilder`, unit testing is not as straight forward. When using either of these objects, you will be passing callbacks into the framework where they will be executed. To help aid in these types of tests, a `TestHarness` has been created for you to use. It can be pulled into your test projet via [a separate nuget package](https://www.nuget.org/packages/HaKafkaNet.TestHarness). 
+With automations created by either the `IAutomationFactory` or `IAutomationBuilder`, unit testing is not as straight forward. For these automations, you will be passing callbacks into the framework where they will be executed. To help aid in these types of tests, a `TestHarness` has been created for you to use. It can be pulled into your test projet via [a separate nuget package](https://www.nuget.org/packages/HaKafkaNet.TestHarness). It works by accepting your `IAutomationRegistry` instance and provides a means of giving state changes to the framework. When the state is passed in, your automations will trigger with the same automation manager used internally by the framework. You can find an example of using the `TestHarness` [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs).
 
 
 
