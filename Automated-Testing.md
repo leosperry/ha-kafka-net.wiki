@@ -1,0 +1,18 @@
+With HaKafkaNet, tests are a first-class citizen. Depending on the method you use for creating your automations, there are two recommended approaches to automated testing.
+
+For clarity, I will define two types of testing.
+* Unit Testing - This means that your tests will test and verify the logic within a single class.
+* Component Testing - These tests will test/verify behavior across multiple classes.
+
+If you implement the `IAutomation` or `IConditionalAutomation` interfaces directly as described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), Unit Testing is recommended.
+
+If your automations are created via the `IAutomationRegistry` interface as describe [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry), component testing is the recommended approach. 
+
+# Unit Testing
+There are no restrictions for unit testing your automations. HaKafkaNet has been designed with heavy use of interfaces. Choose any testing framework you are comfortable with. 
+
+# Component Testing
+When creating automations with either the `IAutomationFactory` or `IAutomationBuilder`, unit testing is not as straight forward. When using either of these objects, you will be passing callbacks into the framework where they will be executed. To help aid in these types of tests, a `TestHarness` has been created for you to use. It can be pulled into your test projet via [a separate nuget package](https://www.nuget.org/packages/HaKafkaNet.TestHarness). 
+
+
+
