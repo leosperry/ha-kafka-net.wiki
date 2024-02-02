@@ -24,6 +24,6 @@ The `TestHarness` has several properties to help you
     public IAutomationBuilder Builder { get; private set; }
 ```
 
-The first 4 are [common services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) that you would commonly pass into your registry. The last two will return you the real implementations of the factory and the builder.
+The first 4 are [helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) that you would commonly pass into your registry. The last two will return you the real implementations of the factory and the builder.
 
 
