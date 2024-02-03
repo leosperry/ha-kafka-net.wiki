@@ -26,4 +26,17 @@ The `TestHarness` has several properties to help you
 
 The first 4 are [helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) that you would commonly pass into your registry. The last two will return you the real implementations of the factory and the builder.
 
+## Setting up Mocks
+The `TestHarness` constructor has an optional parameter for setting up what services will return. You can see it used in the [example tests](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs) where "off" is passed in. The means that by default, any calls to any of the services will send back an object with "off" as the state.
+
+There are also a couple overloads for setting up generic method returns 
+
+```
+public void SetServiceGenericDefaults<T>(string state) where T : new()
+public void SetServiceGenericDefaults<T>(string state, T atttributes)
+```
+These are designed for when you are getting entities with strongly typed attributes. For example:
+```
+_entityProvider.GetEntityState<SunAttributes>("sun.sun")
+```
 
