@@ -21,3 +21,6 @@ services.AddHaKafkaNet(options =>{
 });
 ```
 The above snippet demonstrates the minimum amount of configuration needed.
+
+## Configuration options
+More details on configuration specifics coming soon.
