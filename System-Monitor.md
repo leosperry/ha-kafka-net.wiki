@@ -29,4 +29,4 @@ During a restart, it can take up to a minute for the Kafkaflow consumers to beco
 
 # UnhandledException
 When an automation triggers and does not handle an exception, this method will be called with metadata associated with the automation and the exception that was thrown. Even if you do not specify metadata, your automation will be wrapped in an automation wrapper which will have information for you to inspect.
-> Note: at the time of this writing, for conditional automations, only uncaught exceptions from the `ContinuesToBeTrue` method will be reported.
+
