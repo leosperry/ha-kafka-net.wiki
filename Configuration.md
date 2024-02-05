@@ -26,53 +26,105 @@ The above snippet demonstrates the minimum amount of configuration needed. You c
 
 The `HaKafkaNetConfig` object has eight top level elements.
 
-## KafkaBrokerAddresses - string[] - required - defaults to ["localhost:9094"]
+## KafkaBrokerAddresses
+_string[] - required - defaults to ["localhost:9094"]_
+
 An array of addresses in your cluster. Only one is needed as demonstrated in the example.
 
-## TransofrmedTopic - string - defaults to "home_assistant_states"
+## TransofrmedTopic
+_string - defaults to "home_assistant_states"_
+
 This is the name of the Kafka topic that will be used both by the transformer for writing messages and the State Manager for reading.
 
-## ExposeKafkaFlowDashboard- bool - defaults to true
+## ExposeKafkaFlowDashboard
+_bool - defaults to true_
+
 When set to true, the Kafkaflow endpoint is set up at ~/kafkaflow
-## UseDashboard - bool - defaults to false
+
+## UseDashboard
+_bool - defaults to false_
+
 When set to true, the HaKafakaNet dashboard is set up at ~/dasboard.html
 
-## Transformer - object
+## Transformer
+_object_
+
 Settings used by the transformer
-### Enabled - bool - defaults to true
+
+### Enabled
+_bool - defaults to true_
+
 When set to true, the transformer is set up. One recommended approach is to have 2 HaKafkaNet instances set up where one runs the transformer and the other runs the State Handler.
-### GroupId - string - defaults to "hakafkanet-transformer"
+
+### GroupId
+_string - defaults to "hakafkanet-transformer"_
+
 Used by kafkaflow to set up consumers. If you are running multiple instances of transformer you can set this to a different value. All consumers with the same group id will have their offsets tracked together.
-### BufferSize - int - defaults to 5
-### WorkerCount - int - defaults to 5
+
+### BufferSize
+_int - defaults to 5_
+
+### WorkerCount
+_int - defaults to 5_
+
 See [KafkaFlow documentation](https://farfetch.github.io/kafkaflow/docs/guides/consumers/) for details.
-### HaRawTopic - string - defaults to "home_assistant"
+
+### HaRawTopic
+_string - defaults to "home_assistant"_
+
 The is the Kafkatopic that is read by the transformer. It should be set to the same value you set in your HomeAssistant configuration.yaml file. 
 
-## StateHandler - object
-Settings used by the statehandler
-### Enabled - bool - defaults to true
+## StateHandler
+_object_
+
+Settings used by the State Handler
+
+### Enabled - bool
+_defaults to true_
+
 Like the for the Transformer mentioned above, you could have 2 instances of HaKafkaNet running where 1 runs the transformer and the other runs the State Handler.
-### GroupId - string - defaults to "hakafkanet-consumer"
+
+### GroupId
+_string - defaults to "hakafkanet-consumer"_
+
 Change this value if you want to have multiple environments running against the same cluster
-### BufferSize - int - defaults to 5
-### WorkerCount - int - defaults to 5
+### BufferSize
+_int - defaults to 5_
+### WorkerCount
+_int - defaults to 5_
+
 See [KafkaFlow documentation](https://farfetch.github.io/kafkaflow/docs/guides/consumers/) for details.
 
-## HaConnectionInfo - object - required
+## HaConnectionInfo
+_object - required_
 > Note: this used to be labled `API`. Please use `HaConnectionInfo` instead. Future versions will not support the old name.
-### BaseUri - string - required
+
+### BaseUri
+_string - required_
+
 The URI for your Home Assistant instance. e.g. http://homeassistant.local:8123
-### AccessToken - string - required
+
+### AccessToken
+_string - required_
+
 A long lived access token for connecting to Home Assistant. 
-## EntityTraker - object - optional
+
+## EntityTraker
+_object - optional_
+
 Version 2.1 shipped with a new feature to track entities. When set up, it will allow you to be notified with entities critical to your automations become nonresponsive. This functionality only works if you also set up an [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
-### Enabled - bool - defaults to false
+
+### Enabled
+_bool - defaults to false_
+
 When true, a background process is started to track entities that will run on an interval.
-### IntervalMinutes - int - defaults to 60
+
+### IntervalMinutes
+_int - defaults to 60_
+
 The number of minutes between runs of the Entity Tracker
-### MaxEntityNonresponsiveHours - int - 12
+
+### MaxEntityNonresponsiveHours
+_int - defaults to 12_
+
 The number of hours it takes for an entity to be considered in a bad state.
-
-
-
