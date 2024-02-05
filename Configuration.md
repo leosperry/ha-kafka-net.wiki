@@ -20,7 +20,7 @@ services.AddHaKafkaNet(options =>{
     //set additional options
 });
 ```
-The above snippet demonstrates the minimum amount of configuration needed. You can override any defaults.
+The above snippet demonstrates the minimum amount of configuration needed. You can override any defaults listed below.
 
 # Configuration options
 
