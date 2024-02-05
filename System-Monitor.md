@@ -10,6 +10,8 @@ public interface ISystemMonitor
 ```
 Each of the above methods will be called by the framework at the appropriate time. You can inject `IHaServices` into your implementation for sending alerts or notifying you on any channel you choose.
 
+See [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs)
+
 # BadEntityStateDiscovered
 If you have the `EntityTracker` enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration), this method will be called when an entity becomes nonresponsive. Specifically, it will be called when the entity cannot be found or entity's state is set to one of the following values:
 * unknown
