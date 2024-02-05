@@ -11,7 +11,18 @@ public interface ISystemMonitor
 Each of the above methods will be called by the framework at the appropriate time. You can inject `IHaServices` into your implementation for sending alerts or notifying you on any channel you choose.
 
 # BadEntityStateDiscovered
-If you have the `EntityTracker` enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration), this method will be called when an entity becomes nonresponsive. All entities that are used as triggers for all of your enabled automations and any entities defined by any enabled automation's [AutomationMetaData](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata) will be checked on the interval you specify in your configuration.
+If you have the `EntityTracker` enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration), this method will be called when an entity becomes nonresponsive. Specifically, it will be called when the entity cannot be found or entity's state is set to one of the following values:
+* unknown
+* unavailable
+* none
+
+The entities that will be checked come from all enabled automations and are a distinct list of all entity IDs returned by the automation's `TriggerEntityIds()` method and the `AdditionalEntitiesToTrack` property of its [metadata](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata).
+
+The `BadEntityState` model has two properties.
+```
+public record BadEntityState(string EntityId, HaEntityState? State = null);
+```
+The `EntityId` will always be set to the entity which is being checked. If the entity cannot be found, the `HaEntityState` will be null, otherwise it will be set and its state will be one of the states listed above.
 
 # StateHandlerInitialized
 During a restart, it can take up to a minute for the Kafkaflow consumers to become active. This method will be called once in the lifetime of your applicaiton when the State Handler becomes active.
