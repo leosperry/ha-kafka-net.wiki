@@ -6,6 +6,7 @@ public record AutomationMetaData
     public required string Name { get; init; }
     public string? Description { get; init;}
     public Guid Id { get; init; } = Guid.NewGuid();
+    public IEnumerable<string>? AdditionalEntitiesToTrack { get; set; }
     internal string? UnderlyingType { get; set; }
     internal string? Source { get; set; }
 }
@@ -18,7 +19,9 @@ The first 4 properties are accessible to you. All of them are optional. Here is 
 * Description - `GetType().FullName`
 * ID - `Guid.NewGuid()`
 
-Currently the ID is only used as a means for the UI to tell the framework which automation to enable/disable. Future versions may make this available for other functionality. If you choose to set it, make sure that all values used globally are unique. 
+> Currently the ID is only used as a means for the UI to tell the framework which automation to enable/disable. Future versions may make this available for other functionality. If you choose to set it, make sure that all values used globally are unique. 
+
+The `AdditionalEntitiesToTrack` property is used by the Entity Tracker if you have it enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration#entitytraker). See Also: [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 
 # Setting metadata on your automations
 Depending on how you create your automations, there are three ways of setting metadata.
