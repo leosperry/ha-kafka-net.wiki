@@ -19,7 +19,7 @@
   - It is recommended to set an `include_domains` filter, otherwise you will produce hundreds of thousands of events every week. You should include all domains for all entities that you plan to respond to or inspect in your automaions. For the included examples to run, you should, at a minimum, include:
      - `light`
      - `input_button`
-  - Other common domains include `binary_sensor` for motion detectors and `sensor` for other sensors. You might also want to add other helper domains, usually prefixed with `input_*`
+  - Other common domains include `binary_sensor` for motion detectors,`sensor` for other sensors, and `sun`. You might also want to add other helper domains, usually prefixed with `input_*`
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
 ## 2. Choose a set-up for your dev environment.
