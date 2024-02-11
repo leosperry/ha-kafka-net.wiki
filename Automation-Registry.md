@@ -1,7 +1,5 @@
-### This page is only up to date for V2.
-
-### V3 updates coming soon.
-Please see [Release Notes](https://github.com/leosperry/ha-kafka-net/releases/tag/v3.0.0)
+### This page is only up to date for V2. Updates coming soon.
+Please see [Release Notes](https://github.com/leosperry/ha-kafka-net/releases/tag/v3.0.0) for upgrading your V2 instance.
 
 There are two ways of creating automations. You can either use the `IAutomationRegistry` interface or write individual automations. This page covers the former. See [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for documentation on writing individual automations.
 
