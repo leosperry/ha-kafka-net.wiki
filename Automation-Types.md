@@ -23,7 +23,7 @@ See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNe
 ## TriggerEntityIds
 All state changes for all entities with an ID that matches any of the ID's returned by this method will cause the `Execute` method of your automation to run, assuming the event timing matches as described above.
 
-# 1. `IAutomation`
+# IAutomation
 **This is the primary interface used to trigger all calls into your automations.** In fact, all automations end up being wrapped in an automation which implements this interface. In addition to the two members above, it exposes the `Execute` method. 
 
 You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry). 
