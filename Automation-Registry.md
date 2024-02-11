@@ -17,7 +17,7 @@ At startup, the framework will look for all implementations and call the `Regist
 Alternatively, you can write your own `IAutomation` or `IConditionalAutomation` implementations and construct them in your registry. If you do write your own implementations, be sure to decorate them with them with the `ExcludeFromDiscoveryAttribute`. This will ensure they do not get erroneously added to your services collection at startup. If you need to inject other services into your automations that you intend to use with the registry, be sure that you first inject them into your registry so they can be available to construct other automations. A common object to inject into your registry for this purpose would be the `IHaServices` object.
 
 # IRegistrar
-The registrar has 8 methods for registering your automations. Four each for registering single or multiple automations.
+The registrar has 8 methods for registering your automations. Four overloads for registering single automations and four overloads for registering multiple.
 ```
 public interface IRegistrar
 {
