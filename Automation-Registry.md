@@ -1,24 +1,40 @@
-### This page is only up to date for V2. Updates coming soon.
-Please see [Release Notes](https://github.com/leosperry/ha-kafka-net/releases/tag/v3.0.0) for upgrading your V2 instance.
+There are two ways of creating automations. You can either use the `IAutomationRegistry` interface or write individual automations. This page covers the former. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for documentation on writing individual automations.
 
-There are two ways of creating automations. You can either use the `IAutomationRegistry` interface or write individual automations. This page covers the former. See [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for documentation on writing individual automations.
+Use the `IAutomationRegistry` when you want to reuse automations for multiple places in your home or quickly create simple automations using either builder or the factory. 
 
-Use the `IAutomationRegistry` if you want to reuse automations for multiple places in your home or quickly create simple automations. For example, you could write one automation to turn on lights when motion is detected or off when no motion is detected and reuse those automations for multiple sensors/lights.
-
-See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/AutomationRegistry.cs) for an example of setting up a registry
+See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/AutomationRegistry.cs) for an example of setting up a registry.
 
 # `IAutomationRegistry` interface
-The `IAutomationRegistry` has two methods.
+The `IAutomationRegistry` has one method, which accepts a single parameter of type `IRegistrar`
 ```
 public interface IAutomationRegistry
 {
-    IEnumerable<IAutomation> Register();
-    IEnumerable<IConditionalAutomation> RegisterContitionals();
+    void Register(IRegistrar reg);
 }
 ```
-At startup, the framework will look for all implementations and call the `Register` and `RegisterConditional` methods exactly once. Only one implementation is required, but you could have multiple if you want to structure your code by area or other strategy. By injecting an `IAutomationFactory` and/or an `IAutomationBuilder` into your registry, you can create automations as described below. 
+At startup, the framework will look for all implementations and call the `Register` method exactly once. Only one implementation is required, but you could have multiple if you want to structure your code by area or other strategy. By injecting an `IAutomationFactory` and/or an `IAutomationBuilder` into your registry, you can create automations as described below. 
 
 Alternatively, you can write your own `IAutomation` or `IConditionalAutomation` implementations and construct them in your registry. If you do write your own implementations, be sure to decorate them with them with the `ExcludeFromDiscoveryAttribute`. This will ensure they do not get erroneously added to your services collection at startup. If you need to inject other services into your automations that you intend to use with the registry, be sure that you first inject them into your registry so they can be available to construct other automations. A common object to inject into your registry for this purpose would be the `IHaServices` object.
+
+# IRegistrar
+The registrar has 8 methods for registering your automations. Four each for registering single or multiple automations.
+```
+public interface IRegistrar
+{
+    void Register(IAutomation automation);
+    void Register(IConditionalAutomation automation);
+    void Register(ISchedulableAutomation automation);
+    void Register<T>(T automation, DelayEvaluator<T> delayEvaluator)
+        where T : IDelayableAutomation;
+
+    void RegisterMultiple(IEnumerable<IAutomation> automations);
+    void RegisterMultiple(IEnumerable<IConditionalAutomation> automations);
+    void RegisterMultiple(IEnumerable<ISchedulableAutomation> automations);
+    void RegisterMultiple<T>(IEnumerable<T> automations, DelayEvaluator<T> delayEvaluator)
+        where T : IDelayableAutomation;
+}
+```
+In each of the single/multiple categories there are 4 methods for registering different types of automations. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for an in depth description of each. 
 
 # `IAutomationFactory` interface
 The `IAutomationFactory`, has two methods for constructing automations where you can specify their behavior, and it has a few methods for creating prebuilt automations for controlling lights based on motion sensors.
