@@ -4,7 +4,7 @@ Use the `IAutomationRegistry` when you want to reuse automations for multiple pl
 
 See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/LightOnRegistry.cs) for an example of setting up a registry.
 
-# `IAutomationRegistry` interface
+# IAutomationRegistry
 The `IAutomationRegistry` has one method, which accepts a single parameter of type `IRegistrar`
 ```
 public interface IAutomationRegistry
@@ -36,31 +36,51 @@ public interface IRegistrar
 ```
 In each of the single/multiple categories there are 4 methods for registering different types of automations. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for an in depth description of each. 
 
-# `IAutomationFactory` interface
-The `IAutomationFactory`, has two methods for constructing automations where you can specify their behavior, and it has a few methods for creating prebuilt automations for controlling lights based on motion sensors.
+All automations created with either the factory or the builder can be registered with these methods.
+
+# IAutomationFactory interface
+The `IAutomationFactory`, has 3 methods for constructing automations based on the 3 main types of automations. It also has a methods for creating prebuilt automations for controlling lights based on motion sensors, and several for sun based automations.
 ```
 public interface IAutomationFactory
 {
     IHaServices Services { get; }
 
-    IAutomation SimpleAutomation(
+    SimpleAutomation SimpleAutomation(
         IEnumerable<string> triggerEntities,
         Func<HaEntityStateChange, CancellationToken, Task> execute,
         EventTiming eventTimings = EventTiming.PostStartup);
-    IAutomation ConditionalAutomation(
+    ConditionalAutomation ConditionalAutomation(
         IEnumerable<string> triggerEntities,
         Func<HaEntityStateChange, CancellationToken, Task<bool>> continuesToBeTrue,
         TimeSpan @for,
         Func<CancellationToken, Task> execute);
+
+    SchedulableAutomation CreateScheduled(
+        IEnumerable<string> triggerIds, 
+        GetNextEventFromEntityState getNextEvent,
+        Func<CancellationToken, Task> execution,
+        bool shouldExecutePastEvents = false,
+        bool shouldExecuteOnError = false,
+        EventTiming timngs = EventTiming.PostStartup
+    );
+
+    LightOnMotionAutomation LightOnMotion(string motionId, string lightId);
+    LightOnMotionAutomation LightOnMotion(IEnumerable<string> motionId, IEnumerable<string> lightId);
+    LightOffOnNoMotion LightOffOnNoMotion(string motionId, string lightId, TimeSpan duration);
+    LightOffOnNoMotion LightOffOnNoMotion(IEnumerable<string> motionIds, IEnumerable<string> lightIds, TimeSpan duration);
+    SunDawnAutomation SunDawnAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
+    SunRiseAutomation SunRiseAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
+    SunNoonAutomation SunSNoonAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
+    SunDuskAutomation SunDuskAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
+    SunSetAutomation SunSetAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
+    SunMidnightAutomation SunMidnightAutomation(Func<CancellationToken, Task> execution, TimeSpan? offset = null);
 }
 ```
-These can be used to construct [automations]((https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types)).
-You can see an example of how to use them [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/LightOnRegistry.cs).
 
-You could also write extension methods of the Automation Factory and call them in your registry. The interface includes a reference to `IHaServices` for your convenience.
+You can also write extension methods of the Automation Factory and call them in your registry. The interface includes a reference to `IHaServices` for your convenience.
 
-# `IAutomationBuilder` interface
-The automation builder allow for quickly creating automations using a fluent syntax. It has 4 methods for creating automations.
+# IAutomationBuilder interface
+The automation builder allows for quickly creating automations using a fluent syntax. It has 4 methods for creating automations.
 
 ```
 public interface IAutomationBuilder
@@ -72,9 +92,11 @@ public interface IAutomationBuilder
 }
 
 ```
-Two are for creating simple `IAutomation` and two are for creating `IConditionalAutomation`. Those types are described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types). For each type there two methods: 1 with services and 1 without. The difference being that you can choose to have the `IHaServices` injected into the call back methods or not. If you inject the `IHaServices` or other interfaces into your registry yourself, you can call the methods without services injected. It's a subtle difference, but it may make your code more readable.
+> Note: Scheduled automations are not yet supported by the builder.
 
-Each of these methods will return some version of a `AutomationBuildingInfo` object, which in turn has extension methods for setting up the automation. Depending on the method you call, you will have different options for setting up the automation. 
+Two are methods for creating simple `IAutomation` and two are for creating `IConditionalAutomation`. Those types are described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types). For each type there two methods: 1 with services and 1 without. The difference being that you can choose to have the `IHaServices` injected into the call back methods or not. If you inject the `IHaServices` or other interfaces into your registry yourself, you can call the methods without services injected. It's a subtle difference, but it may make your code more readable.
+
+Each of these methods will return some version of the abstract `AutomationBuildingInfo` object, which in turn has extension methods for setting up the automation. Depending on the method you call, you will have different options for setting up the automation. 
 
 Many of the extension methods are completely optional for setting up things like meta data to display on your dashboard. These methods will have defaults. For example, if you omit the `WithName` method, it will default to the type name of the automation.
 
