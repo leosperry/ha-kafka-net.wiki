@@ -2,7 +2,7 @@ There are two ways of creating automations. You can either use the `IAutomationR
 
 Use the `IAutomationRegistry` when you want to reuse automations for multiple places in your home or quickly create simple automations using either builder or the factory. 
 
-See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/AutomationRegistry.cs) for an example of setting up a registry.
+See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/LightOnRegistry.cs) for an example of setting up a registry.
 
 # `IAutomationRegistry` interface
 The `IAutomationRegistry` has one method, which accepts a single parameter of type `IRegistrar`
