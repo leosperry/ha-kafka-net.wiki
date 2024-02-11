@@ -49,6 +49,7 @@ public interface IAutomationFactory
         IEnumerable<string> triggerEntities,
         Func<HaEntityStateChange, CancellationToken, Task> execute,
         EventTiming eventTimings = EventTiming.PostStartup);
+
     ConditionalAutomation ConditionalAutomation(
         IEnumerable<string> triggerEntities,
         Func<HaEntityStateChange, CancellationToken, Task<bool>> continuesToBeTrue,
