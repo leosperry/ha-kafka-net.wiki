@@ -77,5 +77,28 @@ If condition `ContinuesToBeTrue' for `For` amount of time, then `Execute` .
 ## `For`
 This represents the amount of time to delay execution after the first time that `ContinuesToBeTrue` returns true.
 > Note, if `ContinuesToBeTrue` always returns true your automation would execute on an interval of the `For` time plus the time between state changes. If you do not want this behavior, it is recommended to recognize the state affected by `Execute`.
+> Note: if `For` returns `TimeSpan.MinValue` the automation will not run; the same as if `ContinuesToBeTrue` returned false.
 
 See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ConditionalAutomationExample.cs) for an example of using `IConditionalAutomation`
+
+# ISchedulableAutomation
+Unlike the conditional automation that wants some state to exist for an amount of time before it triggers, the schedulable automation is intended for when information about scheduling exists in the state change itself. For example, when the `sun.sun` state changes, it tells you when the next sun rise/set/etc. will occur. In addition to the `IDelayableAutomation` members, it exposes two more
+```
+public interface ISchedulableAutomation : IDelayableAutomation
+{
+    bool IsReschedulable { get; }
+    DateTime? GetNextScheduled();
+}
+```
+## IsReschedulable
+When the sun entity reports state, its sunrise information won't change for roughly 24 hours. So, there is no need to reschedule and this property is false for all the sun based automations. However, if you created an automation based on a calendar, things would be different. Let's say an event on your calendar is scheduled in 4 hours. Your automation then schedules it, then another event is added to the calendar, but it is only 2 hours away. In that case, you would want to reschedule it by setting this to true.
+## GetNextScheduled
+Unlike the conditional automation that uses a `TimeSpan`, the schedulable automation uses a `DateTime`. 
+> Note: If this method returns null, the automation will not be scheduled; the same as if `ContinuesToBeTrue` returned false.
+
+Scheduling is a complex topic. For more ideas on how you should schedule automations see [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling)
+
+
+
+
+
