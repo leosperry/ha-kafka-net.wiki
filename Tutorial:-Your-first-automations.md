@@ -61,12 +61,106 @@ The examples above are great for quickly creating simple automations, but what a
   * If I am home, turn on the entryway light
   * Otherwise, send a notification to my phone
 
-To detect if we are home, this example will use a simple helper entity created in Home Assistant. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it for use in multiple rooms.
+To detect if we are home, this example will use a simple helper entity created in Home Assistant. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms. For the sake of simplicity, error checking is omitted.
 
-Coming Soon
+```
+using HaKafkaNet;
+namespace MyHome.Dev;
 
+public class MotionBehaviorTuttorial : IAutomation
+{
+    readonly IHaServices _services;
+    public MotionBehaviorTuttorial(IHaServices services)
+    {
+        _services = services;    
+    }
+
+    public IEnumerable<string> TriggerEntityIds() => ["binary_sensor.entryway_motion"];
+
+    public async Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
+    {
+        var homeState = await _services.EntityProvider.GetEntityState("input_boolean.am_home", cancellationToken);
+        var isHome = homeState?.State == "on";
+
+        if (isHome)
+            await _services.Api.TurnOn("light.entry_way");
+        else
+            await _services.Api.NotifyGroupOrDevice(
+                "device_tracker.my_phone", "Motion was detected in the entry way", cancellationToken);
+    }
+}
+
+```
+In this example, we implemented the `IAutomation` interface and its two members. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for other types you can implement. At this point, nothing else is required. At startup, the framework will inspect all loaded types, and if they implement any of the supported interfaces, they will be registered as a singleton. If we want, we could also unit test this automation using any test framework of our choosing.
+
+### Adding Metadata
+On the dashboard, this automation would be shown. Its "source" would be listed as "discovered" indicating that it was found through discovery at startup. Its name would default to `GetType().Name`, which for this example would be `MotionBehaviorTuttorial`. If we want a better display, especially if we intend on reusing the automation, we should also implement the `IAutomationMeta` and its one member.
+```
+    public AutomationMetaData GetMetaData()
+    {
+        return new()
+        {
+            Name = "Motion Behavior",
+            Description = "Turn on the entryway light if we're home, otherwise notify",
+            AdditionalEntitiesToTrack = ["light.entry_way"]
+        };
+    }
+```
+
+At startup, the framework will wrap your automation in a wrapper which will call the `GetMetaData()` method exactly one time. The same is true for `TriggerEntityIds()`. Now when we visit the dashboard, it will render with more useful information. Additionally, if you implement the [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) interface, any entities listed in the `AdditionalEntitiesToTrack` property will be checked to make sure they are responsive.
 
 ## Reusing custom built automations
+The above automation works great for single use automations. However, we may want to use this automation for other parts of our home. First, we need to decorate the class with the `ExcludeFromDiscovery` attribute. This will tell the discovery process to ignore it and not create a singleton. Next we need to prepare it to accept different entities. Here is the same class with the necessary modifications.
+```
+using HaKafkaNet;
+namespace MyHome.Dev;
 
-Coming Soon
+[ExcludeFromDiscovery]
+public class MotionBehaviorTuttorial : IAutomation, IAutomationMeta
+{
+    readonly string _motion, _light;
+    readonly IHaServices _services;
+    public MotionBehaviorTuttorial(string motion, string light, IHaServices services)
+    {
+        _motion = motion;
+        _light = light;
+        _services = services;    
+    }
+
+    public IEnumerable<string> TriggerEntityIds() => [_motion];
+
+    public async Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
+    {
+        var homeState = await _services.EntityProvider.GetEntityState("input_boolean.am_home", cancellationToken);
+        var isHome = homeState?.State == "on";
+
+        if (isHome)
+            await _services.Api.TurnOn(_light);
+        else
+            await _services.Api.NotifyGroupOrDevice(
+                "device_tracker.my_phone", $"Motion was detected by {_motion}", cancellationToken);
+    }
+
+    public AutomationMetaData GetMetaData()
+    {
+        return new()
+        {
+            Name = $"Motion Behavior{_motion}",
+            Description = $"Turn on {_light} if we're home, otherwise notify",
+            AdditionalEntitiesToTrack = [_light]
+        };
+    }
+}
+```
+Some of the messaging could be improved, but for demonstration purposes this works. Now what we need is a way to construct it for use in our registry. We could create a helper method in the registry and construct it directly. Alternatively, to use it in multiple registries, we can create a factory extension method.
+```
+static class FactoryExtensions
+{
+    public static IAutomation CreateMotionBehavior(this IAutomationFactory factory, string motion, string light)
+        => new MotionBehaviorTuttorial(motion, light, factory.Services);
+}
+```
+Now we can use this method from any of our registries and register it with the registrar.
+
+
 
