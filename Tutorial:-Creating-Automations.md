@@ -67,10 +67,10 @@ To detect if we are home, this example will use a simple helper entity created i
 using HaKafkaNet;
 namespace MyHome.Dev;
 
-public class MotionBehaviorTuttorial : IAutomation
+public class MotionBehaviorTutorial : IAutomation
 {
     readonly IHaServices _services;
-    public MotionBehaviorTuttorial(IHaServices services)
+    public MotionBehaviorTutorial(IHaServices services)
     {
         _services = services;    
     }
@@ -94,17 +94,15 @@ public class MotionBehaviorTuttorial : IAutomation
 In this example, we implemented the `IAutomation` interface and its two members. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for other types you can implement. At this point, nothing else is required. At startup, the framework will inspect all loaded types, and if they implement any of the supported interfaces, they will be registered as a singleton. If we want, we could also unit test this automation using any test framework of our choosing.
 
 ### Adding Metadata
-On the dashboard, this automation would be shown. Its "source" would be listed as "discovered" indicating that it was found through discovery at startup. Its name would default to `GetType().Name`, which for this example would be `MotionBehaviorTuttorial`. If we want a better display, especially if we intend on reusing the automation, we should also implement the `IAutomationMeta` and its one member.
+On the dashboard, this automation would be shown. Its "source" would be listed as "discovered" indicating that it was found through discovery at startup. Its name would default to `GetType().Name`, which for this example would be `MotionBehaviorTutorial`. If we want a better display, especially if we intend on reusing the automation, we should also implement the `IAutomationMeta` and its one member.
 ```
-    public AutomationMetaData GetMetaData()
-    {
-        return new()
+    public AutomationMetaData GetMetaData() =>
+        new()
         {
-            Name = "Motion Behavior",
-            Description = "Turn on the entryway light if we're home, otherwise notify",
-            AdditionalEntitiesToTrack = ["light.entry_way"]
+            Name = $"Motion Behavior{_motion}",
+            Description = $"Turn on {_light} if we're home, otherwise notify",
+            AdditionalEntitiesToTrack = [_light]
         };
-    }
 ```
 
 At startup, the framework will wrap your automation in a wrapper which will call the `GetMetaData()` method exactly one time. The same is true for `TriggerEntityIds()`. Now when we visit the dashboard, it will render with more useful information. Additionally, if you implement the [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) interface, any entities listed in the `AdditionalEntitiesToTrack` property will be checked to make sure they are responsive.
@@ -141,15 +139,13 @@ public class MotionBehaviorTuttorial : IAutomation, IAutomationMeta
                 "device_tracker.my_phone", $"Motion was detected by {_motion}", cancellationToken);
     }
 
-    public AutomationMetaData GetMetaData()
-    {
-        return new()
+    public AutomationMetaData GetMetaData() =>
+        new()
         {
             Name = $"Motion Behavior{_motion}",
             Description = $"Turn on {_light} if we're home, otherwise notify",
             AdditionalEntitiesToTrack = [_light]
         };
-    }
 }
 ```
 Some of the messaging could be improved, but for demonstration purposes this works. Now what we need is a way to construct it for use in our registry. We could create a helper method in the registry and construct it directly. Alternatively, to use it in multiple registries, we can create a factory extension method.
