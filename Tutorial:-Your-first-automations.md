@@ -59,3 +59,8 @@ The examples above are great for quickly creating simple automations, but what a
 
 \<TBD>
 
+
+### Reusing custom built automations
+
+\<TBD>
+
