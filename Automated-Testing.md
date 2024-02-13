@@ -4,7 +4,7 @@ For clarity, I will define two types of testing.
 * Unit Testing - This means that your tests will test and verify the logic within a single class.
 * Component Testing - These tests will test/verify behavior across multiple classes.
 
-If you implement the `IAutomation` or `IConditionalAutomation` interfaces directly as described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), Unit Testing is recommended.
+If you implement one of the `IAutomation`, `IConditionalAutomation`, or `ISchedulableAutmation` interfaces directly as described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), Unit Testing is recommended.
 
 If your automations are created via the `IAutomationRegistry` interface as describe [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry), component testing is the recommended approach. 
 
@@ -27,9 +27,12 @@ The `TestHarness` has several properties to help you
 The first 4 are [helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) that you would commonly pass into your registry. The last two will return you the real implementations of the factory and the builder.
 
 ## Setting up Mocks
-The `TestHarness` constructor has an optional parameter for setting up what services will return. You can see it used in the [example tests](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs) where "off" is passed in. The means that by default, any calls to any of the services will send back an object with "off" as the state.
+The `TestHarness` constructor has an optional parameter for setting up what services will return. You can see it used in the [example tests](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs) where "off" is passed in. The means that by default, any calls to any of the services which return state, will send back an object with "off" as the state.
 
-There are also a couple overloads for setting up generic method returns 
+## Initialize
+You must call one of the `Initialize()` overloads. Through these overloads, you can pass in any number of automations an/or registries. You can also pass in an instance of your `ISystemMonitor`. This will allow you to test complex interactions.
+
+There are also a couple overloads for setting up generic method returns.
 
 ```
 public void SetServiceGenericDefaults<T>(string state) where T : new()
