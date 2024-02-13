@@ -43,3 +43,6 @@ These are designed for when you are getting entities with strongly typed attribu
 _entityProvider.GetEntityState<SunAttributes>("sun.sun")
 ```
 
+## Send State
+Finally, for the "act" portion of your tests, you call one of the `SendSate()` overloads. This will cause the internal automation manager to trigger your automations exactly the same way as if they had come from the state manager which reads the Kafka Topic.
+
