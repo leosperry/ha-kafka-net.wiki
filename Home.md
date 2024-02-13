@@ -10,4 +10,4 @@ This is where you can find documentation for HaKafkaNet. Please browse the topic
 * It then looks for automations which want to be notified.
   - If the entity id of the state change matches any of the `TriggerEntityIds` exposed by your automation, and the timing of the event matches your specified timings, then the `Execute` method of your automation will be called with a new `Task`.
 * It is up to the consumer to handle any errors. The framework prioritizes handling new messages speedily over tracking the state of individual automations. You can monitor exceptions by implementing the `ISystemMonitor` interface. You can see an example of it [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs)
-* For information on creating automations, see [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types)
+* For information on creating automations, see [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations)
