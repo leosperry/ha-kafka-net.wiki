@@ -1,4 +1,6 @@
-After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. Add a class to your project that implements this interface. Inject any services you may need for executing actions in your automations. The `IHaServices` interface is a great option to get started. Two other interfaces that will help you a lot are the `IAutomationFactory` and the `IAutomationBuilder`. Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
+After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. Add a class to your project that implements this interface. Inject any services you may need for executing actions in your automations. The `IHaServices` interface is a great option to get started. Two other interfaces that will help you a lot are the `IAutomationFactory` and the `IAutomationBuilder`. 
+
+Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
 
 ## IAutomationRegistry example
 ```
