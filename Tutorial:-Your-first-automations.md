@@ -13,7 +13,7 @@ public class TutorialRegistry : IAutomationRegistry
     IAutomationBuilder _builder;
     IHaServices _services;
 
-    public AutomationRegistry(IAutomationFactory factory, IAutomationBuilder builder, IHaServices services)
+    public TutorialRegistry (IAutomationFactory factory, IAutomationBuilder builder, IHaServices services)
     {
         _factory = factory;
         _builder = builder;
