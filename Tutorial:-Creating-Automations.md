@@ -158,5 +158,6 @@ static class FactoryExtensions
 ```
 Now we can use this method from any of our registries and register it with the registrar.
 
-
-
+For some inspiration of what is possible, here are a few links from the author's home set up.
+* [Garage service](https://github.com/leosperry/MyHome/blob/main/MyHome/Services/GarageService.cs) - This service tries to make sure the garage is closed. Unfortunately, sometimes tilt sensors can be unreliable and contact sensors with moving doors can be hard to adjust (especially if a little snow gets trapped under the door).
+* [Dynamically Set lights](https://github.com/leosperry/MyHome/blob/main/MyHome/Automations/LivingRoomLights.cs) - This automation uses readings from roof mounted solar panels and dynamically sets lights using a parabolic curve to calculate brightness so that when they come on, they come on gently.
