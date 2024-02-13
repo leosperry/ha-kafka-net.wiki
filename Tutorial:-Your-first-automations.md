@@ -41,9 +41,17 @@ public class TutorialRegistry : IAutomationRegistry
 }
 
 ```
-Only one registry is needed, but you can have as many automation registries as you want. This can make it easier to structure your code by area or any category you choose.
+There, you just created your first 4 automations. Only one registry is needed, but you can have as many automation registries as you want. This can make it easier to structure your code by area or any category you choose. Here's a breakdown of the four automations created above:
+1. Sunset automation created using the builder with an offset to have the automation run 15 minutes before sunset. There is also a facotry method for doing this, or you can construct one by calling it's contructor.
+2. EntityAutoOff - This is a handy prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
+3. LightOnMotion - Another prebuilt automation that ties motion sensors and lights together
+4. LightOffOnNoMotion - The counterpart to LightOnMotion
 
-HaKafkaNet is driven by state changes being sent from home assistant. In those state-change events, an entity will be sent in the form of `\<domain>.\<entity name>`. You can see that in the above example with entities such as `"binary_sensor.back_porch"`.
+
+HaKafkaNet is driven by state changes being sent from home assistant. In those state-change events, an entity will be sent in the form of `<domain>.<entity name>`. You can see that in the above example with entities such as `"binary_sensor.back_porch"`.
+
+The `IRegistrar` has several overloads for registering automations. If the automations are of the same type, you can register multiple at the same time. This is great for setting up a bunch of similar automations.
+
 > Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos. 
 
 ### From Scratch Example
