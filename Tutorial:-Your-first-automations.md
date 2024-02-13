@@ -56,12 +56,12 @@ The `IRegistrar` has several overloads for registering automations. If the autom
 > Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos. 
 
 ## From Scratch Example
-The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic. For demonstration purposes here's the requirements of our new automation:
+The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic. Here's the requirements of our new automation:
 * When motion is detected in the entryway by the front door:
   * If I am home, turn on the entryway light
   * Otherwise, send a notification to my phone
 
-After we create this automation, we will modify it for use in multiple rooms.
+To detect if we are home, this example will use a simple helper entity created in Home Assistant. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it for use in multiple rooms.
 
 Coming Soon
 
