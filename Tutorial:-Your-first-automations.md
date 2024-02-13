@@ -57,10 +57,10 @@ The `IRegistrar` has several overloads for registering automations. If the autom
 ### From Scratch Example
 The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic.
 
-\<TBD>
+Coming Soon
 
 
 ### Reusing custom built automations
 
-\<TBD>
+Coming Soon
 
