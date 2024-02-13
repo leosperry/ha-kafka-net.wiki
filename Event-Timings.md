@@ -53,4 +53,3 @@ public enum EventTiming
 
 ```
 
-By default, most automations 
