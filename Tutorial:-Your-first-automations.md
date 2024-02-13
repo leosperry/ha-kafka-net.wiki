@@ -1,7 +1,8 @@
 Having good infrastructure for your app is great, and HaKafkaNet provides that, but how to you get it to run all the cool automations in your home. This article is to help you get started quickly.
 
 After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. Add a class to your project that implements this interface. Inject any services you may need for executing actions in your automations. The `IHaServices` interface is a great option to get started. Two other interfaces that will help you a lot are the `IAutomationFactory` and the `IAutomationBuilder`. Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
-### IAutomationRegistry example
+
+## IAutomationRegistry example
 ```
 using HaKafkaNet;
 
@@ -54,13 +55,13 @@ The `IRegistrar` has several overloads for registering automations. If the autom
 
 > Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos. 
 
-### From Scratch Example
+## From Scratch Example
 The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic.
 
 Coming Soon
 
 
-### Reusing custom built automations
+## Reusing custom built automations
 
 Coming Soon
 
