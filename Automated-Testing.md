@@ -47,7 +47,7 @@ _entityProvider.GetEntityState<SunAttributes>("sun.sun")
 Finally, for the "act" portion of your tests, you call one of the `SendSate()` overloads. This will cause the internal automation manager to trigger your automations exactly the same way as if they had come from the state manager which reads the Kafka Topic.
 
 ## System Monitor
-If you pass in an `ISystemMonitor` to your `Initialize()` method described above, the error handler will `UnhandledException` callback will trigger just like in your production instance. For testing the the other to callbacks of the monitor, the test harness has 2 methods to help you.
+If you pass in an `ISystemMonitor` to your `Initialize()` method described above, the `UnhandledException` callback will trigger just like in your production instance. For testing the other to callbacks of the monitor, the test harness has 2 methods to help you.
 ```
 public void RaiseStateHandlerInitialized()
 public void RaiseBadState(params BadEntityState[] badStates)
