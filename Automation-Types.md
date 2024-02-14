@@ -26,7 +26,7 @@ All state changes for all entities with an ID that matches any of the ID's retur
 # IAutomation
 **This is the primary interface used to trigger all calls into your automations.** In fact, all automations end up being wrapped in an automation which implements this interface. In addition to the two members above, it exposes the `Execute` method. 
 
-You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry). 
+You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry). See [Tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) for a detailed explanation. 
 ```
 public interface IAutomation
 {
