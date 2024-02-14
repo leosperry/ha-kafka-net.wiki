@@ -99,9 +99,9 @@ On the dashboard, this automation would be shown. Its "source" would be listed a
     public AutomationMetaData GetMetaData() =>
         new()
         {
-            Name = $"Motion Behavior{_motion}",
-            Description = $"Turn on {_light} if we're home, otherwise notify",
-            AdditionalEntitiesToTrack = [_light]
+            Name = "Entryway Motion",
+            Description = "Turn on entryway light if we're home, otherwise notify",
+            AdditionalEntitiesToTrack = ["light.entry_way"]
         };
 ```
 
