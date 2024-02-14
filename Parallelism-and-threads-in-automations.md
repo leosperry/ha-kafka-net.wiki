@@ -4,7 +4,7 @@ In Home Assistant, there is a concept of a "mode" for an automation. The possibl
 * Queued
 * Parallel
 
-HaKafkaNet does not have think about scheduling in these terms. This article is to describe the differences. Firstly, there is no concept of Queued, or Restart. Although you could implement this functionality yourself.
+HaKafkaNet does not think about scheduling in these terms. This article is to describe the differences. Firstly, there is no concept of Queued, or Restart. Although you could implement this functionality yourself.
 
 ## Simple Automations
 For automations that implement the `IAutomation` interface directly, your automation will fire every time an associated entity has a state change. All triggering of automations in HaKafKaNet in this sense run in what Home Assistant would call "Parallel".
