@@ -54,16 +54,16 @@ All delayable automations are wrapped in an automation that implements the `IAut
 Internally, HaKafkaNet wraps your `IConditionalAutomation` as an `IAutomation`. Whereas in the `IAutomation`, the `Execute` method was called for all state changes, in the `IConditionalAutomation` the `ContinuesToBeTrue` method is called. If the method ever returns false, the delayed execution is canceled.
 
 ## `Execute`
-When the `Execute` method is called, it happens at some amount of time after a state change occurred and there could have been multiple state changes during that time. Therefore, there is no single state change that relates to the execution and no `HaEntityStateChange` object is passed in. After this method executes, your automation will be in a state as if `ContinuesToBeTrue` had returned false.
+When the `Execute` method is called, it happens at some amount of time after a state change occurred and there could have been multiple state changes during that time. Therefore, there is no single state change that relates to the execution and no `HaEntityStateChange` object is passed in. After this method executes, your automation will be in a state as if `ContinuesToBeTrue` had returned false, meaning that the next time `ContinuesToBeTrue` returns true, your automation will be scheduled again.
 
 ## ShouldExecutePastEvents 
 This method does not refer to pre-start up events. Where scheduling is concerned there could be times where the calculated schedule is before `DateTime.Now`. This property relates to that. Like in the example above regarding restarting your system at sunset. Perhaps your system was down before sunset, then sunset occurred, then your app started while handling pre-start up events, and your automation says to execute at sunset, which is now in the past. Set this to true if you want to handle that event.
 
 ## ShouldExecuteOnContinueError 
-Unlike simple automations that fire immediately upon a state change, delayed automations execute at some scheduled time, and multiple state changes could have triggered. If one succeeeds and schedules your automation to run, then another fails, what do you want to do? This property answers that question. 
+Unlike simple automations that fire immediately upon a state change, delayed automations execute at some scheduled time, and multiple state changes could have triggered. If one succeeds and schedules your automation to run, then another fails, what do you want to do? This property answers that question. 
 
 # `IConditionalAutomation`
-The conditional automation is intended to ensure a state remains constant for a duration of time before it is executed. The same rules for discovery at start up apply to `IConditionalAutomation` as do `IAutomation`. In other words, if you want to construct multiple instances, you should decorate with the `ExcludeFromDiscoveryAttribute`. In addition to the members exposed by `IDelayableAutomation` it exposes one more.
+The conditional automation is intended to ensure a state remains constant for a duration of time before it is executed. In addition to the members exposed by `IDelayableAutomation` it exposes one more.
 ```
 public interface IConditionalAutomation
 {
@@ -72,11 +72,12 @@ public interface IConditionalAutomation
 ```
 You interpret this interface as follows : 
 
-If condition `ContinuesToBeTrue' for `For` amount of time, then `Execute` .
+If condition `ContinuesToBeTrue' for `For` amount of time, then `Execute`.
 
 ## `For`
 This represents the amount of time to delay execution after the first time that `ContinuesToBeTrue` returns true.
 > Note, if `ContinuesToBeTrue` always returns true your automation would execute on an interval of the `For` time plus the time between state changes. If you do not want this behavior, it is recommended to recognize the state affected by `Execute`.
+
 > Note: if `For` returns `TimeSpan.MinValue` the automation will not run; the same as if `ContinuesToBeTrue` returned false.
 
 See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ConditionalAutomationExample.cs) for an example of using `IConditionalAutomation`
@@ -93,7 +94,7 @@ public interface ISchedulableAutomation : IDelayableAutomation
 ## IsReschedulable
 When the sun entity reports state, its sunrise information won't change for roughly 24 hours. So, there is no need to reschedule and this property is false for all the sun based automations. However, if you created an automation based on a calendar, things would be different. Let's say an event on your calendar is scheduled in 4 hours. Your automation then schedules it, then another event is added to the calendar, but it is only 2 hours away. In that case, you would want to reschedule it by setting this to true.
 ## GetNextScheduled
-Unlike the conditional automation that uses a `TimeSpan`, the schedulable automation uses a `DateTime`. 
+Unlike the conditional automation that uses a `TimeSpan`, the schedulable automation uses a `DateTime`. Upon a state change, if this automation is not already running or `IsReschedulable` is true, this method will be called after `ContinuesToBeTrue` is called.
 > Note: If this method returns null, the automation will not be scheduled; the same as if `ContinuesToBeTrue` returned false.
 
 Scheduling is a complex topic. For more ideas on how you should schedule automations see [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling)
