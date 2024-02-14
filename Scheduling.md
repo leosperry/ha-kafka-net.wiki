@@ -5,12 +5,11 @@ This is a brief precautionary topic. HaKafkaNet allows you to respond to events 
 
 # Regular schedules
 HaKafka was built specifically to handle state changes. Sometimes you may want to run automations on a regular schedule, for example: every day at 7am. HaKafkaNet does not handle this scenario directly; it responds to state changes. For this kind of schedule you have a few options. First, Home Assistant offers a few helper entities, specifically the "Schedule" helper and the "Times of the Day Sensor". You can set up these helpers in Home Assistant, and they will fire state changes that you can respond to.
-> Note: the "Date and/or time" helper does not fire state changes. Because it is set for a specific time and/or date, it never changes, and therefore does not trigger a state change, which means it is not suitable for triggering automations.
+> Note: the "Date and/or time" helper does not fire state changes. Because it is set for a specific time and/or date, it never changes, and therefore does not trigger a state change, which means it is not usually suitable for triggering automations. If the time and/or date of the sensor does change for any reason, then it will trigger a state change.
 
 Alternatively, if you want to handle schedules completely in code, consider using one of the many scheduling libraries out there such as [Coravel](https://docs.coravel.net/Scheduler/). If you choose that route, you can still inject the `IHaServices` interface from HaKafkaNet in your scheduled tasks.
 
 Another option is to take advantage of the fact that the `sun.sun` entity in Home Assistant sends state changes periodically throughout the day. You won't know exactly when it will run, but it will run several times throughout the day/night.
-
 
 # Delayed
 HaKafkaNet offers you 2 ways to schedule automations directly via either the `IConditionalAutomation` or the `ISchedulableAutomation` interfaces. For both of these cases, internally it uses a simple `Task.Delay()` mechanism. At most, automations like this will have 1 instance of a delay per instance of your automation.
