@@ -104,7 +104,7 @@ Many of the extension methods are completely optional for setting up things like
 Some methods are required. 
 * For simple automations, you must call `WithExecution`. 
 * For conditional automations, you must call `When` and `Then`.
-* For schedulable automations, _there is a bug where implementation via builder is not possible. Fix coming in V3.1_
+* For schedulable automations, you must call `GetNextScheduled` and `WithExecution`
 * For sun automations, you must call, `WithExecution` 
 
 For all automations created with the builder, you must call the `Build` method which will construct your automation with all the options you provided.
