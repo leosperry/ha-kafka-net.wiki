@@ -36,6 +36,8 @@ public interface IAutomation
 ## `Execute`
 Assuming the event timing and entity id of the state change matches your automation, the `Execute` method will be called with a `HaEntityStateChange` model and a `CancelationToken`. The state change object has 3 properties: `EntityId`, `Old`, and `New`. The Old and New properties represent the state of an entity at different points in time. The `New` property will always represent the current message being handled by the framework, and the `Old` will always represent what was previously stored in the cache. There is a possibility that `Old` will be null if it wasn't in the cache. 
 
+> Note: The `stateChange` parameter does not have strongly typed properties for your entities. See [State Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) for ways of easily converting to strongly typed states.
+
 # IDelayableAutomation
 Both the `IConditionalAutomation` and `ISchedulableAutomation` implement the `IDelayableAutomation` interface.
 ```
