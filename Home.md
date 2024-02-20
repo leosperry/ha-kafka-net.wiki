@@ -8,7 +8,7 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 * [Getting Started](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started) - Provides information on setting up your environment.
 * [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) - Once you're up and running, this page will help you create automations.
 * [State Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) - Access your entities with strongly typed properties and make the mundane easy.
-* [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
+* [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) - Build with confidence.
 
 # Detailed Documentation
 * [Automation Metadata](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata) - Add information to your automations to help you manage them.
