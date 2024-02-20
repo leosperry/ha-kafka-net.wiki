@@ -17,24 +17,26 @@ At startup, the framework will look for all implementations and call the `Regist
 Alternatively, you can write your own `IAutomation` or `IConditionalAutomation` implementations and construct them in your registry. If you do write your own implementations, be sure to decorate them with them with the `ExcludeFromDiscoveryAttribute`. This will ensure they do not get erroneously added to your services collection at startup. If you need to inject other services into your automations that you intend to use with the registry, be sure that you first inject them into your registry so they can be available to construct other automations. A common object to inject into your registry for this purpose would be the `IHaServices` object.
 
 # IRegistrar
-The registrar has 8 methods for registering your automations. Four overloads for registering single automations and four overloads for registering multiple.
+The registrar has several methods for registering your automations with overloads for registering single or multiple automations.
 ```
 public interface IRegistrar
 {
     void Register(IAutomation automation);
-    void Register(IConditionalAutomation automation);
-    void Register(ISchedulableAutomation automation);
+    void Register(IDelayableAutomation automation);
     void Register<T>(T automation, DelayEvaluator<T> delayEvaluator)
         where T : IDelayableAutomation;
 
     void RegisterMultiple(IEnumerable<IAutomation> automations);
-    void RegisterMultiple(IEnumerable<IConditionalAutomation> automations);
-    void RegisterMultiple(IEnumerable<ISchedulableAutomation> automations);
+    void RegisterMultiple(IEnumerable<IDelayableAutomation> automations);
+
+    void RegisterMultiple(params IAutomation[] automations);
+    void RegisterMultiple(params IDelayableAutomation[] automations);
+    
     void RegisterMultiple<T>(IEnumerable<T> automations, DelayEvaluator<T> delayEvaluator)
         where T : IDelayableAutomation;
 }
 ```
-In each of the single/multiple categories there are 4 methods for registering different types of automations. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for an in depth description of each. 
+See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for an in depth description of each. 
 
 All automations created with either the factory or the builder can be registered with these methods.
 
