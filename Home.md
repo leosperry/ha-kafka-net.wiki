@@ -1,4 +1,4 @@
-Welcome to the ha-kafka-net wiki! This serves as the official documentation for HaKafkaNet. Use the links below or on the right.
+Welcome to the ha-kafka-net wiki and official documentation for HaKafkaNet.
 
 ***
 Documentation is currently being updated to reflect version 4. Some pages may still reference V3. 
