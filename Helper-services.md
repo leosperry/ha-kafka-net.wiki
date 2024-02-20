@@ -32,7 +32,7 @@ See examples [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/
 ## `IHaEntityProvider`
 The `IHaEntityProvider` wraps both the cache and the API. First, it will attempt to retrieve an entity state from the cache. If the entity was not in the cache or the cache threw an exception, it will fall back to calling the API.
 
-> Tip: When you set up your Home Assistant Kafka integration, you may not have it report all entities. You can do this to save processing and disk space. Depending on your setup, you may end up with hundreds of thousands or more entity states per week being reported.
+> Tip: When you set up your Home Assistant Kafka integration, you may not have it report all entities. You can do this to save processing and disk space. Depending on your setup, you may end up with hundreds of thousands or more entity states per week being reported. In this case, entities would not be in the cache.
 
 ```
 public interface IHaEntityProvider
