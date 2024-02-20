@@ -1,5 +1,9 @@
 Welcome to the ha-kafka-net wiki! This serves as the official documentation for HaKafkaNet. Use the links below or on the right.
 
+***
+Documentation is currently being updated to reflect version 4. Some pages may still reference V3. 
+***
+
 # Practical Examples
 * [Getting Started](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started) - Provides information on setting up your environment.
 * [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) - Once you're up and running, this page will help you create automations.
