@@ -1,6 +1,6 @@
 Version 2.1 ships with a new set of features to help you monitor your instance. All you need to do to use these features is add a class to your project that implements the 'ISystemMonitor` interface. It is recommended to only have one implementation.
 
-```
+```csharp 
 public interface ISystemMonitor
 {
     Task BadEntityStateDiscovered(IEnumerable<BadEntityState> badStates);
@@ -21,7 +21,7 @@ If you have the `EntityTracker` enabled in your [Configuration](https://github.c
 The entities that will be checked come from all enabled automations and are a distinct list of all entity IDs returned by the automation's `TriggerEntityIds()` method and the `AdditionalEntitiesToTrack` property of its [metadata](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata).
 
 The `BadEntityState` model has two properties.
-```
+```csharp 
 public record BadEntityState(string EntityId, HaEntityState? State = null);
 ```
 The `EntityId` will always be set to the entity which is being checked. If the entity cannot be found, the `HaEntityState` will be null, otherwise it will be set and its state will be one of the states listed above.
