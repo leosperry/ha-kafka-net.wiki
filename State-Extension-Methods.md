@@ -1,5 +1,8 @@
 By default, all [entity states](https://github.com/leosperry/ha-kafka-net/wiki/Entity-States) are sent to your automations of type `HaEntityState` which derives from `HaEntityState<string, JsonElement>`. This means that if you need to get a non-string object from the state, or a value from the JSON attributes, you need to take extra steps to get the values. Fortunately, HaKafkaNet has several extension methods to make working with states easier, and `IHaEntityProvider` also has several for retrieving typed states from Home Assistant directly.
 
+# HaEntityState extensions
+Coming soon
+
 # HaEntityStateChange Extensions
 In your automations you can use these methods for converting a basic `HaEntityStateChange` object into a type that is more useful. There are three methods that allow you to convert to any types you like. Use these methods if none of the built in types fit your needs.
 ```csharp 
