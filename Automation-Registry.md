@@ -6,7 +6,7 @@ See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNe
 
 # IAutomationRegistry
 The `IAutomationRegistry` has one method, which accepts a single parameter of type `IRegistrar`
-```
+```csharp 
 public interface IAutomationRegistry
 {
     void Register(IRegistrar reg);
@@ -18,7 +18,7 @@ Alternatively, you can write your own `IAutomation`, `IConditionalAutomation`, o
 
 # IRegistrar
 The registrar has several methods for registering your automations with overloads for registering single or multiple automations.
-```
+```csharp 
 public interface IRegistrar
 {
     void Register(IAutomation automation);
@@ -42,7 +42,7 @@ All automations created with either the factory or the builder can be registered
 
 # IAutomationFactory interface
 The `IAutomationFactory`, has 3 methods for constructing automations based on the 3 main types of automations. It also has a methods for creating prebuilt automations for controlling lights based on motion sensors, and several for sun based automations.
-```
+```csharp 
 public interface IAutomationFactory
 {
     IHaServices Services { get; }
@@ -87,7 +87,7 @@ You can also write extension methods of the Automation Factory and call them in 
 # IAutomationBuilder interface
 The automation builder allows for quickly creating automations using a fluent syntax. It has 4 methods for creating automations.
 
-```
+```csharp 
 public interface IAutomationBuilder
 {
     SimpleAutomationBuildingInfo CreateSimple(bool enabledAtStartup = true);
@@ -95,7 +95,6 @@ public interface IAutomationBuilder
     SchedulableAutomationBuildingInfo CreateSchedulable(bool reschdulable = false, bool enabledAtStartup = true);
     SunAutommationBuildingInfo CreateSunAutomation(SunEventType sunEvent, bool enabledAtStartup = true);
 }
-
 ```
 > Note: there are a few more methods in the interface for injecting services into callbacks. That functionality is deprecated and will not be supported in future versions. It is recommended to inject the `IHaServices` or other services into your `IAutomationRegistry` and call them when creating your automations.  
 
@@ -114,7 +113,7 @@ Some methods are required.
 For all automations created with the builder, you must call the `Build` method which will construct your automation with all the options you provided.
 
 Here's just one example of how you could use a builder.
-```
+```csharp 
     _builder.CreateConditional(false)
         .WithName("Office Light Off When No Motion")
         .WithDescription("from builder")
