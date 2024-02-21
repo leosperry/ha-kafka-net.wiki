@@ -78,19 +78,19 @@ For clarity only, the following 2 lines are semantically identical.
 ```
 The method for scene controllers is particularly useful. The following example is for demonstration purposes to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller. For brevity, error handling is omitted.
 ```csharp
-public Task Execute(HaEntityStateChange stateChange, CancellationToken ct)
+public Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
 {
     var sceneState = stateChange.ToSceneControllerEvent();
-    var keypress = sceneState.New.Attributes?.GetKeyPress();
-    var button = stateChange.EntityId.Last();
-    return (button,keypress) switch
+    var key = sceneState.New.Attributes?.GetKeyPress();
+    var btn = stateChange.EntityId.Last();
+    return (btn,key) switch
     {
-        {button: '1', keypress : KeyPress.KeyPressed } => _services.Api.Toggle("light.light_1"),
-        {button: '1', keypress : KeyPress.KeyHeldDown } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = 10}),
-        {button: '1', keypress : KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = -25}),
-        {button: '2', keypress : KeyPress.KeyPressed } => _services.Api.Toggle("light.light_2"),
-        {button: '2', keypress : KeyPress.KeyHeldDown } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = 10}),
-        {button: '2', keypress : KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = -25}),
+        {btn: '1', key: KeyPress.KeyPressed }   => _services.Api.Toggle("light.light_1"),
+        {btn: '1', key: KeyPress.KeyHeldDown }  => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = 10}),
+        {btn: '1', key: KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = -25}),
+        {btn: '2', key: KeyPress.KeyPressed }   => _services.Api.Toggle("light.light_2"),
+        {btn: '2', key: KeyPress.KeyHeldDown }  => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = 10}),
+        {btn: '2', key: KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = -25}),
         _ => Task.CompletedTask // unassigned
     };
 }
