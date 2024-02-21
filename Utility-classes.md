@@ -17,8 +17,8 @@ public static class Bytes
         Max = 255;
     
     public static byte PercentToByte(int percent) { /* conversion */}
-    public static byte PercentToByte(float percent){ /* conversion */}
-    public static byte PercentToByte(double percent){ /* conversion */}
+    public static byte PercentToByte(float percent) { /* conversion */}
+    public static byte PercentToByte(double percent) { /* conversion */}
 }
 ```
 There are several constants defined for percentages and three methods for converting numbers. The method accepting an `int` accepts values between 0 and 100 inclusively. While the `float` and `double` overloads accept values between 0 and 1 inclusively.
