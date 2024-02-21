@@ -1,7 +1,31 @@
 By default, all [entity states](https://github.com/leosperry/ha-kafka-net/wiki/Entity-States) are sent to your automations of type `HaEntityState` which derives from `HaEntityState<string, JsonElement>`. This means that if you need to get a non-string object from the state, or a value from the JSON attributes, you need to take extra steps to get the values. Fortunately, HaKafkaNet has several extension methods to make working with states easier, and `IHaEntityProvider` also has several for retrieving typed states from Home Assistant directly.
 
 # HaEntityState extensions
-Coming soon
+When working with an `HaEntityState` use these methods for retrieving strongly typed values.
+```csharp
+public static T? GetState<T>(this HaEntityState state)
+public static T? GetStateEnum<T>(this HaEntityState state) where T: struct, Enum
+public static T? GetAttributes<T>(this HaEntityState state)
+public static T? GetFromAttributes<T>(this HaEntityState state, string key)
+```
+The `GetState<T>` and `GetStateEnum<T>` methods will return you a parsed value of type you specify. If parsing fails, null is returned.
+
+The `GetAttributes<T>` method will return you the entire `Attributes` object parsed into a type of your choosing. You can use one of the built-in types or create your own.
+
+The `GetFromAttributes<T>` method is for those times you have a an entity from an integration not natively supported and you want to retrieve a single value from the attributes without needing to create a model to parse all the attributes.
+
+## Bad()
+For a myriad of reasons, entities could go off-line or become unresponsive. The `Bad()` method is for quickly identifying those scenarios. The following Boolean assignments are semantically identical.
+```csharp
+    var entity = await _services.EntityProvider.GetEntity("domain.id");
+
+    bool badEasy = entity.Bad();
+    bool badHard = 
+        entity is not null && 
+        entity.State is not null &&
+        !entity.State.Equals("unknown", StringComparison.OrdinalIgnoreCase) &&
+        !entity.State.Equals("unavailable", StringComparison.OrdinalIgnoreCase);
+```
 
 # HaEntityStateChange Extensions
 In your automations you can use these methods for converting a basic `HaEntityStateChange` object into a type that is more useful. There are three methods that allow you to convert to any types you like. Use these methods if none of the built in types fit your needs.
