@@ -28,7 +28,9 @@ For a myriad of reasons, entities go off-line or become unresponsive. The `Bad()
 ```
 
 # HaEntityStateChange Extensions
-In your automations you can use these methods for converting a basic `HaEntityStateChange` object into a type that is more useful. There are three methods that allow you to convert to any types you like. Use these methods if none of the built in types fit your needs.
+State changes passed to your automations are of type `HaEntityStateChange` which contains old and new states for an entity where those states are of type `HaEntityState` which have `string State` and `JsonElement Attributes` properties. The methods described below will convert the `HaEntityStateChange` to a type containing more usefule types for the `State` and `Attribues` properties.  
+
+The first three methods allow you to convert to any types you like. Use these methods if none of the other built-in methods fit your needs.
 ```csharp 
 public static HaEntityStateChange<HaEntityState<Tstate,JsonElement>> ToStateTyped<Tstate>(this HaEntityStateChange change) 
 public static HaEntityStateChange<HaEntityState<string,Tatt>> ToAttributeTyped<Tatt>(this HaEntityStateChange change)
