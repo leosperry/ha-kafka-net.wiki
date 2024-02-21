@@ -39,7 +39,7 @@ To complete configuration, you will need a long-lived access token for Home Assi
 You also need to provide an `IDistributedCache` implementation. The example code uses Redis
 
 ## Example `program.cs`
-```
+```csharp 
 using HaKafkaNet;
 
 var builder = WebApplication.CreateBuilder(args);
