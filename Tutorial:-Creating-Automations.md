@@ -3,7 +3,7 @@ After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wi
 Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
 
 ## IAutomationRegistry example
-```
+```csharp 
 using HaKafkaNet;
 
 namespace MyHome;
@@ -27,13 +27,10 @@ public class TutorialRegistry : IAutomationRegistry
             .WithOffset(TimeSpan.FromMinutes(-15))
             .WithExecution(ct => _services.Api.TurnOn("light.front_porch"))
             .Build();
-
         reg.Register(frontPorchAtSunset);
         
         var turnOffFrontPorch = _factory.EntityAutoOff("light.front_porch", TimeSpan.FromHours(2));
-        
         var turnOnBackPorchWithMotion = _factory.LightOnMotion("binary_sensor.back_porch", "light.back_porch");
-
         var turnOffBackPorch = _factory.LightOffOnNoMotion("binary_sensor.back_porch", "light.back_porch", TimeSpan.FromMinutes(5));
         
         reg.Register(turnOnBackPorchWithMotion);
@@ -63,7 +60,7 @@ The examples above are great for quickly creating simple automations, but what a
 
 To detect if we are home, this example will use a simple helper entity created in Home Assistant. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms. For the sake of simplicity, error checking is omitted.
 
-```
+```csharp 
 using HaKafkaNet;
 namespace MyHome.Dev;
 
@@ -95,7 +92,7 @@ In this example, we implemented the `IAutomation` interface and its two members.
 
 ### Adding Metadata
 On the dashboard, this automation would be shown. Its "source" would be listed as "discovered" indicating that it was found through discovery at startup. Its name would default to `GetType().Name`, which for this example would be `MotionBehaviorTutorial`. If we want a better display, especially if we intend on reusing the automation, we should also implement the `IAutomationMeta` and its one member.
-```
+```csharp 
     public AutomationMetaData GetMetaData() =>
         new()
         {
@@ -109,7 +106,7 @@ At startup, the framework will wrap your automation in a wrapper which will call
 
 ## Reusing custom built automations
 The above automation works great for single use automations. However, we may want to use this automation for other parts of our home. First, we need to decorate the class with the `ExcludeFromDiscovery` attribute. This will tell the discovery process to ignore it and not create a singleton. Next we need to prepare it to accept different entities. Here is the same class with the necessary modifications.
-```
+```csharp 
 using HaKafkaNet;
 namespace MyHome.Dev;
 
@@ -149,7 +146,7 @@ public class MotionBehaviorTuttorial : IAutomation, IAutomationMeta
 }
 ```
 Some of the messaging could be improved, but for demonstration purposes this works. Now what we need is a way to construct it for use in our registry. We could create a helper method in the registry and construct it directly. Alternatively, to use it in multiple registries, we can create a factory extension method.
-```
+```csharp 
 static class FactoryExtensions
 {
     public static IAutomation CreateMotionBehavior(this IAutomationFactory factory, string motion, string light)
