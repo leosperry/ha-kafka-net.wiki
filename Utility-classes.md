@@ -1,5 +1,6 @@
 This page describes several built-in utility classes and enumerations for you to use in your automations.
 
+
 # Bytes
 Several of the service calls exposed by Home Assistant want values between 0 - 255. This class is for when you want to develop with percent values and don't want to do the `byte` conversion. Here is a psuedo representation of the class.
 ```csharp
@@ -21,3 +22,27 @@ public static class Bytes
 }
 ```
 There are several constants defined for percentages and three methods for converting numbers. The method accepting an `int` accepts values between 0 and 100 inclusively. While the `float` and `double` overloads accept values between 0 and 1 inclusively.
+
+# Light models
+HaKafka net gives you three built-in models for working with lights.
+* `LightTurnOnModel` - For setting light values of a color light via the `IHaApiProvider`
+* `LightModel` - For retrieving the state of a white light
+* `ColorLightModel` - For retrieving the state of a color light
+
+Several of the properties for both the `LightTurnOnModel` and `ColorLightModel` are of a built-in type for accessing color properties. These include:
+* HsColor - Hue/Saturation - `float` values
+* RgbTuple - Red, Green, Blue - `byte` values
+* RgbwTuple - Red, Green, Blue, White - `byte` values
+* RgbwwTuple - Red, Green, Blue, White, Warm White - `byte` values
+* XyColor - X and Y - `float` values
+
+Each of these tuples are not built on the .NET `Tuple`, but the behave similarly and have an implicit operator defined so you can write code like the following:
+
+```csharp
+LightTurnOnModel lightSettings = new()
+{
+    EntityId = ["light.my_light"],
+    Brightness = Bytes._75pct,
+    RgbColor = (255, 127, 200)
+};
+```
