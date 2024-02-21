@@ -1,7 +1,7 @@
 This page serves to help with those little things that will make working with HaKafkanet easier.
 
 # Tracking message handling at startup
-During start up, it can take a minute or two for it to churn though thousands of events. In the output, you can see which kafka offsets have been handled. You can then compare that to the current Kafka offset which you can discover from your kafka-ui instance.
+During start up, it can take a minute or two for KafkaFlow to churn though thousands of events. In the output, you can see which kafka offsets have been handled. You can then compare that to the current Kafka offset which you can discover from your kafka-ui instance.
 
 # Separate your transformer from your state handler
 You can run the transformer separately from the state manager where your automations run. This allows you to constantly have the transformers work up to date and have less work to do at startup.
