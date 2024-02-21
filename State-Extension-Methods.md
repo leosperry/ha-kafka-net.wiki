@@ -73,9 +73,9 @@ For clarity only, the following 2 lines are semantically identical.
         var lightState1 = stateChange.ToTyped<OnOff, LightModel>();
         var lightState2 = stateChange.ToLight()
 ```
-The last method for scene controller is particularly useful. The following example is for demonstration purposes only to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller.
+The method for scene controllers is particularly useful. The following example is for demonstration purposes to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller. For brevity, error handling is omitted.
 ```csharp
-public Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
+public Task Execute(HaEntityStateChange stateChange, CancellationToken ct)
 {
     var sceneState = stateChange.ToSceneControllerEvent();
     var keypress = sceneState.New.Attributes?.GetKeyPress();
