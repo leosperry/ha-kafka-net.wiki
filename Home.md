@@ -24,7 +24,7 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 
 # Prebuilt Automations
 * [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
-* Factory Automations - docs coming soon
+* [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations) - Pre-built automations exposed by automation factory.
 
 # Additional Information
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
