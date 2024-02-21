@@ -1,5 +1,5 @@
 HaKafkaNet is driven by state changes published by Home Assistant. Here's an example of a typical state from a light pushed by Home Assistant into Kafka:
-```
+```js
 {
     "attributes": {
         "brightness": 41,
@@ -25,7 +25,7 @@ The top level properties and context properties will always be sent. The state w
 
 # HaEntityStateChange&lt;T&gt;
 Automations are sent an `HaStateChange<HaEntityState>`.
-```
+```csharp 
 public record HaEntityStateChange<T>
 {
     public required EventTiming EventTiming { get; set;}
@@ -39,7 +39,7 @@ The `Old` and `New` properties will represent states as exposed by Home Assistan
 
 # HaEntityState<Tstate, Tattributes>
 The instances of `HaEntityState` sent to automations derive from `HaEntityState<string, JsonElement>` where the generic properties represent the state and attributes respectively. Here is a simplified definition of `HaEntityState<Tstate, Tattributes>`.
-```
+```csharp 
 public record HaEntityState<Tstate, Tattributes> 
 {    
     [JsonPropertyName("entity_id")]
