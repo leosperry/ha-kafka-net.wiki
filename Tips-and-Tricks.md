@@ -1,7 +1,12 @@
 This page serves to help with those little things that will make working with HaKafkanet easier.
 
-* Set your timezone! For accurate times on your dashboard and startup event handling, when running in docker, make sure to set the timezone of your docker container appropriately
-* During start up, it can take a minute or two for it to churn though thousands of events. In the output, you can see which kafka offsets have been handled. You can then compare that to the current Kafka offset which you can discover from your kafka-ui instance.
-* You can run the transformer seperately from the state manager and your automations. This allows you to constantly have the transformers work up to date and have your applications running your automations have less work to do at startup.
-* If you are running a dev instance alongside your production instance, you can reuse the same kafka instance, but it is recommended to change the 'GroupId' in your appsettings.json. This will ensure your development instance does not steal events from your production instance.
-* You can raise state change events by setting them manually in the developer tools of your Home Assisstant instance. This won't change the actual states of your devices, but it will send the events through Kafka.
+## Tracking message handling at startup
+During start up, it can take a minute or two for it to churn though thousands of events. In the output, you can see which kafka offsets have been handled. You can then compare that to the current Kafka offset which you can discover from your kafka-ui instance.
+## Separate your transformer from your state handler
+You can run the transformer separately from the state manager where your automations run. This allows you to constantly have the transformers work up to date and have less work to do at startup.
+## Run a dev instance side-by-side with your production instance.
+You can run a dev instance alongside your production instance and use the same Kafka instance, but it is recommended to change the 'GroupId' in your `appsettings.json` or startup configuration. This will ensure your development instance does not steal events from your production instance.
+## Trigger automations from Home Assistant without needing physical devices
+You can raise state change events by setting them manually in the developer tools of your Home Assistant instance. This won't change the actual states of your devices, but it will send the events through Kafka.
+## Dashboard times
+For accurate times on your dashboard, when running in docker, make sure to set the time zone of your docker container appropriately.
