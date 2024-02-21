@@ -2,11 +2,18 @@ This page serves to help with those little things that will make working with Ha
 
 ## Tracking message handling at startup
 During start up, it can take a minute or two for it to churn though thousands of events. In the output, you can see which kafka offsets have been handled. You can then compare that to the current Kafka offset which you can discover from your kafka-ui instance.
+
 ## Separate your transformer from your state handler
 You can run the transformer separately from the state manager where your automations run. This allows you to constantly have the transformers work up to date and have less work to do at startup.
+
 ## Run a dev instance side-by-side with your production instance.
 You can run a dev instance alongside your production instance and use the same Kafka instance, but it is recommended to change the 'GroupId' in your `appsettings.json` or startup configuration. This will ensure your development instance does not steal events from your production instance.
+
 ## Trigger automations from Home Assistant without needing physical devices
 You can raise state change events by setting them manually in the developer tools of your Home Assistant instance. This won't change the actual states of your devices, but it will send the events through Kafka.
+
+# Entity IDs
+Home Assistant exposes a string as the ID of an Entity. Therefore, almost all interactions with Home Assistant deal with having a string in the format of `<domain>.<id>` which can lead to typos. To aid your development and unit testing, it is recommended to either have a class(es) to store your Entity IDs, or read them from a configuration. This way you can avoid typos and expose all the magic strings to your tests as well.  
+
 ## Dashboard times
 For accurate times on your dashboard, when running in docker, make sure to set the time zone of your docker container appropriately.
