@@ -24,7 +24,16 @@ Many entities will have their `State` property set to a specific subset of value
 
     public static HaEntityStateChange<HaEntityState<SunState, SunAttributes>> ToSun(this HaEntityStateChange change)
 ```
-The `ToOnOff` method is suitable for contact and presence sensors, switches, helper toggle entities, and more.
+The `ToOnOff` method is suitable for contact and presence sensors, switches, helper toggle entities, and more. The following statements are semantically identical
+```csharp
+        if (stateChange.New.State.Equals("on", StringComparison.OrdinalIgnoreCase))
+        { /* do work */}
+
+        var onOffState = stateChange.ToOnOff();
+        if (onOffState.New.State == OnOff.On) 
+        { /* do work */}
+```
+The `OnOff` and `BatteryState` enumerations also have values representing "unknown" and "unavailable" for those times when an entity goes offline.
 
 ## Numbers and Dates
 Several types of sensors expose a value type in the state property. This includes illumination sensors, power meters, and more.
@@ -44,15 +53,46 @@ Several types of sensors expose a value type in the state property. This include
 Similar to the enumeration methods, these have both a non-generic and generic method. The generic version is for converting the attributes. As an example, the following two if statements are semantically identical:
 ```csharp 
         if (int.TryParse(stateChange.New.State, out int stateValue) && stateValue > myThreshold)
-        {
-            // do something
-        }
+        { /* do work */}
 
         var intState = stateChange.ToIntTyped();
         if (intState.New.State > myThreshold)
-        {
-            // do something
-        }
+        { /* do work */}
 ```
-More coming soon.
+
+## Lights and Scene Controllers
+There are three more methods for working with lights and scene controllers.
+```csharp
+    public static HaEntityStateChange<HaEntityState<OnOff, LightModel>> ToLight(this HaEntityStateChange change)
+    public static HaEntityStateChange<HaEntityState<OnOff, ColorLightModel>> ToColoredLight(this HaEntityStateChange change)
+    
+    public static HaEntityStateChange<HaEntityState<DateTime?, SceneControllerEvent>> ToSceneControllerEvent(this HaEntityStateChange change)
+```
+For clarity only, the following 2 lines are semantically identical.
+```csharp
+        var lightState1 = stateChange.ToTyped<OnOff, LightModel>();
+        var lightState2 = stateChange.ToLight()
+```
+The last method for scene controller is particularly useful. The following example is for demonstration purposes only to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller.
+```csharp
+public Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
+{
+    var sceneState = stateChange.ToSceneControllerEvent();
+    var keypress = sceneState.New.Attributes?.GetKeyPress();
+    var button = stateChange.EntityId.Last();
+    return (button,keypress) switch
+    {
+        {button: '1', keypress : KeyPress.KeyPressed } => _services.Api.Toggle("light.light_1"),
+        {button: '1', keypress : KeyPress.KeyHeldDown } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = 10}),
+        {button: '1', keypress : KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_1"], BrightnessStepPct = -25}),
+        {button: '2', keypress : KeyPress.KeyPressed } => _services.Api.Toggle("light.light_2"),
+        {button: '2', keypress : KeyPress.KeyHeldDown } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = 10}),
+        {button: '2', keypress : KeyPress.KeyPressed2x } => _services.Api.LightTurnOn(new LightTurnOnModel(){EntityId = ["lightlight_2"], BrightnessStepPct = -25}),
+        _ => Task.CompletedTask // unassigned
+    };
+}
+```
+
+
+
 
