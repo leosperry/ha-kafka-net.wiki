@@ -15,7 +15,7 @@ There are no restrictions for unit testing your automations. HaKafkaNet has been
 With automations created by either the `IAutomationFactory` or `IAutomationBuilder`, unit testing is not as straight forward. For these automations, you will be passing callbacks into the framework where they will be executed. To help aid in these types of tests, a `TestHarness` has been created for you to use. It can be pulled into your test projet via [a separate nuget package](https://www.nuget.org/packages/HaKafkaNet.TestHarness). It works by accepting your `IAutomationRegistry` instance and provides a means of giving state changes to the framework. When the state is passed in, your automations will trigger with the same automation manager used internally by the framework. You can find an example of using the `TestHarness` [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs). The nuget package has only 2 dependencies. HaKafkaNet and [Moq](https://github.com/devlooped/moq).
 
 The `TestHarness` has several properties to help you 
-```
+```csharp 
     public Mock<IHaEntityProvider> EntityProvider { get; private set; }
     public Mock<IHaApiProvider> ApiProvider { get; private set; }
     public Mock<IHaStateCache> Cache { get; private set; }
@@ -34,12 +34,12 @@ You must call one of the `Initialize()` overloads. Through these overloads, you 
 
 There are also a couple overloads for setting up generic method returns.
 
-```
+```csharp 
 public void SetServiceGenericDefaults<T>(string state) where T : new()
 public void SetServiceGenericDefaults<T>(string state, T atttributes)
 ```
 These are designed for when you are getting entities with strongly typed attributes. For example:
-```
+```csharp 
 _entityProvider.GetEntityState<SunAttributes>("sun.sun")
 ```
 
@@ -48,7 +48,7 @@ Finally, for the "act" portion of your tests, you call one of the `SendSate()` o
 
 ## System Monitor
 If you pass in an `ISystemMonitor` to your `Initialize()` method described above, the `UnhandledException` callback will trigger just like in your production instance. For testing the other to callbacks of the monitor, the test harness has 2 methods to help you.
-```
+```csharp 
 public void RaiseStateHandlerInitialized()
 public void RaiseBadState(params BadEntityState[] badStates)
 ```
