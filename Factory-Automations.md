@@ -10,7 +10,7 @@ Aside from the [sun automations](https://github.com/leosperry/ha-kafka-net/wiki/
     LightOffOnNoMotion LightOffOnNoMotion(IEnumerable<string> motionIds, IEnumerable<string> lightIds, TimeSpan duration);
 ```
 ## EntityAutoOff
-This automation will turn entities off automatically after they turn on. There is no conditional way to prevent it turning off aside from disabling it in the dashboard. It can be used with any entity supporting On/Off states such as lights, switches, smart plugs, and more.
+This automation will turn entities off automatically after they turn on. There is no conditional way to prevent it turning off aside from disabling it in the dashboard or turning off the entity yourself. It can be used with any entity supporting On/Off states such as lights, switches, smart plugs, and more.
 
 ## LightOnMotion
 The first parameter is for motion/presence detectors or any entity exposing On/Off behavior. The second is for any lights/switches/etc. that you want to turn on when an entity from the first parameter reports "on".
