@@ -1,6 +1,5 @@
 This page describes several built-in utility classes and enumerations for you to use in your automations.
 
-
 # Bytes
 Several of the service calls exposed by Home Assistant want values between 0 - 255. This class is for when you want to develop with percent values and don't want to do the `byte` conversion. Here is a psuedo representation of the class.
 ```csharp
@@ -11,7 +10,7 @@ public static class Bytes
         One = 1,
         _5pct = 12,
         _10pct = 25,
-        // ... all values in increments of 5% and 33% and 66%
+        // ... all values in increments of 5% and 33% and 67%
         _95pct = 242,
         _100pct = 255,
         Max = 255;
@@ -46,3 +45,40 @@ LightTurnOnModel lightSettings = new()
     RgbColor = (255, 127, 200)
 };
 ```
+
+# Enumerations
+For entities where the `State` property is always a select set of values, HaKafkaNet provides a few common enumerations.
+```csharp
+public enum OnOff
+{
+    On, Off, Unknown, Unavailable
+}
+
+public enum BatteryState
+{
+    Charging, Discharging, Not_Charging, Unknown, Unavailable
+}
+
+public enum SunState
+{
+    Above_Horizon, Below_Horizon
+}
+
+public enum KeyPress
+{
+    KeyHeldDown, KeyPressed, KeyPressed2x, KeyPressed3x, KeyPressed4x, KeyPressed5x, KeyReleased
+}
+```
+> Note: The `HaEntityStateChange` extension method that converts incoming state changes for a scene controller does not expose the key press as a `KeyPress`. Instead it exposes a string and provides an extension method for converting it to an `KeyPress` enumeration. That way, if your scene controller is non-standard, you can still get the value.
+
+There is one more enumeration for sending commands to a remote. It was built specifically based on Roku documentation, but may work for other devices as well. Here is a partial representaion:
+```csharp
+public enum RokuCommands
+{
+    back, down, enter, find_remote, forward, home,
+    info, left, play, power, reverse, right, search,
+    select, up, volume_down, volume_mute, volume_up
+    // several more values omitted for brevity
+}
+```
+
