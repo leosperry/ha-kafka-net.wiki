@@ -15,7 +15,7 @@ The `GetAttributes<T>` method will return you the entire `Attributes` object par
 The `GetFromAttributes<T>` method is for those times you have a an entity from an integration not natively supported and you want to retrieve a single value from the attributes without needing to create a model to parse all the attributes.
 
 ## Bad()
-For a myriad of reasons, entities go off-line or become unresponsive. The `Bad()` method is for quickly identifying those scenarios. The following Boolean assignments are semantically identical.
+For a myriad of reasons, entities go off-line or become unresponsive. The `Bad()` method is for quickly identifying those scenarios. The following Boolean assignments are functionally equivalent.
 ```csharp
     var entity = await _services.EntityProvider.GetEntity("domain.id");
 
@@ -53,7 +53,7 @@ Many entities will have their `State` property set to a specific subset of value
 
     public static HaEntityStateChange<HaEntityState<SunState, SunAttributes>> ToSun(this HaEntityStateChange change)
 ```
-The `ToOnOff` method is suitable for contact and presence sensors, switches, helper toggle entities, and more. The following statements are semantically identical
+The `ToOnOff` method is suitable for contact and presence sensors, switches, helper toggle entities, and more. The following statements are semantically identical.
 ```csharp
         if (stateChange.New.State.Equals("on", StringComparison.OrdinalIgnoreCase))
         { /* do work */}
@@ -93,11 +93,11 @@ Similar to the enumeration methods, these have both a non-generic and generic me
 There are three more methods for working with lights and scene controllers.
 ```csharp
     public static HaEntityStateChange<HaEntityState<OnOff, LightModel>> ToLight(this HaEntityStateChange change)
-    public static HaEntityStateChange<HaEntityState<OnOff, ColorLightModel>> ToColoredLight(this HaEntityStateChange change)
+    public static HaEntityStateChange<HaEntityState<OnOff, ColorLightModel>> ToColorLight(this HaEntityStateChange change)
     
     public static HaEntityStateChange<HaEntityState<DateTime?, SceneControllerEvent>> ToSceneControllerEvent(this HaEntityStateChange change)
 ```
-For clarity only, the following 2 lines are semantically identical.
+For clarity only, the following 2 lines are functionally equivalent.
 ```csharp
         var lightState1 = stateChange.ToTyped<OnOff, LightModel>();
         var lightState2 = stateChange.ToLight()
