@@ -16,15 +16,15 @@ public static class Bytes
         _100pct = 255,
         Max = 255;
     
-    public static byte PercentToByte(int percent) { /* conversion */}
-    public static byte PercentToByte(float percent) { /* conversion */}
-    public static byte PercentToByte(double percent) { /* conversion */}
+    public static byte PercentToByte(int percent) {/* conversion code*/}
+    public static byte PercentToByte(float percent) {/* conversion code*/}
+    public static byte PercentToByte(double percent) {/* conversion code*/}
 }
 ```
 There are several constants defined for percentages and three methods for converting numbers. The method accepting an `int` accepts values between 0 and 100 inclusively. While the `float` and `double` overloads accept values between 0 and 1 inclusively.
 
 # Light models
-HaKafka net gives you three built-in models for working with lights.
+HaKafkaNet gives you three built-in models for working with lights.
 * `LightTurnOnModel` - For setting light values of a color light via the `IHaApiProvider`
 * `LightModel` - For retrieving the state of a white light
 * `ColorLightModel` - For retrieving the state of a color light
