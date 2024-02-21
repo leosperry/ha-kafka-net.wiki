@@ -23,8 +23,8 @@ For a myriad of reasons, entities could go off-line or become unresponsive. The 
     bool badHard = 
         entity is null ||
         entity.State is null ||
-        !entity.State.Equals("unknown", StringComparison.OrdinalIgnoreCase) ||
-        !entity.State.Equals("unavailable", StringComparison.OrdinalIgnoreCase);
+        entity.State.Equals("unknown", StringComparison.OrdinalIgnoreCase) ||
+        entity.State.Equals("unavailable", StringComparison.OrdinalIgnoreCase);
 ```
 
 # HaEntityStateChange Extensions
