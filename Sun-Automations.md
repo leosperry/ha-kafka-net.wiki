@@ -24,7 +24,7 @@ All sun-base automations use "sun.sun" as a singular trigger id. This is not ove
 
 ##  Event Timings
 All sun-based automations use a default value for their timings. This is overridable.
-```csharp 
+```csharp
     public const EventTiming DEFAULT_SUN_EVENT_TIMINGS = 
         EventTiming.PostStartup | EventTiming.PreStartupSameAsLastCached | 
         EventTiming.PreStartupPostLastCached | EventTiming.PreStartupNotCached;
