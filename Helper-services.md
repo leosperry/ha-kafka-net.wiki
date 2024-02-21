@@ -1,5 +1,5 @@
 The `IHaServices` is a convenient way to get access to Home Assistant functionality. It can be injected into your automations or `IAutomationRegistry` implementations.
-```
+```csharp 
 public interface IHaServices
 {
     public IHaApiProvider Api { get; }
@@ -11,7 +11,7 @@ public interface IHaServices
 ## IEntityStateProvider 
 The  `IHaStateCache` and `IHaEntityProvider` interfaces both implement `IEntityStateProvider`. The cache is used by the framework in a Kafka message handler to cache all states reported by Home Assistant. The `IHaEntityProvider` interface is described below.
 > Note: previous implementations of these two interfaces had other similar methods defined. Those methods have been marked obsolete in favor of a more consistent interface. 
-```
+```csharp 
 public interface IEntityStateProvider
 {
     Task<HaEntityState?> GetEntity(string entityId, CancellationToken cancellationToken = default);
@@ -34,7 +34,7 @@ The `IHaEntityProvider` wraps both the cache and the API. First, it will attempt
 
 > Tip: When you set up your Home Assistant Kafka integration, you may not have it report all entities. You can do this to save processing and disk space. Depending on your setup, you may end up with hundreds of thousands or more entity states per week being reported. In this case, entities would not be in the cache.
 
-```
+```csharp 
 public interface IHaEntityProvider
 {
     Task<HaEntityState?> GetEntityState(string entity_id, CancellationToken cancellationToken = default);
