@@ -7,7 +7,8 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 # Practical Examples and Information
 * [Getting Started](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started) - Provides information on setting up your environment.
 * [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) - Once you're up and running, this page will help you create automations.
-* [State Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) - Access your entities with strongly typed properties and make the mundane easy.
+* [State Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) - Access your strongly typed properties in automations and make the mundane easy.
+* [Entity Provider Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/Entity-Provider-Extension-Methods) - Retrieve strongly typed entities from cache or Home Assistant
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) - Build with confidence.
 
 # Detailed Documentation
