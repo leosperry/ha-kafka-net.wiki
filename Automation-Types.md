@@ -2,7 +2,7 @@ There are two ways of creating automations. You can either use the [`IAutomation
 
 Currently, there are 3 main automation types: Simple Automations which implement `IAutomation` and two types which implement the `IDelayableAutomation` interface. Those types implement the `IConditionalAutomation` and `ISchedulableAutomation` interfaces. All of the above interfaces implement the `IAutomationBase` interface:
 # IAutomationBase
-```
+```csharp 
 public interface IAutomationBase
 {
     EventTiming EventTimings { get => EventTiming.PostStartup; }
@@ -11,7 +11,7 @@ public interface IAutomationBase
 ```
 ## EventTimings
 The `EventTimings` property tells the framework which events you care about. As you can see, it has a default implementation that only returns events after the application starts. However, at startup, the framework will read all messages from the topic which may or may not be compacted. This means that it will handle the latest entity state for all entities even if your application was not running when the events were created. If the topic has not compacted, it might handle older events. The `EventTimings` property will allow you to handle those events if you choose. For example your automation might have a line that looks like this: 
-```
+```csharp 
 public EventTiming EventTimings { get => 
     EventTiming.PreStartupSameAsLastCached | EventTiming.PreStartupPostLastCached | EventTiming.PostStartup; 
 }
@@ -27,7 +27,7 @@ All state changes for all entities with an ID that matches any of the ID's retur
 **This is the primary interface used to trigger all calls into your automations.** In fact, all automations end up being wrapped in an automation which implements this interface. In addition to the two members above, it exposes the `Execute` method. 
 
 You can add as many implementations of `IAutomation` as you need. All of them will be discovered at startup and will be registered as a singleton into the DI container. If you would like to have multiple instances of your automation, you must decorate your class with the `ExcludeFromDiscoveryAttribute` and register them via an [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry). See [Tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) for a detailed explanation. 
-```
+```csharp 
 public interface IAutomation
 {
     Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken);
@@ -40,7 +40,7 @@ Assuming the event timing and entity id of the state change matches your automat
 
 # IDelayableAutomation
 Both the `IConditionalAutomation` and `ISchedulableAutomation` implement the `IDelayableAutomation` interface.
-```
+```csharp 
 public interface IDelayableAutomation : IAutomationBase
 {
     bool ShouldExecutePastEvents { get => false; }
@@ -66,7 +66,7 @@ Unlike simple automations that fire immediately upon a state change, delayed aut
 
 # `IConditionalAutomation`
 The conditional automation is intended to ensure a state remains constant for a duration of time before it is executed. In addition to the members exposed by `IDelayableAutomation` it exposes one more.
-```
+```csharp 
 public interface IConditionalAutomation
 {
     TimeSpan For{ get; }
@@ -86,7 +86,7 @@ See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNe
 
 # ISchedulableAutomation
 Unlike the conditional automation that wants some state to exist for an amount of time before it triggers, the schedulable automation is intended for when information about scheduling exists in the state change itself. For example, when the `sun.sun` state changes, it tells you when the next sun rise/set/etc. will occur. In addition to the `IDelayableAutomation` members, it exposes two more
-```
+```csharp 
 public interface ISchedulableAutomation : IDelayableAutomation
 {
     bool IsReschedulable { get; }
