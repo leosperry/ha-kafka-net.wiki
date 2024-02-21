@@ -22,8 +22,9 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
 * [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) - Global exception handling and monitoring non-responsive entities
 
-# Prebuilt Automations and Utilities
+# Prebuilt Automations
 * [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
+* Factory Automations - docs coming soon
 
 # Additional Information
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
