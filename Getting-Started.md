@@ -18,10 +18,7 @@
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
   - You may need to use port `9094`
   - Set the topic to the same name as the first topic you created in Kafka.
-  - It is recommended to set an `include_domains` filter, otherwise you will produce hundreds of thousands of events every week. You should include all domains for all entities that you plan to respond to or inspect in your automaions. For the included examples to run, you should, at a minimum, include:
-     - `light`
-     - `input_button`
-  - Recommended minimum
+  - It is recommended to set an `include_domains` filter, otherwise you could likely produce hundreds of thousands of events, or more, every week. You should include all domains for all entities that you plan to respond to or inspect in your automations. The following are the minimum recommended domains to include:
      - `light`
      - `switch`
      - `event` - required for most scene controllers
