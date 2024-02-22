@@ -27,7 +27,7 @@
      - `sensor` - other sensors like humidity and power meters
      - `input_button` - common helper entities
      - `input_boolean` - common helper entities
-  - Other common domains include `schedule` and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
+     - Other common domains include `schedule` and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
 ## 2. Choose a set-up for your dev environment.
