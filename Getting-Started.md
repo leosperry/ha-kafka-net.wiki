@@ -3,6 +3,7 @@
   - If you have your own Kafka instance and Redis, you can skip this step
   - In the infrastructure folder you will find a `docker-compose.yml` file to help you.
     - To use this file, you will need to edit the values for the external listner of `KAFKA_CFG_ADVERTISED_LISTENERS` and persistent storage.
+
 * Create 2 Topics in Kafka
   - If you used the above mentioned `docker-compose.yml`, you will have a Kafka-UI instance exposed on port `8080`
   - The first topic is where Home Assistant will deposit messages for all state changes. 
@@ -11,6 +12,7 @@
   - The second topic is where the transformer in HaKafkaNet will deposit messages that do use the `Key` field.
     - Set your retention policy to compact.
     - Optionally add a custom parameter named `max.compaction.lag.ms` to force compaction to run more often which should save space and prevent excessively handling of old messages at startup.
+
 * Add the Kafka integration to Home assistant
   - Edit your `configuration.yaml` file.
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
@@ -19,7 +21,16 @@
   - It is recommended to set an `include_domains` filter, otherwise you will produce hundreds of thousands of events every week. You should include all domains for all entities that you plan to respond to or inspect in your automaions. For the included examples to run, you should, at a minimum, include:
      - `light`
      - `input_button`
-  - Other common domains include `binary_sensor` for motion detectors,`sensor` for other sensors, and `sun`. You might also want to add other helper domains, usually prefixed with `input_*`
+  - Recommended minimum
+     - `light`
+     - `switch`
+     - `event` - required for most scene controllers
+     - `sun` - required for built-in sun-based automations
+     - `binary_sensor` - most motion/presence and contact sensors
+     - `sensor` - other sensors like humidity and power meters
+     - `input_button` - common helper entities
+     - `input_boolean` - common helper entities
+  - Other common domains include `schedule` and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
 ## 2. Choose a set-up for your dev environment.
