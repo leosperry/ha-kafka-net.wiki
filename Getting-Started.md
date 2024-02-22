@@ -23,7 +23,7 @@
      - `switch`
      - `event` - required for most scene controllers
      - `sun` - required for built-in sun-based automations
-     - `binary_sensor` - most motion/presence and contact sensors
+     - `binary_sensor` - most motion, presence, and contact sensors
      - `sensor` - other sensors like humidity and power meters
      - `input_button` - common helper entities
      - `input_boolean` - common helper entities
