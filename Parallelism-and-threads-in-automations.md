@@ -10,10 +10,10 @@ HaKafkaNet does not think about scheduling in these terms. This article is to de
 For automations that implement the `IAutomation` interface directly, your automation will fire every time an associated entity has a state change. All triggering of automations in HaKafKaNet in this sense run in what Home Assistant would call "Parallel".
 
 ## Delayed Automations
-All automations that implement the `IDelayableAutomation` interface, which includes both `ICondionalAutomation` and `ISchedulableAutomation` will only have 1 instance of a delay per instance of the automation. So, in a way this aligns with what Home Assistant would call "Single". However, once the automation's delay has elapsed and the execution portion of the automation is running, the automation no longer has a delay scheduled. At that point, if you have long-running tasks, they could be running in parallel.
+All automations that implement the `IDelayableAutomation` interface, which includes both `ICondionalAutomation` and `ISchedulableAutomation` will only have 1 instance of a delay per instance of the automation. So, in a way this aligns with what Home Assistant would call "Single". 
 
 ## Final thoughts
 * HaKafkanet does not take an explicit stance on parallelism other than what was described above. 
-* Generally speaking, your automations could be running in parallel (excluding the delay in delayed automations)
+* Generally speaking, simple automations run in parallel, while delayed automations run in what Home Assistant calls "Single"
 
 In your automation you could enforce Single, Restart, or Queued, but it is up to you. Each time your automation executes, it will be on a separate thread. So, you'll need to account for shared resources amongst multiple threads and possibly create your own `CancellationTokenSource`. In the case that you do need to create your own `CancellationTokenSource`, it is recommended to use the `CancellationTokenSource.CreateLinkedTokenSource(cancellationToken)` method, which will allow your tokens to also be linked to shutdown events. This is a strategy used internally in the `DelayableAutomationWrapper` to keep track of running delays.
