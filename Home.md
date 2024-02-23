@@ -27,6 +27,7 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 * [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations) - Pre-built automations exposed by `IAutomationFactory`.
 
 # Additional Information
+* [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that can survive restarts. 
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
 * [Automated Testing](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) - Information about unit testing and component testing with the Test Harness
 * [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling) - Working with scheduling automations
