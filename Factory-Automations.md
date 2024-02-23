@@ -8,6 +8,9 @@ Aside from the [sun automations](https://github.com/leosperry/ha-kafka-net/wiki/
     LightOnMotionAutomation LightOnMotion(IEnumerable<string> motionId, IEnumerable<string> lightId);
     LightOffOnNoMotion LightOffOnNoMotion(string motionId, string lightId, TimeSpan duration);
     LightOffOnNoMotion LightOffOnNoMotion(IEnumerable<string> motionIds, IEnumerable<string> lightIds, TimeSpan duration);
+    SchedulableAutomation DurableAutoOn(string entityId, TimeSpan timeToLeaveOff);
+    SchedulableAutomation DurableAutoOff(string entityId, TimeSpan timeToLeaveOn);
+    SchedulableAutomation DurableAutoOffOnEntityOff(string entityToTurnOff, string triggerEntity, TimeSpan timeToLeaveOn);
 ```
 ## EntityAutoOff
 This automation will turn entities off automatically after they turn on. There is no conditional way to prevent it turning off aside from disabling it in the dashboard or turning off the entity yourself. It can be used with any entity supporting On/Off states such as lights, switches, smart plugs, and more.
@@ -17,3 +20,11 @@ The first parameter is for motion/presence detectors or any entity exposing On/O
 
 ## LightOffOnNoMotion
 The counterpart to `LightOnMotion` which behaves similarly in regards to the first and second parameters.
+
+## Durable automations
+Durable automations will survive restarts. The `DurableAutoOffOnEntityOff` method is same as `LightOffOnNoMotion` except that it is durable and named more appropriately to its function. To turn a light off after not motion is detected, you would write this:
+```
+    _factory.DurableAutoOffOnEntityOff(
+        "light.my_light", "binary_sensor.my_motion_sensor", 
+        TimeSpan.FromMinutes(5));
+```
