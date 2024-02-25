@@ -4,16 +4,7 @@ It is important to understand how the `EventTiming` enumeration is used to handl
 
 By default, most automations only listen to events where the timing is set to `EventTiming.PostStartup`. So, for example, when you have an automation to turn on a light based on a motion/presence sensor, the light will only turn on at the moment motion is detected. Events in this scenario that happened before startup will not be handled.
 
-You can however set the `EventTimings` property of your automations to any value. For example, the `SunAutomation` abstract class defines a constant which is used as default for all [sun based automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations):
-```csharp 
-    public const EventTiming DEFAULT_SUN_EVENT_TIMINGS = 
-        EventTiming.PostStartup | EventTiming.PreStartupSameAsLastCached | 
-        EventTiming.PreStartupPostLastCached | EventTiming.PreStartupNotCached;
-```
-
-This is done to aid you in making sure any sun-based automations are appropriately scheduled. Let's say for example that you had an automation scheduled to turn on a light at sunset. However, you stopped your application just before sunset and restarted it just after. In this case, if your automation was set to `EventTiming.PostStartup`, it would miss the event and light would remain off. By listening for pre-startup events, your automation can ensure that the light is appropriately turned on.
-
-> Note: If your application was down for more than 12 hours, and Kafka topic compaction has not run, there could be events of multiple related events stored in the Kafka topic that your application could attempt to handle. e.g. Sunrise and Sunset, or solar Noon and solar Midnight. In which case, given the above example, a light may turn on then off or vice versa.
+You can however set the `EventTimings` property of your automations to any value. For example, the `SunAutomation` abstract class uses the `EventTiming.Durable` value, which is used with some other strategies to make all sun-based automations are [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations), meaning that they survive restarts of either Home Assistant or HaKafkaNet. 
 
 Here is the `EventTiming` enumeration as defined by the framework.
 ```csharp 
