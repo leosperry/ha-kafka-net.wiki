@@ -22,9 +22,10 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
 * [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) - Global exception handling and monitoring non-responsive entities
 
-# Prebuilt Automations
+# Prebuilt Automations and helpers
 * [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
 * [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations) - Pre-built automations exposed by `IAutomationFactory`.
+* [Scene Controllers](https://github.com/leosperry/ha-kafka-net/wiki/Scene-Controllers) - Methods/classes for working with scene controllers
 
 # Additional Information
 * [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that can survive restarts. 
