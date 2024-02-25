@@ -81,4 +81,5 @@ public enum RokuCommands
     // several more values omitted for brevity
 }
 ```
-
+# Scene controllers
+There are a few utility methods/classes for working with scene controllers. See [Scene Controllers](https://github.com/leosperry/ha-kafka-net/wiki/Scene-Controllers) for more information.
