@@ -102,7 +102,7 @@ For clarity only, the following 2 lines are functionally equivalent.
         var lightState1 = stateChange.ToTyped<OnOff, LightModel>();
         var lightState2 = stateChange.ToLight()
 ```
-The method for scene controllers is particularly useful. The following example is for demonstration purposes to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller. For brevity, error handling is omitted.
+The method for scene controllers is particularly useful. The following example is for demonstration purposes to show possibilities. It assumes that your automation is listening to all the button entities of a scene controller. For brevity, error handling is omitted. See [Scene Controllers](https://github.com/leosperry/ha-kafka-net/wiki/Scene-Controllers) for more information.
 ```csharp
 public Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
 {
