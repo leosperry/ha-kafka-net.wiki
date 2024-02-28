@@ -15,6 +15,8 @@ The simplest way to create a durable automation is to use either the `IAutomatio
 ```
 The factory also has a method for creating any durable automation called `CreateDurable`.
 
+> Note: At startup, when the state change is passed to your automation, the old and new values could be the same in the case that the event currently being handled is the same as the previously cached item from the last time your application was running. In this case, if you are looking for a state to change, you will be unaware of what the previous state was.
+
 The automation builder also has a method for making automations durable:
 ```csharp
     _builder.CreateSchedulable(true)
