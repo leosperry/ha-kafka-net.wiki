@@ -28,8 +28,6 @@ The automation builder also has a method for making automations durable:
         .Build();
 ```
 
-> Note: At startup, when the state change is passed to your automation, the old and new values could be the same in the case that the event currently being handled is the same as the previously cached item from the last time your application was running. In this case, if you are looking for a state to change, you will be unaware of what the previous state was. For the moment, it is recommended that for durable automations that you only check the current state and not look for a state change. (update for this coming in the next version)
-
 # Creating a durable automation from scratch
 If you wish to create a reusable durable automation, you have two options: 
 * Create a class that derives from the `SchedulableAutomationBase` class 
