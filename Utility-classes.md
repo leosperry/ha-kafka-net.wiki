@@ -46,6 +46,16 @@ LightTurnOnModel lightSettings = new()
 };
 ```
 
+# Geolocation models
+HaKafkaNet exposes several Geolocation models for you to use including:
+* ZoneModel
+* DeviceTrackerModel
+* PersonModel
+The above models implement the most common properties you will need. However, some integrations may expose additional properties. If you need them, you can create a model derived from one of these models to suit your needs.
+
+# Sun
+Home assistant has a `sun.sun` entity. The `SunAttributes` model is used by all the prebuilt [sun-based](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) automations. You can of course register your own automation to listen for sun events and use this model. 
+
 # Enumerations
 For entities where the `State` property is always a select set of values, HaKafkaNet provides a few common enumerations.
 ```csharp
