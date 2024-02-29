@@ -51,6 +51,7 @@ HaKafkaNet exposes several Geolocation models for you to use including:
 * ZoneModel
 * DeviceTrackerModel
 * PersonModel
+
 The above models implement the most common properties you will need. However, some integrations may expose additional properties. If you need them, you can create a model derived from one of these models to suit your needs.
 
 # Sun
