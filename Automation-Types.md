@@ -85,7 +85,7 @@ This represents the amount of time to delay execution after the first time that 
 See [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ConditionalAutomationExample.cs) for an example of using `IConditionalAutomation`
 
 # ISchedulableAutomation
-Unlike the conditional automation that wants some state to exist for an amount of time before it triggers, the schedulable automation is intended for when information about scheduling exists in the state change itself. For example, when the `sun.sun` state changes, it tells you when the next sun rise/set/etc. will occur. In addition to the `IDelayableAutomation` members, it exposes two more
+Unlike the conditional automation that wants some state to exist for an amount of time before it triggers, the schedulable automation is intended for when information about scheduling exists in the state change itself. For example, when the `sun.sun` state changes, it tells you when the next sun rise/set/etc. will occur. You could also use the `LastUpdatedDate` property of an entity, which is used by the pre-built durable automations. In addition to the `IDelayableAutomation` members, it exposes two more:
 ```csharp 
 public interface ISchedulableAutomation : IDelayableAutomation
 {
