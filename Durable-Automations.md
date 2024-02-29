@@ -31,79 +31,11 @@ The automation builder also has a method for making automations durable:
 > Note: At startup, when the state change is passed to your automation, the old and new values could be the same in the case that the event currently being handled is the same as the previously cached item from the last time your application was running. In this case, if you are looking for a state to change, you will be unaware of what the previous state was. For the moment, it is recommended that for durable automations that you only check the current state and not look for a state change. (update for this coming in the next version)
 
 # Creating a durable automation from scratch
-If you wish to create a reusable durable automation, you have two options: either create a class that derives from the `SchedulableAutomationBase` class or create a class that implements `ISchedulableAutomation` and set a few properties accordingly. Below is a template of the latter. The former may be an easier solution for you.
-```csharp
-using HaKafkaNet;
+If you wish to create a reusable durable automation, you have two options: 
+* Create a class that derives from the `SchedulableAutomationBase` class 
+* Create a class that implements `ISchedulableAutomation` and set a few properties accordingly. 
 
-namespace MyHome.Dev;
+The example app has examples of both [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ExampleDurableAutomation.cs) and [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/ExampleDurableAutomation2.cs)..
 
-public class ExampleDurableAutomation : ISchedulableAutomation
-{
-    private DateTime? _nextScheduled;
-
-    public bool IsReschedulable => true;
-
-    /// <summary>
-    /// This property is a part of IAutomation and has a default implementation
-    /// To create a durable automation, you should override this behavior
-    /// </summary>
-    public EventTiming EventTimings { get => EventTiming.Durable; }
-
-    /// <summary>
-    /// This property is a part of IDelayableAutomation and has a default implementation
-    /// If you want to handle events when the time elapsed prior to start up (during a restart)
-    /// you should override this behavior and return true.
-    /// </summary>
-    public bool ShouldExecutePastEvents { get => true; }
-
-    public ExampleDurableAutomation(/*inject any services you need*/)
-    {
-        
-    }
-
-    public Task<bool> ContinuesToBeTrue(HaEntityStateChange haEntityStateChange, CancellationToken ct)
-    {
-        /*
-        this method will be called when a state change happens
-        you should track what time you want the automation to run
-        in this case you would set _nextScheduled.
-        If this method returns true, GetNextScheduled will be called
-        */
-        bool shouldContinue = false; // add your logic here
-        if (shouldContinue)
-        {
-            // set _nextScheduled
-            _nextScheduled = DateTime.Now.AddMinutes(5);
-        }
-        else
-        {
-            _nextScheduled = null;
-        }
-        return Task.FromResult(shouldContinue);
-    }
-
-    public Task Execute(CancellationToken ct)
-    {
-        // add your execution logic here
-        throw new NotImplementedException();
-    }
-
-    public DateTime? GetNextScheduled()
-    {
-        /*
-        the framework will call this method to get the next scheduled time
-        if you return null here, it will cancel the automation the same
-        as if ContinuesToBeTrue returned false
-        */
-        return _nextScheduled;
-    }
-
-    public IEnumerable<string> TriggerEntityIds()
-    {
-        yield return "domain.entity";
-    }
-}
-
-```
 
 
