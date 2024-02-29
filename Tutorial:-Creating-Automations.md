@@ -58,7 +58,7 @@ The examples above are great for quickly creating simple automations, but what a
   * If I am home, turn on the entryway light
   * Otherwise, send a notification to my phone
 
-To detect if we are home, this example will use a simple helper entity created in Home Assistant. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms. For the sake of simplicity, error checking is omitted.
+To detect if we are home, this example will use a single person entity. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms. For the sake of simplicity, error checking is omitted.
 
 ```csharp 
 using HaKafkaNet;
@@ -76,8 +76,8 @@ public class MotionBehaviorTutorial : IAutomation
 
     public async Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
     {
-        var homeState = await _services.EntityProvider.GetEntityState("input_boolean.am_home", cancellationToken);
-        var isHome = homeState?.State == "on";
+        var homeState = await _services.EntityProvider.GetPersonEntity("person.name", cancellationToken);
+        var isHome = homeState?.IsHome() ?? false;
 
         if (isHome)
             await _services.Api.TurnOn("light.entry_way");
