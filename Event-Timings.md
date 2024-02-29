@@ -37,6 +37,11 @@ public enum EventTiming
     /// </summary>
     PostStartup =                   0b100000,
     /// <summary>
+    /// Used for making durable schedulable automations, but will not trigger event if item was not cached.
+    /// For certain edge cases where the cache was wiped and compaction has not run, where old events may exist in topic
+    /// </summary>
+    DurableIfCached =               0b110100,
+    /// <summary>
     /// Primarily used for schedulable events that need to survive restarts 
     /// </summary>
     Durable =                       0b110101,
@@ -47,7 +52,7 @@ public enum EventTiming
 }
 ```
 ## Druable
-The durable entry is intended for schedulable automations to be [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) (survive restarts).
+The `Durable` and `DurableIfCached` entries are intended for schedulable automations to be [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) (survive restarts). The prebuilt, durable automations, including the sun-based automations use `Durable` by default. In most cases, this will suite your needs. However, if your cache is cleared before startup, and your system has been down for a while, and your automation is configured with `ShouldExecutePastEvents` as true, there could be cases where a durable automation could handle multiple outdated events at start up. If this is a case you are worried about, you should use the `DurableIfCached` option instead. 
 
 
 
