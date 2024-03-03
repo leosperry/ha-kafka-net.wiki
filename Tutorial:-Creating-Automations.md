@@ -28,7 +28,7 @@ public class TutorialRegistry : IAutomationRegistry
         var turnOffBackPorch = _factory.LightOffOnNoMotion("binary_sensor.back_porch", "light.back_porch", TimeSpan.FromMinutes(5));
         
         reg.Register(turnOnBackPorchWithMotion);
-        reg.RegisterMultiple([turnOffBackPorch, turnOffFrontPorch]);
+        reg.RegisterMultiple(turnOffBackPorch, turnOffFrontPorch);
 
         var frontPorchAtSunset = _builder.CreateSunAutomation(SunEventType.Set)
             .WithOffset(TimeSpan.FromMinutes(-15))
