@@ -23,27 +23,28 @@ public class TutorialRegistry : IAutomationRegistry
 
     public void Register(IRegistrar reg)
     {
-        var frontPorchAtSunset = _builder.CreateSunAutomation(SunEventType.Set)
-            .WithOffset(TimeSpan.FromMinutes(-15))
-            .WithExecution(ct => _services.Api.TurnOn("light.front_porch"))
-            .Build();
-        reg.Register(frontPorchAtSunset);
-        
-        var turnOffFrontPorch = _factory.EntityAutoOff("light.front_porch", TimeSpan.FromHours(2));
+        var turnOffFrontPorch = _factory.DurableAutoOff("light.front_porch", TimeSpan.FromHours(2));
         var turnOnBackPorchWithMotion = _factory.LightOnMotion("binary_sensor.back_porch", "light.back_porch");
         var turnOffBackPorch = _factory.LightOffOnNoMotion("binary_sensor.back_porch", "light.back_porch", TimeSpan.FromMinutes(5));
         
         reg.Register(turnOnBackPorchWithMotion);
         reg.RegisterMultiple([turnOffBackPorch, turnOffFrontPorch]);
+
+        var frontPorchAtSunset = _builder.CreateSunAutomation(SunEventType.Set)
+            .WithOffset(TimeSpan.FromMinutes(-15))
+            .WithExecution(ct => _services.Api.TurnOn("light.front_porch"))
+            .Build();
+        reg.Register(frontPorchAtSunset);
     }
 }
 
 ```
 There, you just created your first 4 automations. Only one registry is needed, but you can have as many automation registries as you want. This can make it easier to structure your code by area or any category you choose. Here's a breakdown of the four automations created above:
-1. Sunset automation created using the builder with an offset to have the automation run 15 minutes before sunset. There is also a facotry method for doing this, or you can construct one by calling it's contructor.
-2. EntityAutoOff - This is a handy prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
-3. LightOnMotion - Another prebuilt automation that ties motion sensors and lights together
-4. LightOffOnNoMotion - The counterpart to LightOnMotion
+
+1. EntityAutoOff - This is a durable prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
+2. LightOnMotion - Another prebuilt automation that ties motion sensors and lights together
+3. LightOffOnNoMotion - The counterpart to LightOnMotion
+4. Sunset automation created using the builder with fluent syntax. It has an offset to run 15 minutes before sunset. There is also a similar factory method available.
 
 
 HaKafkaNet is driven by state changes being sent from home assistant. In those state-change events, an entity will be sent in the form of `<domain>.<entity name>`. You can see that in the above example with entities such as `"binary_sensor.back_porch"`.
