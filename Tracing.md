@@ -56,8 +56,6 @@ This code was created for demonstration purposes only. It shows how different lo
                 _logger.LogError(ex, ex.Message);
                 _logger.LogCritical(ex, ex.Message);
             }
-            await Task.Delay(7000);
-            _logger.LogInformation("finished");
         }));
 ```
 Given the code above, here is an example output. The first log details have been expanded.
