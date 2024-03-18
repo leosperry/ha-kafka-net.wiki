@@ -1,3 +1,5 @@
+> Note: Version 5 updates to this documentation coming soon.
+
 Version 2 of HaKafkaNet ships with a minimal UI. The UI is not intended for creating automations. It is intended to show you information about your system and allow you to quickly enable/disable automations.
 
 Here is a screenshot of the dashboard when using the [example app](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp).
