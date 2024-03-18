@@ -21,6 +21,7 @@ Documentation is currently being updated to reflect version 4. Some pages may st
 * [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) - Control startup behavior
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
 * [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) - Global exception handling and monitoring non-responsive entities
+* [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) - Observability through tracing. Configure log tracing to get the most benefit. 
 
 # Prebuilt Automations and helpers
 * [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
