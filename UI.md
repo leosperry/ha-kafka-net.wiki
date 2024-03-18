@@ -42,6 +42,14 @@ The automation details page has 2 sections. The top lists detailed Information a
 
 ![Image of details view](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/AutomationDetail-V5_1.PNG)
 
+The bottom section of the page lists [trace information](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) from each time your automation ran. Traces are listed in reverse-chronological order. Within each trace, if you have enabled log tracing, logs will be listed in chronological order. 
+
+There are 2 main types of trace: Trigger and Delayed-Execution. The latter will only appear if your automation is delayable as described above. 
+
+Trigger automations will also display the state change as sent by Home Assistant and recorded by the framework.
+
+If your automation is delayable, the last log entry will show what `ContinuesToBeTrue()` returned.
+
 
 
 
