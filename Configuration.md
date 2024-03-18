@@ -8,6 +8,67 @@ HaKafkaNetConfig config = new HaKafkaNetConfig();
 builder.Configuration.GetSection("HaKafkaNet").Bind(config);
 services.AddHaKafkaNet(config);
 ```
+
+Below is an example of what your appsetting.json file might look like. NLog is included for [log tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing).
+```
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "NLog":{
+    "rules":[
+      {
+        "logger": "Microsoft.*",
+        "minLevel": "Warn",
+        "finalMinLevel":"Warn"
+      },
+      {
+        "logger": "System.Net.*",
+        "minLevel": "Warn",
+        "finalMinLevel":"Warn"
+      },
+      {
+        "logger": "HaKafkaNet.*",
+        "minLevel": "Debug",
+        "finalMinLevel": "Debug"
+      }
+    ]
+  },
+  "AllowedHosts": "*",
+  "HaKafkaNet": {
+    "KafkaBrokerAddresses": ["<ip of your kafka instance>:9094"],
+    "TransofrmedTopic": "home_assistant_states",
+    "ExposeKafkaFlowDashboard" : true,
+    "UseDashboard": true,
+    "Transformer":{
+      "Enabled": true,
+      "GroupId": "hakafkanet-transformer",
+      "HaRawTopic": "home_assistant",
+      "BufferSize" : 5,
+      "WorkerCount": 5
+    },
+    "StateHandler":{
+      "Enabled": true,
+      "GroupId": "hakafkanet-consumer-example",
+      "BufferSize" : 5,
+      "WorkerCount": 5
+    },
+    "HaConnectionInfo":{
+      "BaseUri": "http://<ip of your HA instance>:8123",
+      "AccessToken": "YOUR_LONG_LIVED_HA_ACCESSTOKEN"
+    },
+    "EntityTracker":{
+      "Enabled": true,
+      "IntervalMinutes": 60,
+      "MaxEntityNonresponsiveHours": 12
+    }
+  }
+}
+```
+
 # Programatic
 Alternatively, you can configure your instance programmatically. When you choose this option you must provide your own configuration.
 
