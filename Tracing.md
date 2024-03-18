@@ -1,4 +1,4 @@
-Versio 5.1 adds observability to your automations via tracing. Each time the framework interacts with your automations, a trace is created. They are visible by clicking a "Details" button on the [dashboard](https://github.com/leosperry/ha-kafka-net/wiki/UI).
+Version 5.1 adds observability to your automations via tracing. Each time the framework interacts with your automations, a trace is created. The framework keeps track of the 50 most recent traces per automation. They are visible by clicking a "Details" button on the [dashboard](https://github.com/leosperry/ha-kafka-net/wiki/UI).
 
 In addition to tracing when the framework calls your automations, you can also trace all calls to `ILogger` which will render in the same UI. HaKafkaNet uses NLog to aid in log tracing. To enable this feature add the following to your `programs.cs`.
 
