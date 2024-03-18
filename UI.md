@@ -2,6 +2,7 @@ HaKafkaNet ships with a UI for gathering information about your currently runnin
 
 When using the [nuget package](https://www.nuget.org/packages/HaKafkaNet/), you will see some files in your solution explorer which are not editable in a folder labled `www`.
 
+## Dashboard
 Here is a screenshot of the dashboard when using the [example app](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp).
 
 ![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Dashboard-V5_1.PNG)
@@ -29,7 +30,17 @@ Trigger IDs - a list of entity IDs as returned by the `TriggerEntityIds()` metho
 
 Click the "Details" button to navigate to the Automation Details page.
 
-Information on Automation Details page coming soon.
+## Automation Details
+The automation details page has 2 sections. The top lists detailed Information about your automation. Several of the fields are described above. In addition, the following fields are listed:
+* Key Request - Each automation is given a unique key. If you do not specify the key, a unique key will be generated. The key is used for
+  * The url of the details page
+  * Mapping trace information
+  * Enabling/disabling the automation
+* Given Key - This is the actual key given to the automation based on what was requested. The request is cleaned to make sure it is 
+
+![Image of details view](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/AutomationDetail-V5_1.PNG)
+
+
 
 
 
