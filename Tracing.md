@@ -39,3 +39,28 @@ Alternatively, you can use your appsettings.json
 ...
 ```  
 
+## Example
+
+This code was created for demonstration purposes only. It shows how different logs appear in the UI.
+```
+        reg.Register(_factory.SimpleAutomation(["input_button.test_button"],async (sc, ct) => {
+            _logger.LogDebug("this is a debug {number}", 42);
+            _logger.LogTrace("this is a trace");
+            _logger.LogWarning("this is info at: {time}", DateTime.Now);
+            try
+            {
+                int a = 1, b = 1;
+                int c = a / (a - b);            
+            }
+            catch (System.Exception ex)
+            {
+                _logger.LogError(ex, ex.Message);
+                _logger.LogCritical(ex, ex.Message);
+            }
+            await Task.Delay(7000);
+            _logger.LogInformation("finished");
+        }));
+```
+Given the code above, here is an example output. The first log details have been expanded.
+
+![Image of log details](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/LogDetails.PNG)
