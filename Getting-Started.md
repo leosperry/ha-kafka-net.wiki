@@ -44,13 +44,18 @@ Please see [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Config
 
 To complete configuration, you will need a long-lived access token for Home Assistant, which you can get from Home Assitant UI or follow directions here: [Long Lived Access Tokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) 
 
-You also need to provide an `IDistributedCache` implementation. The example code uses Redis
+You must provide an `IDistributedCache` implementation. The example code uses Redis.
+
+To enable log tracing, NLog must also be configured. See [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) for details.
 
 ## Example `program.cs`
 ```csharp 
 using HaKafkaNet;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseNLog(); // enables log tracing
+
 var services = builder.Services;
 
 HaKafkaNetConfig config = new HaKafkaNetConfig();
