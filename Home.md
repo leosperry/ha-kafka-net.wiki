@@ -1,7 +1,7 @@
 Welcome to the ha-kafka-net wiki and official documentation for HaKafkaNet.
 
 ***
-Documentation is currently being updated to reflect version 4. Some pages may still reference V3. 
+Documentation is currently being updated to reflect version 5.1. Some pages may still reference V3. 
 ***
 
 # Practical Examples and Information
