@@ -36,7 +36,9 @@ The automation details page has 2 sections. The top lists detailed Information a
   * The url of the details page
   * Mapping trace information
   * Enabling/disabling the automation
-* Given Key - This is the actual key given to the automation based on what was requested. The request is cleaned to make sure it is 
+* Given Key - This is the actual key given to the automation based on what was requested. The request is cleaned to make sure it is url friendly and unique.
+* Event Timings - The [event timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) your automation is using.
+* Is Delayable - True if your automation is an `IConditionalAutomation` or `IDelayableAutomation`, otherwise false
 
 ![Image of details view](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/AutomationDetail-V5_1.PNG)
 
