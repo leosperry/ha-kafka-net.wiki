@@ -45,7 +45,6 @@ This code was created for demonstration purposes only. It shows how different lo
 ```
         reg.Register(_factory.SimpleAutomation(["input_button.test_button"],async (sc, ct) => {
             _logger.LogDebug("this is a debug {number}", 42);
-            _logger.LogTrace("this is a trace");
             _logger.LogWarning("this is info at: {time}", DateTime.Now);
             try
             {
