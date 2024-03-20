@@ -1,4 +1,6 @@
-After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. Add a class to your project that implements this interface. Inject any services you may need for executing actions in your automations. The `IHaServices` interface is a great option to get started. Two other interfaces that will help you a lot are the `IAutomationFactory` and the `IAutomationBuilder`. 
+After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. 
+
+Add a class to your project that implements `IAutomationRegistry`. Inject any services you may need for executing actions in your automations. The `IHaServices` interface gives access to Home Assistant. Also, inject either `IAutomationFactory` or the `IAutomationBuilder` or both. 
 
 Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
 
@@ -39,7 +41,7 @@ public class TutorialRegistry : IAutomationRegistry
 }
 
 ```
-There, you just created your first 4 automations. Only one registry is needed, but you can have as many automation registries as you want. This can make it easier to structure your code by area or any category you choose. Here's a breakdown of the four automations created above:
+There, you just created your first 4 automations. Only one registry is needed, but you can have as many as you want to structure your code by area or any category you choose. Here's a breakdown of the four automations created above:
 
 1. EntityAutoOff - This is a durable prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
 2. LightOnMotion - Another prebuilt automation that ties motion sensors and lights together
@@ -54,12 +56,12 @@ The `IRegistrar` has several overloads for registering automations. If the autom
 > Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos. 
 
 ## From Scratch Example
-The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic. Here's the requirements of our new automation:
+The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic. This automation will have the following requirements:
 * When motion is detected in the entryway by the front door:
   * If I am home, turn on the entryway light
   * Otherwise, send a notification to my phone
 
-To detect if we are home, this example will use a single person entity. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms. For the sake of simplicity, error checking is omitted.
+To detect if we are home, this example will use a single person entity. Of course, you could use any entity's state for your own logic. After we create this automation, we will modify it to add metadata, then we will modify it for use in multiple rooms.
 
 ```csharp 
 using HaKafkaNet;
@@ -89,7 +91,7 @@ public class MotionBehaviorTutorial : IAutomation
 }
 
 ```
-In this example, we implemented the `IAutomation` interface and its two members. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for other types you can implement. At this point, nothing else is required. At startup, the framework will inspect all loaded types, and if they implement any of the supported interfaces, they will be registered as a singleton. If we want, we could also unit test this automation using any test framework of our choosing.
+In this example, we implemented the `IAutomation` interface and its two members. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for other types you can implement. At this point, nothing else is required. At startup, the framework will inspect all loaded types. If they implement any of the supported interfaces, they will be registered as a singleton. If we want, we could also unit test this automation using any test framework of our choosing.
 
 ### Adding Metadata
 On the dashboard, this automation would be shown. Its "source" would be listed as "discovered" indicating that it was found through discovery at startup. Its name would default to `GetType().Name`, which for this example would be `MotionBehaviorTutorial`. If we want a better display, especially if we intend on reusing the automation, we should also implement the `IAutomationMeta` and its one member.
@@ -103,7 +105,7 @@ On the dashboard, this automation would be shown. Its "source" would be listed a
         };
 ```
 
-At startup, the framework will wrap your automation in a wrapper which will call the `GetMetaData()` method exactly one time. The same is true for `TriggerEntityIds()`. Now when we visit the dashboard, it will render with more useful information. Additionally, if you implement the [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) interface, any entities listed in the `AdditionalEntitiesToTrack` property will be checked to make sure they are responsive.
+At startup, the framework will wrap your automation in a wrapper which will call the `GetMetaData()` method exactly one time. The same is true for `TriggerEntityIds()`. Now when we visit the dashboard, it will render with more useful information. Additionally, if you implement a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor), any entities listed in the `AdditionalEntitiesToTrack` property will be checked to make sure they are responsive.
 
 ## Reusing custom built automations
 The above automation works great for single use automations. However, we may want to use this automation for other parts of our home. First, we need to decorate the class with the `ExcludeFromDiscovery` attribute. This will tell the discovery process to ignore it and not create a singleton. Next we need to prepare it to accept different entities. Here is the same class with the necessary modifications.
