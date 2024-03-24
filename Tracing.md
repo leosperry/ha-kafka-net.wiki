@@ -1,5 +1,6 @@
 Version 5.1 adds observability to your automations via tracing and log capturing. Each time the framework interacts with your automations, a trace is created. The framework keeps track of the 50 most recent traces per automation. They are visible by clicking a "Details" button on the [dashboard](https://github.com/leosperry/ha-kafka-net/wiki/UI).
 
+## Configuring Log Capturing
 In addition to tracing when the framework calls your automations, you can also capture all calls to `ILogger` which will render in the same UI. HaKafkaNet uses NLog to aid in log tracing. To enable this feature add the following to your `programs.cs`.
 
 ```
@@ -32,7 +33,22 @@ You can use your appsettings.json to refine which logs you want captured.
     ]
   },
 ...
-```  
+```
+## What is captured
+HaKafkaNet will capture any log from any `ILogger` instance based the filtering you provide as shown above. The framework includes the following logs:
+* Debug - any calls to Home Assistant API.
+* Info - The result of `ContinuesToBeTrue` for delayable automations
+* Debug - When delayable automations are shceduled
+* Warn - If a delayable automation was running and was canceled. Usually this is caused by `ContinuesToBeTrue` returning false thereby cancelling the run.
+* Info - Items not found in cache
+
+The framework will also add this automation information to the scope 
+* "automationKey" - AutomationMetaData.GivenKey
+* "automationEventType" - Event Type _e.g. Trigger or Delayed-Execution_
+* "automationEventTime" - Time the trace was started
+* "autommationName" - AutomationMetaData.Name
+* "automationType" - The type of your automation
+
 
 ## Example
 
