@@ -3,18 +3,19 @@ HaKafkaNet ships with a UI built with React and Bootstrap for gathering informat
 ## Dashboard
 Here is a screenshot of the dashboard when using the [example app](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp).
 
-![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Dashboard-V5_1.PNG)
+![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Dashboard-Detail-expanded-V5_2.PNG)
 
 The header has the following components.
 * A link to the Kafkaflow Admin dashboard in the upper right corner. This will give you information about the Kafka handlers running against your Kafka instance.
 * A link to this documentation in the upper right.
-* Information about if the State Handler is initialized. Sometimes, when restarting your application, it can take a minute for Kafkaflow to initialize. If you notice after a restart that events are not being handled, it is likely that this will display false. Refreshing the page until this displays true will tell you when events are being handled.
+* Information about State Handler initialization. Sometimes, when restarting your application, it can take a minute for Kafkaflow to initialize. If you notice after a restart that events are not being handled, it is likely that this will display false. If the state handler is not initialized, the UI will check every 5 seconds until it is.
 
 Below the header, the dashboard has a list of all your automations. Immediately above the list there is:
 * A link to your home assistant "States" development tools assuming your home assistant is accessible via http://homeassistant.local:8123 . This can be useful for triggering your automations without relying on changes to your physical devices.
 * An input field is provided to filter the display. It will do a wildcard search on the following fields:
   * Name
   * Description
+  * Source
   * Any entity IDs used for triggers
   * Any entity IDs used for additional entities to track. 
 
@@ -38,15 +39,18 @@ The automation details page has 2 sections. The top lists detailed Information a
 * Event Timings - The [event timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) your automation is using.
 * Is Delayable - True if your automation is an `IConditionalAutomation` or `IDelayableAutomation`, otherwise false
 
-![Image of details view](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/AutomationDetail-V5_1.PNG)
+This is an image of the Automation Details page showing log capturing.
+![Image of details view](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/AutomationDetail-expanded-V5_3.PNG)
 
-The bottom section of the page lists [trace information](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) from each time your automation ran. Traces are listed in reverse-chronological order. Within each trace, if you have enabled log tracing, logs will be listed in chronological order. 
+The bottom section of the page lists [trace information](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) from each time your automation ran. Traces are listed in reverse-chronological order of when they completed. Within each trace, if you have enabled log tracing, logs will be listed in chronological order. 
 
 There are 2 main types of trace: Trigger and Delayed-Execution. The latter will only appear if your automation is delayable as described above. 
 
 Trigger automations will also display the state change as sent by Home Assistant and recorded by the framework.
 
-If your automation is delayable, the last log entry will show what `ContinuesToBeTrue()` returned.
+If your automation is delayable, the last log entries for Trigger traces will show what `ContinuesToBeTrue()` returned, and if it returned true, information about when you automation is scheduled to run.
+
+If a method of your automation called by the UI throws an exception, or if you log an exception and have [log capturing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) turn on, the header of the trace will display an icon indicating there was an exception and the exception will be shown above the log entries.
 
 
 
