@@ -28,11 +28,6 @@ You can use your appsettings.json to refine which logs you want captured.
         "logger": "HaKafkaNet.*",
         "minLevel": "Debug",
         "finalMinLevel": "Debug"
-      },
-      {
-        "logger": "MyHome.Dev.*",
-        "minLevel": "Debug",
-        "finalMinLevel": "Debug"
       }
     ]
   },
