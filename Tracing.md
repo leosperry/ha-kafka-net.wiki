@@ -53,7 +53,10 @@ The framework will also add this automation information to the scope
 * "automationEventTime" - Time the trace was started
 * "autommationName" - AutomationMetaData.Name
 * "automationType" - The type of your automation
+* "haContextId" - * The Home Assistant context id for a state change
+* "triggerEntityId" - * The entity's state change that triggered the automation
 
+_* only if the event type is "Trigger"_
 
 ## Example
 
