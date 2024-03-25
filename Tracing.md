@@ -26,6 +26,11 @@ You can use your appsettings.json to refine which logs you want captured.
         "finalMinLevel":"Warn"
       },
       {
+        "logger": "System.Net.Http.HttpClient.Default.LogicalHandler",
+        "minLevel": "Info",
+        "finalMinLevel":"Info"
+      },
+      {
         "logger": "HaKafkaNet.*",
         "minLevel": "Debug",
         "finalMinLevel": "Debug"
