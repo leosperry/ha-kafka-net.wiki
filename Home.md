@@ -29,7 +29,7 @@ Documentation is currently being updated to reflect version 5.1.
 * [Scene Controllers](https://github.com/leosperry/ha-kafka-net/wiki/Scene-Controllers) - Methods/classes for working with scene controllers
 
 # Additional Information
-* [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that can survive restarts. 
+* [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that survive restarts. 
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
 * [Automated Testing](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) - Information about unit testing and component testing with the Test Harness
 * [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling) - Working with scheduling automations
