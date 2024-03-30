@@ -1,7 +1,7 @@
 Version 5.1 adds observability to your automations via tracing and log capturing. Each time the framework interacts with your automations, a trace is created. The framework keeps track of the 50 most recent traces per automation. They are visible by clicking a "Details" button on the [dashboard](https://github.com/leosperry/ha-kafka-net/wiki/UI).
 
 ## Configuring Log Capturing
-In addition to tracing when the framework calls your automations, you can also capture all calls to `ILogger` which will render in the same UI. HaKafkaNet uses NLog to aid in log tracing. To enable this feature add the following to your `programs.cs`.
+In addition to tracing when the framework calls your automations, you can also capture all calls to `ILogger`. HaKafkaNet uses NLog to aid in log capturing. To enable this feature add the following to your `programs.cs`.
 
 ```
 builder.Host.UseNLog();
@@ -26,11 +26,6 @@ You can use your appsettings.json to refine which logs you want captured.
         "finalMinLevel":"Warn"
       },
       {
-        "logger": "System.Net.Http.HttpClient.Default.LogicalHandler",
-        "minLevel": "Info",
-        "finalMinLevel":"Info"
-      },
-      {
         "logger": "HaKafkaNet.*",
         "minLevel": "Debug",
         "finalMinLevel": "Debug"
@@ -42,10 +37,16 @@ You can use your appsettings.json to refine which logs you want captured.
 ## What is captured
 HaKafkaNet will capture any log from any `ILogger` instance based the filtering you provide as shown above. The framework includes the following logs:
 * Debug - any calls to Home Assistant API.
+* Warn - any response from Home Assistant API with a status code less than 200 or greater or equal to 400.
 * Info - The result of `ContinuesToBeTrue` for delayable automations
-* Debug - When delayable automations are shceduled
-* Warn - If a delayable automation was running and was canceled. Usually this is caused by `ContinuesToBeTrue` returning false thereby cancelling the run.
-* Info - Items not found in cache
+* Debug - When delayable automations are scheduled
+* Info - If a delayable automation was running and was canceled. Usually this is caused by `ContinuesToBeTrue` returning false thereby cancelling the run.
+* Info - Items not found in cache when accessed via `IHaEntityProvider`
+* Info - Beginning of Entity Tracker run
+* Info - Results of entity tracker run
+* Error - A framework call to your automation threw an exception.
+* Info - State handler initialized
+
 
 The framework will also add this automation information to the scope 
 * "automationKey" - AutomationMetaData.GivenKey
