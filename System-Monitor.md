@@ -13,7 +13,7 @@ Each of the above methods will be called by the framework at the appropriate tim
 See [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs)
 
 # BadEntityStateDiscovered
-If you have the `EntityTracker` enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration), this method will be called when an entity becomes nonresponsive. Specifically, it will be called when the entity cannot be found or entity's state is set to one of the following values:
+If you have the `EntityTracker` enabled in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration#entitytraker), this method will be called when an entity becomes nonresponsive. Specifically, it will be called when the entity cannot be found or entity's state is set to one of the following values:
 * unknown
 * unavailable
 * none
