@@ -14,5 +14,5 @@ This means that if you rebuild your Kafka instance, the framework will only be a
 # Distributed Cache
 You can use any `IDistributedCache` implementation of your choosing. The recommended choice is Redis, and the provided docker files include Redis. When the framework responds to a new message from the second Kafka topic, it looks at the associated entity, and tries to retrieve that entity from the cache. It will use that information to determine the timing of the event as described in [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings).
 
-If you use an in-memory cache, or you rebuild your Redis, at startup, all events will have a timing of either `PreStartupNotCached` (for the first time that entity is seen) or `PostStartup`.
+If you use an in-memory cache, or you rebuild your Redis, at startup, all events will have a timing of either `PreStartupNotCached` (for the first time that entity is seen) or `PostStartup`. Additionally, traces and captured logs from previous runs will be lost.
 
