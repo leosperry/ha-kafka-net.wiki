@@ -1,18 +1,28 @@
-HaKafkaNet ships with a UI built with React and Bootstrap for gathering information about your currently running automations. You can enable/disable automations as well as get trace information. There are two pages included, a dashboard and an automation details view.
+HaKafkaNet ships with a UI built with React and Bootstrap for gathering information about your currently running automations. You can enable/disable automations as well as get trace information.
 
 ## Dashboard
 Here is a screenshot of the dashboard when using the [example app](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp).
 
-![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Dashboard-Detail-expanded-V5_2.PNG)
 
-The header has the following components.
-* A link to the Kafkaflow Admin dashboard in the upper right corner. This will give you information about the Kafka handlers running against your Kafka instance.
-* A link to this documentation in the upper right.
-* Information about State Handler initialization. Sometimes, when restarting your application, it can take a minute for Kafkaflow to initialize. If you notice after a restart that events are not being handled, it is likely that this will display false. If the state handler is not initialized, the UI will check every 5 seconds until it is.
+![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Dashboard-V5_5.PNG)
 
-Below the header, the dashboard has a list of all your automations. Immediately above the list there is:
-* A link to your home assistant "States" development tools assuming your home assistant is accessible via http://homeassistant.local:8123 . This can be useful for triggering your automations without relying on changes to your physical devices.
-* An input field is provided to filter the display. It will do a wildcard search on the following fields:
+<img src="https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/UI%20Examples/Menu-V5_5.PNG" align="right" />
+Clicking the hamburger button in the upper right will open the menu.
+The menu has the following links:
+
+* Error Log - This will display all errors logged with a log level of warning or above.
+* Entity Tracker Log - If you have the entity tracker enabled in your configuration, this will display any logs captured during its run.
+* Global Log - Any logs not captured during an automation trace or associated with the entity tracker will be displayed.
+* KafkaFlow Admin - A page provided by KafkaFlow to inspect consumers/producers in Kafka
+* Documentation - A link to this documentation.
+
+Above the links, the menu will display if the state handler is initialized. Sometimes, when restarting your application, it can take a minute for Kafkaflow to initialize. If you notice after a restart that events are not being handled, it is likely that this will display false. When the page loads, if the state handler is not initialized, the menu will open automatically and will check every 5 seconds until initialization has occurred. 
+
+Below the links is where you will find tips and/or additional information. At the moment, there is only one tip. More may be added in the future.
+
+<hr />
+
+Below the header, the dashboard has a list of all your automations. Immediately above the list, an input field is provided to filter your list of automations. It will do a wildcard search on the following fields:
   * Name
   * Description
   * Source
