@@ -17,6 +17,7 @@ Documentation is currently being updated to reflect version 5.5.
 * [Automation Registry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) - Used for registering all automations with the framework.
 * [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) - Detailed information about various types of automations.
 * [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration) - Configuring your environment.
+* [Data Persistence](https://github.com/leosperry/ha-kafka-net/wiki/Data-Persistence) - How HaKafkaNet stores data.
 * [Entity States](https://github.com/leosperry/ha-kafka-net/wiki/Entity-States) - Working with state
 * [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) - Control startup behavior
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
