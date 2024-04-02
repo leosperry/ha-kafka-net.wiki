@@ -89,3 +89,6 @@ Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-n
 
 ## 6. Setup Deployment
 At the moment, it is recommended to create a docker compose file and use something like Portainer to deploy.
+
+## 7. Optional - Refine your set up
+* [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
