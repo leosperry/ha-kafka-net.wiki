@@ -121,7 +121,25 @@ public Task Execute(HaEntityStateChange stateChange, CancellationToken cancellat
     };
 }
 ```
+## Geolocation
+There are three methods to help with types related to geolocation 
+```csharp
+    public static HaEntityStateChange<HaEntityState<string, DeviceTrackerModel>> ToDeviceTracker(this HaEntityStateChange change)
+    public static HaEntityStateChange<HaEntityState<string, PersonModel>> ToPerson(this HaEntityStateChange change)
+    public static HaEntityStateChange<HaEntityState<int, ZoneModel>> ToZone(this HaEntityStateChange change)
+```
+## Calendars
+There is one method for working with calendars.
+```csharp
+public static HaEntityStateChange<HaEntityState<OnOff, CalendarModel>> ToCalendar(this HaEntityStateChange change)
+```
+#### Caution: When working with scheduled automations and calendars, be sure to set `IsReschedulable` to true. See [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations#reschedulable) and [Schedulable automations](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#ischedulableautomation) for more details.
 
+## Home Assistant automations
+If you have native home assistant automations, and you want to run an automation based on changes to that automation, you can add `automation` as a domain in your kafka integraion filter, and trigger HaKafkaNet automations from them.
+```csharp
+public static HaEntityStateChange<HaEntityState<OnOff, HaAutomationModel>> ToHaAutomation(this HaEntityStateChange change)
+```
 
 
 
