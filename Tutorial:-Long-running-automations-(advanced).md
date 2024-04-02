@@ -78,7 +78,7 @@ Now that we've set up everything to create the automation, it's time to build ou
 
                 var doorState = await _services.EntityProvider.GetOnOffEntity(entityId, ct);
                 doorOpen = doorState!.IsOn();
-            } while (doorOpen && ++alertCount < 12);
+            } while (doorOpen && ++alertCount < 12 && !ct.IsCancellationRequested);
 
             if (doorOpen)
             {
