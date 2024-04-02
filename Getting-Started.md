@@ -27,7 +27,7 @@
      - `sensor` - other sensors like humidity and power meters
      - `input_button` - common helper entities
      - `input_boolean` - common helper entities
-     - Other common domains include `person`, `device_tracker`, `zone`, `schedule`, and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
+     - Other common domains include `person`, `device_tracker`, `zone`, `schedule`, `calendar`, and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
 ## 2. Choose a set-up for your dev environment.
@@ -44,13 +44,16 @@ Please see [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Config
 
 To complete configuration, you will need a long-lived access token for Home Assistant, which you can get from Home Assitant UI or follow directions here: [Long Lived Access Tokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) 
 
-You must provide an `IDistributedCache` implementation. The example code uses Redis.
+You must provide an `IDistributedCache` implementation. The [example code](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp) uses Redis.
 
 To enable log tracing, NLog must also be configured. See [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) for details.
 
 ## Example `program.cs`
 ```csharp 
 using HaKafkaNet;
+using Microsoft.AspNetCore.DataProtection;
+using NLog.Web;
+using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,10 +65,18 @@ HaKafkaNetConfig config = new HaKafkaNetConfig();
 builder.Configuration.GetSection("HaKafkaNet").Bind(config);
 
 // provide an IDistributedCache implementation
+var redisUri = builder.Configuration.GetConnectionString("RedisConStr");
 services.AddStackExchangeRedisCache(options => 
 {
-    options.Configuration = builder.Configuration.GetConnectionString("RedisConStr");
+    options.Configuration = redisUri;
+    /* optionally prefix keys */
+    options.InstanceName = "ExampleApp.;
 });
+
+// get rid of warning about AspNetCore protecting keys
+var redis = ConnectionMultiplexer.Connect(redisUri!);
+services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys");
 
 services.AddHaKafkaNet(config);
 
