@@ -47,3 +47,18 @@ These methods will also convert the `Attributes` property to a built-in type. If
     public static Task<HaEntityState<OnOff, ColorLightModel>?> GetColorLightEntity(this IEntityStateProvider provider, string entityId, CancellationToken cancellationToken = default)
 ```
 There is one method for regular lights that support brightness and one for color lights. Several of the properties in the `ColorLightModel` are of a built-in type for RGB tuples or other. See [Utility classes](https://github.com/leosperry/ha-kafka-net/wiki/Utility-classes) for more information.
+
+## Geolocation
+There are three methods for working with geolocation entities
+```csharp
+    public static Task<HaEntityState<string, PersonModel>?> GetPersonEntity(this IEntityStateProvider provider, string entityId, CancellationToken cancellationToken = default)
+    public static Task<HaEntityState<string, DeviceTrackerModel>?> GetDeviceTrackerEntity(this IEntityStateProvider provider, string entityId, CancellationToken cancellationToken = default)
+    public static Task<HaEntityState<int?, ZoneModel>?> GetZoneEntity(this IEntityStateProvider provider, string entityId, CancellationToken cancellationToken = default)
+```
+## Calendar
+```csharp
+   public static Task<HaEntityState<OnOff, CalendarModel>?> GetCalendar(this IEntityStateProvider provider, string entityId, CancellationToken cancellationToken)
+```
+> Note: this method will only retrieve the next event on the calendar.
+
+
