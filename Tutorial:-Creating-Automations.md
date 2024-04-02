@@ -53,7 +53,9 @@ HaKafkaNet is driven by state changes being sent from home assistant. In those s
 
 The `IRegistrar` has several overloads for registering automations. If the automations are of the same type, you can register multiple at the same time. This is great for setting up a bunch of similar automations.
 
-> Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos. 
+> Tip: you can define entity id's as constants and expose them to your test classes to help prevent typos.
+
+> Tip: There are extension methods for [entity states](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) and the [services](https://github.com/leosperry/ha-kafka-net/wiki/Entity-Provider-Extension-Methods) to get strongly typed access to entities. Also check out the [utility classes](https://github.com/leosperry/ha-kafka-net/wiki/Utility-classes) documentation.
 
 ## From Scratch Example
 The examples above are great for quickly creating simple automations, but what about when you want something a little more? The following example shows how you can create an automation from scratch with more complex logic. This automation will have the following requirements:
