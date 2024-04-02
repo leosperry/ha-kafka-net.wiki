@@ -1,8 +1,4 @@
-Welcome to the ha-kafka-net wiki and official documentation for HaKafkaNet.
-
-***
-Documentation is currently being updated to reflect version 5.5.
-***
+Official documentation for HaKafkaNet.
 
 # Practical Examples and Information
 * [Getting Started](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started) - Provides information on setting up your environment.
@@ -25,15 +21,16 @@ Documentation is currently being updated to reflect version 5.5.
 * [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) - Observability through tracing. Configure log tracing to get the most benefit. 
 
 # Prebuilt Automations and helpers
-* [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
 * [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations) - Pre-built automations exposed by `IAutomationFactory`.
 * [Scene Controllers](https://github.com/leosperry/ha-kafka-net/wiki/Scene-Controllers) - Methods/classes for working with scene controllers
+* [Sun Automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations) - Create automations based on sunrise, sunset, etc.
 
 # Additional Information
+* [Automated Testing](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) - Information about unit testing and component testing with the Test Harness
 * [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that survive restarts. 
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
-* [Automated Testing](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) - Information about unit testing and component testing with the Test Harness
 * [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling) - Working with scheduling automations
+* [Tutorial (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced)) - Working with long running automations and cancellation tokens
 * [UI](https://github.com/leosperry/ha-kafka-net/wiki/UI) - Information about the dashboard
 
 
