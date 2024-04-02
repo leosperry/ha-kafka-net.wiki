@@ -16,3 +16,5 @@ You can use any `IDistributedCache` implementation of your choosing. The recomme
 
 If you use an in-memory cache, or you rebuild your Redis, at startup, all events will have a timing of either `PreStartupNotCached` (for the first time that entity is seen) or `PostStartup`. Additionally, traces and captured logs from previous runs will be lost.
 
+By default, all cache entries have a sliding expiration of 30 days.
+
