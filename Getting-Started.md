@@ -97,6 +97,7 @@ Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-n
 
 ## 5. Create your automations
 * [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations)
+* [Tutorial: Long Running Automations (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced))
 
 ## 6. Setup Deployment
 At the moment, it is recommended to create a docker compose file and use something like Portainer to deploy.
