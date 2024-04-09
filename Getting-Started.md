@@ -2,7 +2,8 @@
 * Set up Kafka and optionally a distributed cache.
   - If you have your own Kafka instance and Redis, you can skip this step
   - In the infrastructure folder you will find a `docker-compose.yml` file to help you.
-    - To use this file, you will need to edit the values for the external listner of `KAFKA_CFG_ADVERTISED_LISTENERS` and persistent storage.
+    - To use this file, you will need to edit `KAFKA_CFG_ADVERTISED_LISTENERS`
+    - Optionally, update the persistent storage also. Alternatively, you can comment out the storage. HaKafkanet will still work even if you completely rebuild your Kafka. See [Data Persistence](https://github.com/leosperry/ha-kafka-net/wiki/Data-Persistence) for details.
 
 * Create 2 Topics in Kafka
   - If you used the above mentioned `docker-compose.yml`, you will have a Kafka-UI instance exposed on port `8080`
