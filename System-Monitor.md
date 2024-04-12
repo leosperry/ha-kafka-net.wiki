@@ -1,3 +1,6 @@
+Updates for V6 and notifications coming soon.
+***
+
 Version 2.1 ships with a new set of features to help you monitor your instance. All you need to do to use these features is add a class to your project that implements the 'ISystemMonitor` interface. It is recommended to only have one implementation.
 
 ```csharp 
