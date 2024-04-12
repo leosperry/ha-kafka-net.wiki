@@ -1,7 +1,3 @@
-> Page will soon be updated to reflect V6
-
-***
-
 
 ## 1. Set up infrastructure
 * Set up Kafka and optionally a distributed cache.
