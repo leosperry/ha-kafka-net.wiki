@@ -8,22 +8,27 @@
   - If you have your own Kafka instance and Redis, you can skip this step
   - In the infrastructure folder you will find a `docker-compose.yml` file to help you.
     - To use this file, you will need to edit `KAFKA_CFG_ADVERTISED_LISTENERS`
-    - Optionally, update the persistent storage also. Alternatively, you can comment out the storage. HaKafkanet will still work even if you completely rebuild your Kafka. See [Data Persistence](https://github.com/leosperry/ha-kafka-net/wiki/Data-Persistence) for details.
-
-* Create 2 Topics in Kafka
-  - If you used the above mentioned `docker-compose.yml`, you will have a Kafka-UI instance exposed on port `8080`
-  - The first topic is where Home Assistant will deposit messages for all state changes. 
-    - The examples name this the "home_assistant" topic.
-    - Set your retention policy. Compaction is not available because home assistant does not use the `Key` field exposed by Kafka.
-  - The second topic is where the transformer in HaKafkaNet will deposit messages that do use the `Key` field.
-    - Set your retention policy to compact.
-    - Optionally add a custom parameter named `max.compaction.lag.ms` to force compaction to run more often which should save space and prevent excessively handling of old messages at startup.
+    - After edit, run `docker compose up -d`
+  - Four Docker containers will be created. However, only the first one is absolutely required.
+    - Kafka - A single node Kafka instance
+    - Init Kafka - A temporary container to establish needed Kafka Topics
+    - Redis - For recommended `IDistribuedCache`
+    - Kafka UI - An open source dashboard for inspecting/editing your Kafka instance
 
 * Add the Kafka integration to Home assistant
-  - Edit your `configuration.yaml` file.
+  - In your home assistant instance, navigate to the file editor of your choice.
+  - In the same directory as your `configuration.yaml` file, create a `packages` directory if you do not already have one.
+  - Find the `hakafnet.yaml` file in the infrastructure folder and copy it into your `packages` directory.
+  - Modify the IP address to match your Kafka and HaKafkaNet instances.
+    - You may need to use port `9092` or `9094` depending on your setup.
+  - Edit your `configuration.yaml` file and add the following if you do not already have it
+```
+homeassistant:
+  packages: !include_dir_named packages
+```
+
+The provided file includes several defaults for configuring your Kafka integration in Home Assistant.
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
-  - You may need to use port `9094`
-  - Set the topic to the same name as the first topic you created in Kafka.
   - It is recommended to set an `include_domains` filter, otherwise you could likely produce hundreds of thousands of events, or more, every week. You should include all domains for all entities that you plan to respond to or inspect in your automations. The following are the minimum recommended domains to include:
      - `light`
      - `switch`
@@ -36,6 +41,7 @@
      - Other common domains include `person`, `device_tracker`, `zone`, `schedule`, `calendar`, and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
   - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
   - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
+
 ## 2. Choose a set-up for your dev environment.
 You have 3 options for this:
 * Clone this repository and use the example app. This is not the recommended approach.
