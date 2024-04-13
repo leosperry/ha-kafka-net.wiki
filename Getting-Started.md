@@ -1,27 +1,44 @@
+HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet. The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the "infrastructure" folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments. Having a convenient way to manage docker containers will also be beneficial. The author uses Portainer. It is also recommended to make sure that both your Kakfa and HaKafkaNet instances have a static IP on your network
 
-## 1. Set up infrastructure
-* Set up Kafka and optionally a distributed cache.
-  - If you have your own Kafka instance and Redis, you can skip this step
-  - In the infrastructure folder you will find a `docker-compose.yml` file to help you.
-    - To use this file, you will need to edit `KAFKA_CFG_ADVERTISED_LISTENERS`
-    - After edit, run `docker compose up -d`
-  - Four Docker containers will be created. However, only the first one is absolutely required.
-    - Kafka - A single node Kafka instance
-    - Init Kafka - A temporary container to establish needed Kafka Topics
-    - Redis - For recommended `IDistribuedCache`
-    - Kafka UI - An open source dashboard for inspecting/editing your Kafka instance
+## Requirements
+* Docker
+* Static IP or DNS set up for machines on your network.
+* Kafka integration configured in Home Assistant
 
-* Add the Kafka integration to Home assistant
-  - In your home assistant instance, navigate to the file editor of your choice.
-  - In the same directory as your `configuration.yaml` file, create a `packages` directory if you do not already have one.
-  - Find the `hakafnet.yaml` file in the infrastructure folder and copy it into your `packages` directory.
-  - Modify the IP address to match your Kafka and HaKafkaNet instances.
-    - You may need to use port `9092` or `9094` depending on your setup.
-  - Edit your `configuration.yaml` file and add the following if you do not already have it
+## Optional, but recommended
+* [Portainer](https://www.portainer.io/) or some other mechanism for managing docker containers.
+* Redis or some other persistent storage for use with `IDistributedCache`
+
+## 1. Set up Kafka
+
+If you have your own Kafka instance and optional Redis, you can skip this step, otherwise, proceed.
+* locate and copy the `docker-compose.yml` to your environment.
+* Modify the `KAFKA_CFG_ADVERTISED_LISTENERS` to match where your Kafka will be running.
+* `docker compose up -d`
+
+Four Docker containers will be created. However, only the first one is absolutely required.
+  - Kafka - A single node Kafka instance
+  - Init Kafka - A temporary container to establish needed Kafka Topics
+  - Redis - For recommended `IDistribuedCache`
+  - Kafka UI - An open source dashboard for inspecting/editing your Kafka instance
+
+## 2. Set up Kafka integration in Home Assistant
+
+As with step one, a file has been created for you. In addition to the Kafka integration configuration, it contains some other items to help aid your integration, but only the kafka integration is required which you could put directly into your "configuration.yaml" file if you choose. To use the provided file, the [Packages](https://www.home-assistant.io/docs/configuration/packages/) strategy should be used.
+
+* In your home assistant instance, navigate to the file editor of your choice.
+* Edit your `configuration.yaml` file and add the following if you do not already have it
 ```
 homeassistant:
   packages: !include_dir_named packages
 ```
+* In the same directory as your `configuration.yaml` file, create a `packages` directory if you do not already have one.
+* Find the `hakafnet.yaml` file in the infrastructure folder of this repository and copy it into your `packages` directory.
+* Modify the IP address to match your Kafka and HaKafkaNet instances.
+* You may need to use port `9092` or `9094` depending on your setup.
+* Restart Home Assistant
+
+At this point, if you used the docker-compose.yml file for setting up your Kafka, you should also have a Kafka UI instance. Navigating to it in your browser will allow you to see kafa messages streaming into the "home_asssistant" topic.
 
 The provided file includes several defaults for configuring your Kafka integration in Home Assistant.
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
@@ -35,19 +52,19 @@ The provided file includes several defaults for configuring your Kafka integrati
      - `input_button` - common helper entities
      - `input_boolean` - common helper entities
      - Other common domains include `person`, `device_tracker`, `zone`, `schedule`, `calendar`, and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
-  - Once you have completed editing your `configuration.yml` file, restart Home Assistant for changes to take affect. 
-  - After restart, you should be able to see events streaming into Kafka via your Kafka-UI instance.
 
-## 2. Choose a set-up for your dev environment.
+## 3. Choose a set-up for your dev environment.
+
 You have 3 options for this:
 * Clone this repository and use the example app. This is not the recommended approach.
-* Create your own repository and add this repository as a submodule. This will allow you to get all the latest changes but could come with some instability. This is how I have my environment set up while I actively add features to HaKafkaNet
+* Create your own repository and add this repository as a submodule. This will allow you to get all the latest changes but could come with some instability. This is how the author has their environment set up while actively developing HaKafkaNet.
 * Create your own web app and use the [nuget](https://www.nuget.org/packages/HaKafkaNet) package. This will give you the most stable environment.
   - `dotnet new web -o <your output directory>`
   - `cd <your output directory>`
   - `dotnet add package HaKafkaNet` 
   - `dotnet add package Microsoft.Extensions.Caching.StackExchangeRedis` (or a distributed cache of your choosing)
-## 3 Configure your environment
+
+## 4. Configure your environment
 Please see [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration) for options.
 
 To complete configuration, you will need a long-lived access token for Home Assistant, which you can get from Home Assitant UI or follow directions here: [Long Lived Access Tokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) 
@@ -94,12 +111,12 @@ var app = builder.Build();
 
 await app.StartHaKafkaNet(config);
 
-app.MapGet("/", () => Results.Redirect("HaKafkaNet"));
+app.MapGet("/", () => Results.Redirect("hakafkanet"));
 
 app.Run();
 ```
-## 4. Run your application
-* If you set up with the `program.cs` above, you will be presented with the dashboard, or you can navigate to `~/HaKafkaNet`
+
+If you set up with the `program.cs` above, you will be presented with the dashboard, or you can navigate to `~/hakafkanet`.
 
 Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-net/wiki/UI)
 
