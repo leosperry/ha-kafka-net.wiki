@@ -1,4 +1,4 @@
-HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet. The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the "infrastructure" folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments. Having a convenient way to manage docker containers will also be beneficial. The author uses Portainer. It is also recommended to make sure that both your Kakfa and HaKafkaNet instances have a static IP on your network
+HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet. The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the [infrastructure](https://github.com/leosperry/ha-kafka-net/tree/main/infrastructure) folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments. Having a convenient way to manage docker containers will also be beneficial. The author uses Portainer. It is also recommended to make sure that both your Kakfa and HaKafkaNet instances have a static IP on your network
 
 ## Requirements
 * Docker
@@ -12,7 +12,7 @@ HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet
 ## 1. Set up Kafka
 
 If you have your own Kafka instance and optional Redis, you can skip this step, otherwise, proceed.
-* locate and copy the `docker-compose.yml` to your environment.
+* locate and copy the [docker-compose.yml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/docker-compose.yml) to your environment.
 * Modify the `KAFKA_CFG_ADVERTISED_LISTENERS` to match where your Kafka will be running.
 * `docker compose up -d`
 
@@ -33,7 +33,7 @@ homeassistant:
   packages: !include_dir_named packages
 ```
 * In the same directory as your `configuration.yaml` file, create a `packages` directory if you do not already have one.
-* Find the `hakafnet.yaml` file in the infrastructure folder of this repository and copy it into your `packages` directory.
+* Find the [hakafnet.yaml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml) file in the infrastructure folder of this repository and copy it into your `packages` directory in Home Assistant.
 * Modify the IP address to match your Kafka and HaKafkaNet instances.
 * You may need to use port `9092` or `9094` depending on your setup.
 * Restart Home Assistant
