@@ -1,4 +1,4 @@
-Official documentation for HaKafkaNet.
+![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/HKN%20Social%20media%20banner.png)
 
 # Practical Examples and Information
 * [Getting Started](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started) - Provides information on setting up your environment.
