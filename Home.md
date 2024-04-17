@@ -1,3 +1,4 @@
+# Official Documentation
 ![Image of dashboard](https://raw.githubusercontent.com/leosperry/ha-kafka-net/main/images/HKN%20Social%20media%20banner.png)
 
 # Practical Examples and Information
