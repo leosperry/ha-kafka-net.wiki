@@ -128,11 +128,11 @@ Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-n
 ## 5. Create your automations
 * [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations)
 * [Tutorial: Long Running Automations (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced))
-* Optionally set up a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 
 ## 6. Setup Deployment
 At the moment, it is recommended to create a docker compose file and use something like Portainer to deploy.
 
 ## 7. Optional - Refine your set up
-* [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
+* Set up a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 * Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
+* [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
