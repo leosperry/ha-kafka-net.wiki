@@ -7,7 +7,7 @@ HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet
 
 ## Optional, but recommended
 * [Portainer](https://www.portainer.io/) or some other mechanism for managing docker containers.
-* Redis or some other persistent storage for use with `IDistributedCache`
+* Redis or some other persistent storage for use with `IDistributedCache`. See [DataPersistence](https://github.com/leosperry/ha-kafka-net/wiki/Data-Persistence) for additional details and using an in-memory cache.
 
 ## 1. Set up Kafka
 
