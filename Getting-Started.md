@@ -130,3 +130,4 @@ At the moment, it is recommended to create a docker compose file and use somethi
 
 ## 7. Optional - Refine your set up
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
+* Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
