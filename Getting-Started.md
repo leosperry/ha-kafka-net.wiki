@@ -1,9 +1,12 @@
 HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet. The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the [infrastructure](https://github.com/leosperry/ha-kafka-net/tree/main/infrastructure) folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments. Having a convenient way to manage docker containers will also be beneficial. The author uses Portainer. It is also recommended to make sure that both your Kakfa and HaKafkaNet instances have a static IP on your network
 
 ## Requirements
-* Docker
+* Kafka
+* An `IDistributedCache` implementation
 * Static IP or DNS set up for machines on your network.
 * Kafka integration configured in Home Assistant
+
+> A docker compose file is provided for easily spinning up Kafka and Redis
 
 ## Optional, but recommended
 * [Portainer](https://www.portainer.io/) or some other mechanism for managing docker containers.
@@ -52,6 +55,8 @@ The provided file includes several defaults for configuring your Kafka integrati
      - `input_button` - common helper entities
      - `input_boolean` - common helper entities
      - Other common domains include `person`, `device_tracker`, `zone`, `schedule`, `calendar`, and `input_number`. If your automation never triggers, it could be because you haven't added the right domain.
+
+> Note: After getting your system set up, it is recommended to implement [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation) to inspect the volume of data sent to your system.
 
 ## 3. Choose a set-up for your dev environment.
 
