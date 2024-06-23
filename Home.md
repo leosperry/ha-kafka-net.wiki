@@ -29,6 +29,7 @@
 # Additional Information
 * [Automated Testing](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) - Information about unit testing and component testing with the Test Harness
 * [Durable Automations](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) - Scheduled automations that survive restarts. 
+* [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation) - Send metric and trace information to the telemetry system of your choosing
 * [Parallelism and threads](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) - Understand how tasks are scheduled. 
 * [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling) - Working with scheduling automations
 * [Tutorial (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced)) - Working with long running automations and cancellation tokens
