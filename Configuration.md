@@ -170,7 +170,7 @@ _string - required_
 
 A long lived access token for connecting to Home Assistant. 
 
-## EntityTraker
+## EntityTracker
 _object - optional_
 
 Version 2.1 shipped with a new feature to track entities. When set up, it will allow you to be notified with entities critical to your automations become nonresponsive. This functionality only works if you also set up an [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
