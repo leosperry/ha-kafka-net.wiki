@@ -19,6 +19,7 @@ Second, the Kafka Integration no longer filters out entities with either an "unk
   - appsettings.json or related environment specific file
   - program.cs if configuring in code
 * Remove the transformer configuration or related code.
+* Rename the "TransofrmedTopic" node to "KafkaTopic"
 * Restart your HaKafkaNet application
 
 ## Optional Cleanup
