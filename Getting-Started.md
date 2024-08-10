@@ -3,10 +3,10 @@ HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet
 ## Requirements
 * Kafka
 * An `IDistributedCache` implementation
-* Static IP or DNS set up for machines on your network.
+* Static IP or DNS set up for Home Assistant and your HaKafkaNet instance on your network.
 * Kafka integration configured in Home Assistant
 
-> A docker compose file is provided for easily spinning up Kafka and Redis
+> A docker compose file is provided for easily spinning up Kafka and Redis.
 
 ## Optional, but recommended
 * [Portainer](https://www.portainer.io/) or some other mechanism for managing docker containers.
