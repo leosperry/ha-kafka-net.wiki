@@ -15,15 +15,15 @@ HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet
 ## 1. Set up Kafka
 
 If you have your own Kafka instance and optional Redis, you can skip this step, otherwise, proceed.
-* locate and copy the [docker-compose.yml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/docker-compose.yml) to your environment.
+* Copy the [docker-compose.yml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/docker-compose.yml) to your environment.
 * Modify the `KAFKA_CFG_ADVERTISED_LISTENERS` to match where your Kafka will be running.
 * `docker compose up -d`
 
 Four Docker containers will be created. However, only the first one is absolutely required.
   - Kafka - A single node Kafka instance
-  - Init Kafka - A temporary container to establish needed Kafka Topics
+  - Init Kafka - A temporary container to establish needed Kafka Topic
   - Redis - For recommended `IDistribuedCache`
-  - Kafka UI - An open source dashboard for inspecting/editing your Kafka instance
+  - Kafka UI - An open-source dashboard for inspecting/editing your Kafka instance
 
 ## 2. Set up Kafka integration in Home Assistant
 
