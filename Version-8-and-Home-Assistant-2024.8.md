@@ -1,7 +1,3 @@
-> As of this moment, code in the main branch requires Home Assistant 2024.8 or above.
-
-> Version 8 is not released yet, but will be in the coming days.
-
 Home Assistant release 2024.8 brings with it two significant updates to the Kafka integration. 
 
 First, when home assistant sends state changes to Kafka, it now adds the entity id as the key to the Kafka message. This means that the transformer is no longer required and has been removed from version 8. It also means that your automations will trigger faster (they were already fast). To take full advantage of this, you must upgrade to version 8 of HaKafkaNet. See below for steps to take for upgrading.
