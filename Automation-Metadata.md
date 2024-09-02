@@ -23,7 +23,7 @@ The first 5 properties are accessible to you. All of them are optional. Here is 
 * Name - `GetType().Name`
 * Description - `GetType().FullName`
 * KeyRequest - If not specified by you, the framework will generate a unique key based on the name of your automation. This means that if you do not specify a name, the type will be used.
-* AdditionalEntitiesToTrack - If you have enabled the entity tracker in your [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration#entitytraker), any entities listed here will be tracked in addition to any trigger entities. See Also: [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
+* AdditionalEntitiesToTrack - If you are using the [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor), any entities listed here will be tracked in addition to any trigger entities.
 
 The rest of the properties are set internally by the framework. 
 > Note: It is worth noting that the framework uses the `GivenKey` for several pieces of functionality. The `GivenKey` is generated based on the `KeyRequest` which could be derived from the name of your automation or the type. Any changes causing a change to the `GivenKey` will result in information from before the change to not be easily discoverable in the UI. Information will still exist in the cache for up to 30 days.
