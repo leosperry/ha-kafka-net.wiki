@@ -22,6 +22,7 @@ It will be called when the entity's state is set to one of the following values:
 * `null`
 * unknown
 * unavailable
+Specifically, the `Bad()` [State Extension Method](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods#bad) is used.
 
 The `BadEntityState` model has two properties.
 ```csharp 
