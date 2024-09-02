@@ -42,8 +42,6 @@ HaKafkaNet will capture any log from any `ILogger` instance based the filtering 
 * Debug - When delayable automations are scheduled
 * Info - If a delayable automation was running and was canceled. Usually this is caused by `ContinuesToBeTrue` returning false thereby cancelling the run.
 * Info - Items not found in cache when accessed via `IHaEntityProvider`
-* Info - Beginning of Entity Tracker run
-* Info - Results of entity tracker run
 * Error - A framework call to your automation threw an exception.
 * Info - State handler initialized
 
