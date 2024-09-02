@@ -59,11 +59,6 @@ Below is an example of what your appsetting.json file might look like. NLog is i
     "HaConnectionInfo":{
       "BaseUri": "http://<ip of your HA instance>:8123",
       "AccessToken": "YOUR_LONG_LIVED_HA_ACCESSTOKEN"
-    },
-    "EntityTracker":{
-      "Enabled": true,
-      "IntervalMinutes": 60,
-      "MaxEntityNonresponsiveHours": 12
     }
   }
 }
@@ -169,23 +164,3 @@ The URI for your Home Assistant instance. e.g. http://homeassistant.local:8123
 _string - required_
 
 A long lived access token for connecting to Home Assistant. 
-
-## EntityTracker
-_object - optional_
-
-Version 2.1 shipped with a new feature to track entities. When set up, it will allow you to be notified with entities critical to your automations become nonresponsive. This functionality only works if you also set up an [`ISystemMonitor`](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
-
-### Enabled
-_bool - defaults to false_
-
-When true, a background process is started to track entities that will run on an interval.
-
-### IntervalMinutes
-_int - defaults to 60_
-
-The number of minutes between runs of the Entity Tracker
-
-### MaxEntityNonresponsiveHours
-_int - defaults to 12_
-
-The number of hours it takes for an entity to be considered in a bad state.
