@@ -7,6 +7,7 @@ public record AutomationMetaData
     public string? Description { get; init;}
     public string? KeyRequest { get; set; }
     public IEnumerable<string>? AdditionalEntitiesToTrack { get; set; }
+    public bool TriggerOnBadState { get; set; } = false;
 
     public string GivenKey { get; internal set; } = string.Empty;
     public string? UnderlyingType { get; internal set; }
