@@ -14,8 +14,6 @@ When configured, HakafkaNet adds several metrics and traces to your telemetry da
   - Any call to your automations
   - Any call to HA API
   - Any call to the cache
-  - Any run of the Entity Tracker
-
 
 To enable HaKafkaNet telemetry, you need only modify your `program.cs` by adding the following:
 ```csharp
