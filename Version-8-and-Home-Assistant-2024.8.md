@@ -22,7 +22,15 @@ Second, the Kafka Integration no longer filters out entities with either an "unk
 * Delete your "home_assistant" topic or whichever topic you had previously used in your Kafka integration
 * Update your automations to check for bad states.
 
+# Steps to upgrade to version 8.1
+Version 8.1 updates how the system monitor reports entities in a bad state. The tracker and its associated configuration have been removed. 
+Since we no longer need to poll for objects in batch, the signature of ISystemMonitor.BadEntityStateDiscovered has changed from
 
+`Task BadEntityStateDiscovered(IEnumerable<BadEntityState> badStates);`
+
+to
+
+`Task BadEntityStateDiscovered(BadEntityState badState);`
 
 
 
