@@ -25,6 +25,8 @@ Four Docker containers will be created. However, only the first one is absolutel
   - Redis - For recommended `IDistribuedCache`
   - Kafka UI - An open-source dashboard for inspecting/editing your Kafka instance
 
+> IMPORTANT: Some users have reported that the script that initializes the Kafka topic does not set the "Cleanup Policy" correctly. Go to your Kafka UI instance, inspect the topic settings and ensure that the Cleanup Policy is set to "Compact,Delete". By enabling "Compact", you tell Kafka to only keep the most recent version of messages per entity. The Delete policy should be set to 7 days or whatever you're comfortable with. That will delete all messages older than the timeframe specified.
+
 ## 2. Set up Kafka integration in Home Assistant
 
 As with step one, a file has been created for you. In addition to the Kafka integration configuration, it contains some other items to help aid your integration, but only the kafka integration is required which you could put directly into your "configuration.yaml" file if you choose. To use the provided file, the [Packages](https://www.home-assistant.io/docs/configuration/packages/) strategy should be used.
