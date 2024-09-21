@@ -114,7 +114,7 @@ public class ExampleRegistry : IAutomationRegistry
     }
 }
 ```
-A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for.
+A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types.
 
 
 
