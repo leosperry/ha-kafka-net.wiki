@@ -116,6 +116,9 @@ public class ExampleRegistry : IAutomationRegistry
 ```
 A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types.
 
+# Tips & Tricks
+See [Tips & Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) for more ideas.
+
 
 
 
