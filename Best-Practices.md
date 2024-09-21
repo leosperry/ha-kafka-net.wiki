@@ -53,7 +53,7 @@ For example, in an automation, I may have a line that looks like this:
 ```await _api.TurnOn(Lights.FrontPorch)```
 
 # SystemMonitor
-Home Assistant sends all entity states via Kafka. However, there are some things you might want to know from HA that are not specific to HA. Make sure to add the automations from [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml).
+Home Assistant sends all entity states via Kafka. However, there are some things you might want to know from HA that are not specific to HA. Make sure to add the automations from [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml). Also checkout the [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs) for inspiration.
 
 # Automations
 While you can make powerful and reusable automations. I find most of the automations I write are created with the `IAutomationBuilder` in a room specific `IAutomationRegistry`. There are an infinite number of ways to structure your registries. However, this is the general pattern that I have settled on. As I've built out a few dozen automations, this seems the be the easiest way to maintain a registry.
