@@ -1,0 +1,1 @@
+This page has more tips and tricks the author has learned while building out his home.
