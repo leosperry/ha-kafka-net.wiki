@@ -41,9 +41,10 @@ homeassistant:
 * Find the [hakafnet.yaml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml) file in the infrastructure folder of this repository and copy it into your `packages` directory in Home Assistant.
 * Modify the IP address to match your Kafka and HaKafkaNet instances.
 * You may need to use port `9092` or `9094` depending on your setup.
+* Under the `rest_command` node, modify the `url` nodes to point to your HaKafkaNet instance
 * Restart Home Assistant
 
-At this point, if you used the docker-compose.yml file for setting up your Kafka, you should also have a Kafka UI instance. Navigating to it in your browser will allow you to see kafa messages streaming into the "home_asssistant" topic.
+At this point, if you used the docker-compose.yml file for setting up your Kafka, you should also have a Kafka UI instance. Navigating to it in your browser will allow you to see kafa messages streaming into the `topic` you have configured.
 
 The provided file includes several defaults for configuring your Kafka integration in Home Assistant.
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
@@ -81,6 +82,7 @@ You must provide an `IDistributedCache` implementation. The [example code](https
 To enable log tracing, NLog must also be configured. See [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) for details.
 
 ## Example `program.cs`
+> Note: if this documentation is out of date, see [`Program.cs`](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Program.cs) in the example app.
 ```csharp 
 using HaKafkaNet;
 using Microsoft.AspNetCore.DataProtection;
@@ -105,16 +107,17 @@ services.AddStackExchangeRedisCache(options =>
     options.InstanceName = "ExampleApp.;
 });
 
-// get rid of warning about AspNetCore protecting keys
-var redis = ConnectionMultiplexer.Connect(redisUri!);
-services.AddDataProtection()
-    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys");
-
 services.AddHaKafkaNet(config);
 
 // add your own services as needed
 
 var app = builder.Build();
+
+// if you want to use appsettings.json for your nlog configuration
+// call this line AFTER you call builder.Build()
+// call this line BEFORE calling app.StartHaKafkaNet()
+NLog.LogManager.Configuration = new NLogLoggingConfiguration(builder.Configuration.GetSection("NLog"));
+// this ensures that LogManager.Configuration is not null when HaKafkaNet wires up log tracing.
 
 await app.StartHaKafkaNet(config);
 
@@ -138,3 +141,4 @@ At the moment, it is recommended to create a docker compose file and use somethi
 * Set up a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 * Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
+* [Best Practices](https://github.com/leosperry/ha-kafka-net/wiki/Best-Practices)
