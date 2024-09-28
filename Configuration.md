@@ -15,7 +15,8 @@ Below is an example of what your appsetting.json file might look like. NLog is i
   "Logging": {
     "LogLevel": {
       "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
+      "Microsoft.AspNetCore": "Warning",
+      "MyHome": "Debug"
     }
   },
   "NLog":{
@@ -34,24 +35,21 @@ Below is an example of what your appsetting.json file might look like. NLog is i
         "logger": "HaKafkaNet.*",
         "minLevel": "Debug",
         "finalMinLevel": "Debug"
-      }
+      },
+      {
+        "logger": "MyHome.*",
+        "minLevel": "Debug",
+        "finalMinLevel":"Debug"
+      },
     ]
   },
   "AllowedHosts": "*",
   "HaKafkaNet": {
     "KafkaBrokerAddresses": ["<ip of your kafka instance>:9094"],
-    "TransofrmedTopic": "home_assistant_states",
+    "KafkaTopic": "home_assistant_states",
     "ExposeKafkaFlowDashboard" : true,
     "UseDashboard": true,
-    "Transformer":{
-      "Enabled": true,
-      "GroupId": "hakafkanet-transformer",
-      "HaRawTopic": "home_assistant",
-      "BufferSize" : 5,
-      "WorkerCount": 5
-    },
     "StateHandler":{
-      "Enabled": true,
       "GroupId": "hakafkanet-consumer-example",
       "BufferSize" : 5,
       "WorkerCount": 5
