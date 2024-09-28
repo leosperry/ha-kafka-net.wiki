@@ -147,6 +147,7 @@ and you have the following requirements:
 * When people are in the room, set the lights based on illuminance
 * When illuminance changes, adjust the lights appropriately
 * Do not adjust the lights if the override is on
+* When the override turns off, set the lights appropriately
 
 In order to accomplish all the above, you need to know all the states. You could create one automation with all the triggers. However, you'd only have information from one device _i.e. When the illuminance changes, you know how bright it is, but you don't know if someone is in the room._ And, in order to know which input you have, you'd have to inspect the trigger before parsing the state. 
 
