@@ -80,17 +80,12 @@ The above snippet demonstrates the minimum amount of configuration needed. You c
 
 # Configuration options
 
-The `HaKafkaNetConfig` object has eight top level elements.
+Below are the definitions of the HaKafaNet config object
 
 ## KafkaBrokerAddresses
 _string[] - required - defaults to ["localhost:9094"]_
 
 An array of addresses in your cluster. Only one is needed as demonstrated in the example.
-
-## TransofrmedTopic
-_string - defaults to "home_assistant_states"_
-
-This is the name of the Kafka topic that will be used both by the transformer for writing messages and the State Manager for reading.
 
 ## ExposeKafkaFlowDashboard
 _bool - defaults to true_
@@ -101,34 +96,6 @@ When set to true, the Kafkaflow endpoint is set up at ~/kafkaflow
 _bool - defaults to false_
 
 When set to true, the HaKafakaNet dashboard is set up at ~/dasboard.html
-
-## Transformer
-_object_
-
-Settings used by the transformer
-
-### Enabled
-_bool - defaults to true_
-
-When set to true, the transformer is set up. One recommended approach is to have 2 HaKafkaNet instances set up where one runs the transformer and the other runs the State Handler.
-
-### GroupId
-_string - defaults to "hakafkanet-transformer"_
-
-Used by kafkaflow to set up consumers. If you are running multiple instances of transformer you can set this to a different value. All consumers with the same group id will have their offsets tracked together.
-
-### BufferSize
-_int - defaults to 5_
-
-### WorkerCount
-_int - defaults to 5_
-
-See [KafkaFlow documentation](https://farfetch.github.io/kafkaflow/docs/guides/consumers/) for details.
-
-### HaRawTopic
-_string - defaults to "home_assistant"_
-
-The is the Kafkatopic that is read by the transformer. It should be set to the same value you set in your HomeAssistant configuration.yaml file. 
 
 ## StateHandler
 _object_
@@ -146,6 +113,7 @@ _string - defaults to "hakafkanet-consumer"_
 Change this value if you want to have multiple environments running against the same cluster
 ### BufferSize
 _int - defaults to 5_
+
 ### WorkerCount
 _int - defaults to 5_
 
