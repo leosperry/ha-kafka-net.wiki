@@ -116,9 +116,24 @@ public class ExampleRegistry : IAutomationRegistry
 ```
 A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types.
 
+# Thoughtful Design
+Understanding the boundaries between Home Assistant and HaKafkaNet will be beneficial to a successful implementation. 
+* Home Assistant has hundreds of integrations for working with devices of all kinds. It provides state for all the devices in your home. It also provides a great dashboard experience.
+* HaKafkaNet is about taking action. It is perfect for automations. Because it is a C# implementation, you have any nuget package at your disposal.
+
+Use the fact that Home Assistant manages state and has great dashboards to your advantage. For example, don't try to manage home/away mode in HaKafkaNet. Instead, create a helper entity in Home Assistant to keep track of that state and use it in your automations. Then, you can add that helper to a dashboard for easier management.
+
+# Helper Entities
+Home assistant has several helper entities to use. Here are a few examples where they can be useful.
+
+* Toggle - Create an override toggle. Perhaps you have an automation to manage light brightness based on outside illumination in your living room. However, you don't want the lights to automatically adjust while watching a movie. By creating an override toggle, you can manage the state of "movie mode" via a dashboard, scene controller, or other automation.
+* Schedule - Maybe you want to turn on lights when your alarm goes off or turn on the coffee pot, but you want a different schedule on the weekend vs. weekday. Create and manage that schedule in home assistant. That way, you don't have to recompile your automation system to change your schedule.
+* Threshold Sensor - Set a threshold based on illumination, battery level of your phone, or anything. Then in your automation trigger when the threshold sensor is on. Again, this is a great way to configure automations without needing to recompile.
+* Number - This is kind of like the inverse of a threshold. Instead of managing on/off, you can manage a target number. For example, you might have an illuminance sensor. You can have your automation trigger every time it reports a change then use the number to calculate an action. You could also use it for setting things like "how many seconds/minutes to delay before taking another action"  
+
+# Use Labels/Areas
+Another great feature of Home Assistant is Labels and Areas. The author has a label for lights to turn off at night called "Bedtime off". Then, in a bedtime automation, the command is given to turn off all lights with that label. If you add a new light or device to your home, you can add the label or assign the area in Home Assistant, and your automation will update automagically. 
+
 # Tips & Tricks
 See [Tips & Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) for more ideas.
-
-
-
 
