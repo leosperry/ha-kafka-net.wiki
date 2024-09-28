@@ -87,6 +87,12 @@ _string[] - required - defaults to ["localhost:9094"]_
 
 An array of addresses in your cluster. Only one is needed as demonstrated in the example.
 
+## KafkaTopic
+
+_string - required_
+
+This is the topic that HaKafkaNet will read from. It should be the same as configured in the Home Assistant Kafka integration.
+
 ## ExposeKafkaFlowDashboard
 _bool - defaults to true_
 
@@ -101,11 +107,6 @@ When set to true, the HaKafakaNet dashboard is set up at ~/dasboard.html
 _object_
 
 Settings used by the State Handler
-
-### Enabled - bool
-_defaults to true_
-
-Like the for the Transformer mentioned above, you could have 2 instances of HaKafkaNet running where 1 runs the transformer and the other runs the State Handler.
 
 ### GroupId
 _string - defaults to "hakafkanet-consumer"_
