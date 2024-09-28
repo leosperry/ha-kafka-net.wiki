@@ -77,9 +77,9 @@ Please see [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Config
 
 To complete configuration, you will need a long-lived access token for Home Assistant, which you can get from Home Assitant UI or follow directions here: [Long Lived Access Tokens](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) 
 
-You must provide an `IDistributedCache` implementation. The [example code](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp) uses Redis.
+You must provide an [`IDistributedCache`](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-8.0) implementation. The [example code](https://github.com/leosperry/ha-kafka-net/tree/main/example/HaKafkaNet.ExampleApp) uses Redis.
 
-To enable log tracing, NLog must also be configured. See [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) for details.
+> Optional Log Tracing: To enable [log tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing), NLog must also be configured. The example app uses the [`NLog.Extensions.Logging` nuget package](https://www.nuget.org/packages/NLog.Extensions.Logging) and configures NLog via the `appsettings.json` file. There are other ways to configure it. See [NLog](https://nlog-project.org/) and its [documentation](https://github.com/nlog/nlog/wiki) for additional details.
 
 ## Example `program.cs`
 > Note: if this documentation is out of date, see [`Program.cs`](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Program.cs) in the example app.
@@ -91,7 +91,7 @@ using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseNLog(); // enables log tracing
+//builder.Host.UseNLog(); // enables log tracing
 
 var services = builder.Services;
 
@@ -116,7 +116,7 @@ var app = builder.Build();
 // if you want to use appsettings.json for your nlog configuration
 // call this line AFTER you call builder.Build()
 // call this line BEFORE calling app.StartHaKafkaNet()
-NLog.LogManager.Configuration = new NLogLoggingConfiguration(builder.Configuration.GetSection("NLog"));
+//NLog.LogManager.Configuration = new NLogLoggingConfiguration(builder.Configuration.GetSection("NLog"));
 // this ensures that LogManager.Configuration is not null when HaKafkaNet wires up log tracing.
 
 await app.StartHaKafkaNet(config);
@@ -135,9 +135,12 @@ Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-n
 * [Tutorial: Long Running Automations (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced))
 
 ## 6. Setup Deployment
-At the moment, it is recommended to create a docker compose file and use something like Portainer to deploy.
+The example app provides a [`Dockerfile`](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Dockerfile) and [`docker-compose.yml`](https://github.com/leosperry/ha-kafka-net/blob/main/example/docker-compose.yml). Copy them to your environment and modify appropriately. Then, from the command line, in the same directory, as the `docker-compose.yml` file, run the following commands:
+* `docker compose build`
+* `docker compose up -d`
 
 ## 7. Optional - Refine your set up
+* Enable Log Tracing if you have not done so already.
 * Set up a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 * Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
