@@ -1,4 +1,4 @@
-This page has more tips and tricks the author has learned while building out his home.
+This page has more tips and tricks the author has learned while building out his home. Target audience for this document is seasoned professionals and novice alike.
 
 # Folder Structure
 I'm a huge fan of Clean Architecture. Therefore, I tend to structure my projects around services, data providers, and models. However, I've learned in my career that there is a time and place for Vertical Architecture. I believe home automation is one of those places. Here is a breakdown on the folder structure that I've finally settled on.
@@ -152,6 +152,7 @@ and you have the following requirements:
 In order to accomplish all the above, you need to know all the states. You could create one automation with all the triggers. However, you'd only have information from one device _i.e. When the illuminance changes, you know how bright it is, but you don't know if someone is in the room._ And, in order to know which input you have, you'd have to inspect the trigger before parsing the state. 
 
 Instead, create a `LivingRoomService.cs` with a method called `SetLights` with all the inputs as optional/nullable. Then, for any inputs that are null, fetch the values from the cache, api, or entity provider. Since this is C#, you can even take those actions in parallel. You now have all the information needed to execute. Then use dependency injection in your automations/registries to get the service and pass in the information you have. This way, you don't have to deal with conditional parsing or duplicating logic.
+> Don't forget to add it to your services collection in `Program.cs`
 
 
 # Tips & Tricks
