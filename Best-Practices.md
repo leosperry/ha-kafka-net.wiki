@@ -134,6 +134,25 @@ Home assistant has several helper entities to use. Here are a few examples where
 # Use Labels/Areas
 Another great feature of Home Assistant is Labels and Areas. The author has a label for lights to turn off at night called "Bedtime off". Then, in a bedtime automation, the command is given to turn off all lights with that label. If you add a new light or device to your home, you can add the label or assign the area in Home Assistant, and your automation will update automagically. 
 
+# Create Services for automations with multiple inputs/triggers
+Sometimes you want to set device state based on multiple inputs and have multiple inputs trigger setting of state. To demonstrate, we'll use the override example above.
+
+Let's say you have:
+* an illuminance sensor for detecting light levels outside
+* a motion/presence sensor for detecting people in the living room
+* an override toggle you set when you want to watch a movie
+
+and you have the following requirements:
+* When no one has been in the room for 20 minutes, turn off the lights
+* When people are in the room, set the lights based on illuminance
+* When illuminance changes, adjust the lights appropriately
+* Do not adjust the lights if the override is on
+
+In order to accomplish all the above, you need to know all the states. You could create one automation with all the triggers. However, you'd only have information from one device _i.e. When the illuminance changes, you know how bright it is, but you don't know if someone is in the room._ And, in order to know which input you have, you'd have to inspect the trigger before parsing the state. 
+
+Instead, create a `LivingRoomService.cs` with a method called `SetLights` with all the inputs as optional/nullable. Then, for any inputs that are null, fetch the values from the cache, api, or entity provider. Since this is C#, you can even take those actions in parallel. You now have all the information needed to execute. Then use dependency injection in your automations/registries to get the service and pass in the information you have. This way, you don't have to deal with conditional parsing or duplicating logic.
+
+
 # Tips & Tricks
 See [Tips & Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) for more ideas.
 
