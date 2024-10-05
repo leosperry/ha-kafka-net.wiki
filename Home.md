@@ -8,6 +8,7 @@
 * [Entity Provider Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/Entity-Provider-Extension-Methods) - Retrieve strongly typed entities from cache or Home Assistant
 * [Utility classes](https://github.com/leosperry/ha-kafka-net/wiki/Utility-classes) - Helper classes and enums to ease development
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks) - Build with confidence.
+* [Best Practices](https://github.com/leosperry/ha-kafka-net/wiki/Best-Practices) - Learnings from the creator's experience.
 
 # Detailed Documentation
 * [Automation Metadata](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata) - Add information to your automations to help you manage them.
