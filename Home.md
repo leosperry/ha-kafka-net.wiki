@@ -20,6 +20,7 @@
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
 * [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) - Global exception handling and monitoring non-responsive entities
 * [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) - Observability through tracing. Configure log tracing to get the most benefit. 
+* [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider) - Get access to entities that automatically update as Home Assistant reports state changes.
 
 # Prebuilt Automations and helpers
 * [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations) - Pre-built automations exposed by `IAutomationFactory`.
