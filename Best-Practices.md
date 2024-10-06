@@ -152,6 +152,9 @@ and you have the following requirements:
 In order to accomplish all the above, you need to know all the states. You could create one automation with all the triggers. However, you'd only have information from one device _i.e. When the illuminance changes, you know how bright it is, but you don't know if someone is in the room._ And, in order to know which input you have, you'd have to inspect the trigger before parsing the state. 
 
 Instead, create a `LivingRoomService.cs` with a method called `SetLights` with all the inputs as optional/nullable. Then, for any inputs that are null, fetch the values from the cache, api, or entity provider. Since this is C#, you can even take those actions in parallel. You now have all the information needed to execute. Then use dependency injection in your automations/registries to get the service and pass in the information you have. This way, you don't have to deal with conditional parsing or duplicating logic.
+
+In your service, it can also be beneficial to use the [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider). That way you don't have to go look up all the missing pieces of information. You'll have it already.
+
 > Don't forget to add it to your services collection in `Program.cs`
 
 
