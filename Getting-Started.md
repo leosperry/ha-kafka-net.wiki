@@ -1,4 +1,9 @@
-HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet. The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the [infrastructure](https://github.com/leosperry/ha-kafka-net/tree/main/infrastructure) folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments. Having a convenient way to manage docker containers will also be beneficial. The author uses Portainer. It is also recommended to make sure that both your Kakfa and HaKafkaNet instances have a static IP on your network
+HaKafkaNet is the coming together of 3 things: 
+* Home Assistant
+* Kafka
+* dotnet
+
+The first 2 need to be in place before we can build out our automations. For each, a file has been provided and they can be found in the [infrastructure](https://github.com/leosperry/ha-kafka-net/tree/main/infrastructure) folder of this repository. After that, we must choose our development environment and deployment model. Docker is the recommended tool for managing both your Kafka and HaKafkaNet deployments.
 
 ## Requirements
 * Kafka
@@ -14,7 +19,7 @@ HaKafkaNet is the coming together of 3 things: Home Assistant, Kafka, and dotnet
 
 ## 1. Set up Kafka
 
-If you have your own Kafka instance and optional Redis, you can skip this step, otherwise, proceed.
+If you already have a Kafka instance and optional Redis, you can skip this step.
 * Copy the [docker-compose.yml](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/docker-compose.yml) to your environment.
 * Modify the `KAFKA_CFG_ADVERTISED_LISTENERS` to match where your Kafka will be running.
 * `docker compose up -d`
@@ -44,7 +49,7 @@ homeassistant:
 * Under the `rest_command` node, modify the `url` nodes to point to your HaKafkaNet instance
 * Restart Home Assistant
 
-At this point, if you used the docker-compose.yml file for setting up your Kafka, you should also have a Kafka UI instance. Navigating to it in your browser will allow you to see kafa messages streaming into the `topic` you have configured.
+At this point, if you used the docker-compose.yml file for setting up your Kafka, you should also have a Kafka UI instance. Navigating to it in your browser will allow you to see kafa messages streaming into the `topic` you have configured. The default port is `8080`.
 
 The provided file includes several defaults for configuring your Kafka integration in Home Assistant.
   - Reference [Apache Kafka integration documentation](https://www.home-assistant.io/integrations/apache_kafka/)
