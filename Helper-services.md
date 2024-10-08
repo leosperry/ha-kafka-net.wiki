@@ -41,3 +41,5 @@ public interface IHaEntityProvider
     Task<HaEntityState<T>?> GetEntityState<T>(string entity_id, CancellationToken cancellationToken = default);
 }
 ```
+## `IUpdatingEntityProvider`
+See [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider)
