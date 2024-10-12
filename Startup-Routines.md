@@ -19,7 +19,10 @@ This page details everything that happens when you call `StartHaKafkaNet()`. The
     - If any discovery automations throw an error in their constructor, construction of the `IAutomationmanager` fails, and no automations will be able to execute.
   - The `IAutomationManager` is initialized.
     - At this point all of your `IAutomationRegistry` will have their `Register` method called.
-      - 
+      
+
+---------------------------------------------------------------- 
+ignore below this line for now 
 
 and all automations that implement `IInitializeOnStartup` will have their `Initialize` method called.
 
