@@ -17,7 +17,7 @@
 * [Configuration](https://github.com/leosperry/ha-kafka-net/wiki/Configuration) - Configuring your environment.
 * [Data Persistence](https://github.com/leosperry/ha-kafka-net/wiki/Data-Persistence) - How HaKafkaNet stores data.
 * [Entity States](https://github.com/leosperry/ha-kafka-net/wiki/Entity-States) - Working with state
-* [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) - Control startup behavior
+* [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) - Control startup behavior for automations. See also [Startup Routines](https://github.com/leosperry/ha-kafka-net/wiki/Startup-Routines)
 * [Helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) - Interacting with Home Assistant
 * [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) - Global exception handling and monitoring non-responsive entities
 * [Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing) - Observability through tracing. Configure log tracing to get the most benefit. 
