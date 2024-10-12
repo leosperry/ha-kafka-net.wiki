@@ -4,6 +4,7 @@ This page details everything that happens when you call `StartHaKafkaNet()`. The
 
 If you need asynchronous operations to happen at startup, implement the `IInitializeOnStartup` interface in your registries and/or automations.
 
+## StartHaKafkaNet() method details
 * If Configured, adds the KafkaFlow Dashboard
 * Attempt to wire up NLog for [tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing)
   - If NLog is not configured, you will see a warning in the console
