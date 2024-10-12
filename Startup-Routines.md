@@ -18,30 +18,17 @@ This page details everything that happens when you call `StartHaKafkaNet()`. The
   - The internally `IAutomationManager` is constructed which depends on any `IAutomation` created by discovery (not in a registry).
     - If any discovery automations throw an error in their constructor, construction of the `IAutomationmanager` fails, and no automations will be able to execute.
   - The `IAutomationManager` is initialized.
-    - At this point all of your `IAutomationRegistry` will have their `Register` method called.
-      
-
----------------------------------------------------------------- 
-ignore below this line for now 
-
-and all automations that implement `IInitializeOnStartup` will have their `Initialize` method called.
-
-
-
-
-
-
+    - The manager will call all of your registries' `Register` method.
+    - If a `Register` method throws an exception, the error is saved and the automations that are actually registered will depend on when the exception was thrown. Any automations registered with the `IRegistrar` prior to the exception being throw will be enabled.
+    - Automation Keys are assigned
+  - Any automation that implements the `IInitializeOnStartup` interface will have its `Initialize` method called. If any errors occur, they will be saved.
+* Finally, if any errors occurred, HaKafkaNet will attempt to notify you.
+  - If no `ISystemMonitor` has been implemented, a persistent notification will be sent to Home Assistant.
+  - Otherwise, all instances (you should have only 1) of `ISystemMonitor` will have their `InitializationFailure` method called.
+  - If any instance of an `ISystemMonitor` does not implement the `InitializationFailure` or any throw an exception while handling the errors, a persistent notification will be sent to Home Assistant.
+  - In no instance of an `ISystemMonitor` that implements the `InitializationFailure` throws an error, then no notification will be sent to Home Assistant.
 * Setup the HaKafkaNet dashboard
   - Establishes API endpoints using FastEndpoints. For use with calls from preconfigured automations in [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml)
   -  Note: you can create your own Endpoints following FastEndpoints documentation
 * Start KafkaFlow
   - This is where the State Handler is finally initialized, and automations begin running.
-
-
-
-
-
-
-
-* Invalid Home Assistant connection information will cause app to not start
-* Throwing an exception in a registry constructor will cause no automations to be wired
