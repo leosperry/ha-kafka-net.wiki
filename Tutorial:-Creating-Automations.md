@@ -1,3 +1,5 @@
+`V9.2`
+
 After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. 
 
 Add a class to your project that implements `IAutomationRegistry`. Inject any services you may need for executing actions in your automations. The `IHaServices` interface gives access to Home Assistant. Also, inject either `IAutomationFactory` or the `IAutomationBuilder` or both. 
