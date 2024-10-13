@@ -1,4 +1,5 @@
 `V9.2`
+> `V9.2.2` will add a helper interface to remove some boilerplate.
 
 After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. 
 
