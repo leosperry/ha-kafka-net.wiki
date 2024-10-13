@@ -1,3 +1,5 @@
+`V9.2`
+
 In Home Assistant, there is a concept of a "mode" for an automation. The possible values for this mode are:
 * Single
 * Restart
