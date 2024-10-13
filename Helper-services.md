@@ -1,4 +1,9 @@
-The `IHaServices` is a convenient way to get access to Home Assistant functionality. It can be injected into your automations or `IAutomationRegistry` implementations.
+`V9.2.2`
+
+Two wrapper interfaces make writing boilerplate code a breeze. Both can be injected into your classes. 
+1. The `IHaServices` interface gives access to Home Assistant functionality. 
+2. The `IStartupHelpers` interface has objects which should only be used at startup.
+
 ```csharp 
 public interface IHaServices
 {
@@ -8,7 +13,16 @@ public interface IHaServices
 }
 ```
 
-## IEntityStateProvider 
+``` csharp
+public interface IStartupHelpers
+{
+    public IAutomationBuilder Builder { get; }
+    public IAutomationFactory Factory { get; }
+    public IUpdatingEntityProvider UpdatingEntityProvider { get; }
+}
+```
+
+## IEntityStateProvider
 The  `IHaStateCache` and `IHaEntityProvider` interfaces both implement `IEntityStateProvider`. The cache is used by the framework in a Kafka message handler to cache all states reported by Home Assistant. The `IHaEntityProvider` interface is described below.
 > Note: previous implementations of these two interfaces had other similar methods defined. Those methods have been marked obsolete in favor of a more consistent interface. 
 ```csharp 
@@ -41,5 +55,10 @@ public interface IHaEntityProvider
     Task<HaEntityState<T>?> GetEntityState<T>(string entity_id, CancellationToken cancellationToken = default);
 }
 ```
-## `IUpdatingEntityProvider`
-See [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider)
+
+## IStartupHelpers
+
+* `IAutomationFactory` - See [Factory Automations](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations)
+* `IAutomationBuilder` - See [Automation Builder](https://github.com/leosperry/ha-kafka-net/wiki/Factory-Automations)
+* `IUpdatingEntityProvider` - See [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider)
+
