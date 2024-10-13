@@ -1,3 +1,5 @@
+`V9.2`
+
 If you've already read the [Tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) for creating automations, this tutorial will give more insight into how automations run. It will focus on long running automations and cancellation tokens. We'll also briefly cover TTS (text-to-speech).
 
 Sometimes you may want to create an automation that will take actions over an extended amount of time. For example, you may want slowly dim lights. In this example, we will create an audible alert if a door remains open. We will build on the learnings of the above mentioned tutorial and use some helper methods.
