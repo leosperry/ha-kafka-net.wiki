@@ -1,4 +1,4 @@
-# Note: This documentation is valid for version 9.2 and above.
+`V9.2`
 
 This page details everything that happens when you call `StartHaKafkaNet()`. The following is a step by step of startup activities with expected behavior. During startup a collection of `IInitializationError` is created to hold onto any and all errors where possible. In the text below, if you see "error is saved" it means that it was added to this collection.
 
