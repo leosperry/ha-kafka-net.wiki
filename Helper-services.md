@@ -4,6 +4,8 @@ Two wrapper interfaces make writing boilerplate code a breeze. Both can be injec
 1. The `IHaServices` interface gives access to Home Assistant functionality. 
 2. The `IStartupHelpers` interface has objects which should only be used at startup.
 
+See the [Template Registry](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/TemplateRegistry.cs) in the example project for a good starting point for all your registries.
+
 ```csharp 
 public interface IHaServices
 {
