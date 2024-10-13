@@ -1,9 +1,8 @@
-`V9.2`
-> `V9.2.2` will add a helper interface to remove some boilerplate.
+`V9.2.2`
 
-After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface. 
+After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface.  See the [Template Registry](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/TemplateRegistry.cs) in the example project and [Helper Services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) documentation for more details on objects used in this article.
 
-Add a class to your project that implements `IAutomationRegistry`. Inject any services you may need for executing actions in your automations. The `IHaServices` interface gives access to Home Assistant. Also, inject either `IAutomationFactory` or the `IAutomationBuilder` or both. 
+Add a class to your project that implements `IAutomationRegistry`. Inject any services you may need for executing actions in your automations. The `IHaServices` interface gives access to Home Assistant. Also, inject the `IStartupHelpers`. 
 
 Next, in the `Register` method, create automations and register them with the registrar. Here is a small example with a few automations to get you started:
 
@@ -19,10 +18,10 @@ public class TutorialRegistry : IAutomationRegistry
     readonly IAutomationBuilder _builder;
     readonly IHaServices _services;
 
-    public TutorialRegistry (IAutomationFactory factory, IAutomationBuilder builder, IHaServices services)
+    public TutorialRegistry (IStartupHelpers helpers, IHaServices services)
     {
-        _factory = factory;
-        _builder = builder;
+        _factory = helpers.Factory;
+        _builder = helpers.Builder;
         _services = services;
     }
 
