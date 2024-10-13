@@ -1,3 +1,5 @@
+`V9.2`
+
 Creating automations with delayed actions that survive restarts can be difficult. HaKafkaNet makes it easy. 
 
 All durable automations implement the `ISchedulableAutomation` interface. They work by scheduling an automation to occur at a specific time instead of waiting for some time to elapse. There are some things to consider however, and this page covers those topics.
