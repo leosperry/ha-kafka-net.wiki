@@ -45,7 +45,7 @@ public class TutorialRegistry : IAutomationRegistry
 ```
 There, you just created your first 4 automations. Only one registry is needed, but you can have as many as you want to structure your code by area or any category you choose. Here's a breakdown of the four automations created above:
 
-1. EntityAutoOff - This is a [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
+1. DurableAutoOff - This is a [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) prebuilt automation that will turn off any entity after a specified amount of time after it turns on.
 2. LightOnMotion - Another prebuilt automation that ties motion sensors and lights together
 3. LightOffOnNoMotion - The counterpart to LightOnMotion
 4. Sunset automation created using the [builder](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry#iautomationbuilder-interface) with fluent syntax. It has an offset to run 15 minutes before sunset. There is also a similar [factory](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry#iautomationfactory-interface) method available.
