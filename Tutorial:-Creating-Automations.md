@@ -30,15 +30,15 @@ public class TutorialRegistry : IAutomationRegistry
         var turnOffFrontPorch = _factory.DurableAutoOff("light.front_porch", TimeSpan.FromHours(2));
         var turnOnBackPorchWithMotion = _factory.LightOnMotion("binary_sensor.back_porch", "light.back_porch");
         var turnOffBackPorch = _factory.LightOffOnNoMotion("binary_sensor.back_porch", "light.back_porch", TimeSpan.FromMinutes(5));
-        
-        reg.Register(turnOnBackPorchWithMotion);
-        reg.RegisterMultiple(turnOffBackPorch, turnOffFrontPorch);
 
         var frontPorchAtSunset = _builder.CreateSunAutomation(SunEventType.Set)
             .WithOffset(TimeSpan.FromMinutes(-15))
             .WithExecution(ct => _services.Api.TurnOn("light.front_porch"))
             .Build();
-        reg.Register(frontPorchAtSunset);
+
+        reg.TryRegister(
+            turnOffFrontPorch, turnOnBackPorchWithMotion,
+            turnOffBackPorch  ,frontPorchAtSunset);
     }
 }
 
