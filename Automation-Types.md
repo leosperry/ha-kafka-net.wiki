@@ -1,6 +1,15 @@
-There are two ways of creating automations. You can either use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface or write individual automations. This page covers the later of those two methods. When writing individual automations, simply create a class and implement one of the interface options below.
+There are two ways of creating automations. You can either use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface or write individual automations. This page covers the later of those two methods. When writing individual automations, simply create a class and implement one of the supported interface options which are.
+* `IAutomation`
+* `IAutomation<Tstate>`
+* `IAutomation<Tstate, Tatt>`
+* `IConditionalAutomation`
+* `IConditionalAutomation<Tstate, Tatt>`
+* `ISchedulableAutomation`
+* `ISchedulableAutomation<Tstate>`
+* `ISchedulableAutomation<Tstate, Tatt>`
 
-Currently, there are 3 main automation types: Simple Automations which implement `IAutomation` and two types which implement the `IDelayableAutomation` interface. Those types implement the `IConditionalAutomation` and `ISchedulableAutomation` interfaces. All of the above interfaces implement the `IAutomationBase` interface:
+All of the above interfaces implement the `IAutomationBase` interface. When implementing a generic automation, type conversion from the raw state change will be handled for you. If you choose to only specify the type for the "state" property, the attributes will be typed as `JsonElement`.
+
 # IAutomationBase
 ```csharp 
 public interface IAutomationBase
