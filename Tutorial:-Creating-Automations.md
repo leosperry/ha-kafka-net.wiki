@@ -1,4 +1,4 @@
-`V9.2.2`
+`V10`
 
 After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface.  See the [Template Registry](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/TemplateRegistry.cs) in the example project and [Helper Services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) documentation for more details on objects used in this article.
 
