@@ -21,22 +21,15 @@ The registrar has several methods for registering your automations with overload
 ```csharp 
 public interface IRegistrar
 {
-    void Register(IAutomation automation);
-    void Register(IDelayableAutomation automation);
-    void Register<T>(T automation, DelayEvaluator<T> delayEvaluator)
-        where T : IDelayableAutomation;
-
-    void RegisterMultiple(IEnumerable<IAutomation> automations);
-    void RegisterMultiple(IEnumerable<IDelayableAutomation> automations);
-
-    void RegisterMultiple(params IAutomation[] automations);
-    void RegisterMultiple(params IDelayableAutomation[] automations);
-    
-    void RegisterMultiple<T>(IEnumerable<T> automations, DelayEvaluator<T> delayEvaluator)
-        where T : IDelayableAutomation;
+    void Register(params IAutomation[] automations);
+    void RegisterDelayed(params IDelayableAutomation[] automations);
+    bool TryRegister(params IAutomationBase[] automations);
+    bool TryRegister(params Func<IAutomationBase>[] activators);
 }
 ```
 See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for an in depth description of each. 
+
+Note: It is a best practice to use the `bool TryRegister(params Func<IAutomationBase>[] activators)` method. During startup, each of the `Func` will be called one by one. If any throw an exception, instead of raising the exception immediately, the error will be added to an initialization error collection and report them if there are any. This way, an exception being thrown by one automation does not cause other automations to not be registered. 
 
 All automations created with either the factory or the builder can be registered with these methods.
 
