@@ -78,7 +78,6 @@ public class ExampleRegistry : IAutomationRegistry
 
     public void Register(IRegistrar reg)
     {
-
         reg.TryRegister(
             TurnOnLightWithMotion
             TurnOnLightAtSunset
