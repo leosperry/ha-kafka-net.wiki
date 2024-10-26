@@ -78,20 +78,15 @@ public class ExampleRegistry : IAutomationRegistry
 
     public void Register(IRegistrar reg)
     {
-        // register the simeple automations
-        reg.RegisterMultiple(
-            TurnOnLightWithMotion()
-            // add more as needed
-        );
 
-        // register the schedulables
-        reg.RegisterMultiple(
-            TurnOnLightAtSunset()
+        reg.TryRegister(
+            TurnOnLightWithMotion
+            TurnOnLightAtSunset
             // add more as needed
         );
     }
 
-    private IAutomation TurnOnLightWithMotion()
+    private IAutomationBase TurnOnLightWithMotion()
     {
         return _builder.CreateSimple()
             .WithName("Office lights on motion")
@@ -106,7 +101,7 @@ public class ExampleRegistry : IAutomationRegistry
             .Build();
     }
 
-    private ISchedulableAutomation TurnOnLightAtSunset()
+    private IAutomationBase TurnOnLightAtSunset()
     {
         return _factory.SunSetAutomation(
             ct => _services.Api.TurnOn(Lights.FrontPorchLight)
@@ -115,6 +110,8 @@ public class ExampleRegistry : IAutomationRegistry
 }
 ```
 A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types.
+
+> Note: This registry makes use of the `TryRegister` method that takes in multiple `Func` objects. It is a best practice to use this method to register automations. If one of the methods throws an exception, instead of raising the exception immediately, it will add the error to the collection of errors reported at startup if there are any. This way, if one automation is in a bad state, it will not prevent other automations in this registry to be registered.
 
 # Thoughtful Design
 Understanding the boundaries between Home Assistant and HaKafkaNet will be beneficial to a successful implementation. 
