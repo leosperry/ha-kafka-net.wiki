@@ -1,3 +1,5 @@
+`V10.0.1`
+
 There are two ways of creating automations. You can either use the `IAutomationRegistry` interface or write individual automations. This page covers the former. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for documentation on writing individual automations.
 
 Use the `IAutomationRegistry` when you want to reuse automations for multiple places in your home or quickly create simple automations using either builder or the factory. 
