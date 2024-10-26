@@ -8,8 +8,9 @@ I'm a huge fan of Clean Architecture. Therefore, I tend to structure my projects
     - General - This folder contains things like my `BedTimeAutomation.cs` that is not specific to any room
     - KitchenDining
     - LivingRoom
-      - `LivingRoomLightsService.cs`
-      - `LivingRoomButtonsAutomation.cs`
+      - `LivingRoomButtonsAutomation.cs` (custom single automation)
+      - `LivingRoomLightsService.cs` (optional)
+      - `LivingRoomRegistry.cs` (several automations live here)
     - Office
   - Models
     - `DeviceIds.cs` - A file for all my entity Ids (discussed later)
@@ -25,6 +26,8 @@ I'm a huge fan of Clean Architecture. Therefore, I tend to structure my projects
   - `Dockerfile`
   - `Program.cs`
   - `SystemMonitor.cs`
+* docker-compose.yml
+* MyHome.sln
 
 As you can see, you might have services and automations and registries living in the same folder that is room specific. 
 
