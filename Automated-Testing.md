@@ -1,3 +1,5 @@
+`V10`
+
 With HaKafkaNet, tests are a first-class citizen. Depending on the method you use for creating your automations, there are two recommended approaches to automated testing.
 
 For clarity, I will define two types of testing.
