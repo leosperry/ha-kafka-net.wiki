@@ -5,6 +5,7 @@ There are two ways of creating automations. You can either use the [`IAutomation
 * `IAutomation<Tstate>`
 * `IAutomation<Tstate, Tatt>`
 * `IConditionalAutomation`
+* `IConditionalAutomation<Tstate>`
 * `IConditionalAutomation<Tstate, Tatt>`
 * `ISchedulableAutomation`
 * `ISchedulableAutomation<Tstate>`
