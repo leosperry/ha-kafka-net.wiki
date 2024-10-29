@@ -32,7 +32,7 @@ The rest of the properties are set internally by the framework.
 
 # Setting metadata on your automations
 Depending on how you create your automations, there are three ways of setting metadata.
-1. If you implement either the `IAutomation` or one of the `IDelayableAutomation` interfaces directly, you can define meta data by also implementing the `IMetaData` interface. An example can be found [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/SimpleLightAutomation.cs).
+1. If you implement either the `IAutomation` or one of the `IDelayableAutomation` interfaces directly, you can define meta data by also implementing the `IAutomationMeta` interface. An example can be found [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/SimpleLightAutomation.cs).
 2. `IAutomationFactory` - When creating automations using the `IAutomationFactory` you can use the `WithMeta()` extension method. An example can be found [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/LightOnRegistry.cs).
 3. `IAutomationBuilder` - The objects returned by the `IAutomationBuilder` have extension methods for setting metadata. Example [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/LightOnRegistry.cs)
 
