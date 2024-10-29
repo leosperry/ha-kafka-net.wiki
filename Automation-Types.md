@@ -13,9 +13,8 @@ There are two ways of creating automations. You can either use the [`IAutomation
 
 All of the above interfaces implement the `IAutomationBase` interface. 
 
-When implementing a generic automation, type conversion from the raw state change will be handled for you. If you choose to only specify the type for the "state" property, the attributes will be typed as `JsonElement`.
+When implementing a generic automation, type conversion from the raw state change will be handled for you. See [Generic Automations](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#generic-automations) for more details.
 
-> Note: When implementing one of the generic options, it is advisable (not required) to also implement the `IFallbackExecution` method. If type conversion fails, its one method `FallbackExecute` will be called. Conversion could fail if there is a breaking change in either Home Assistant or an integration you have enabled.
 
 # IAutomationBase
 ```csharp 
@@ -131,9 +130,10 @@ The generic versions of automations handle type conversion. For example, if you 
 
 Alternatively, you can implement `IAutomation<OnOff, ColorLightModel>` :
 ``` csharp
-    public async Task Execute(HaEntityStateChange<HaEntityState<OnOff, JsonElement>> stateChange, CancellationToken ct)
+    public async Task Execute(HaEntityStateChange<HaEntityState<OnOff, ColorLightModel>> stateChange, CancellationToken ct)
     {
-        // no conversion needed 
+        // no conversion needed
+        var brightness = stateChange.New.Attributes?.Brightness;
     });
 ```
 In the fist example, you may have additional code to check that the type conversion succeeded or use a `try/catch` to account for breaking changes in either Home Assistant or an integration you have enabled. HaKafkaNet provides another interface for placing that type of code. the `IFallbackExecution` interface has one method that will be called if type conversion fails.
@@ -141,6 +141,32 @@ In the fist example, you may have additional code to check that the type convers
 public interface IFallbackExecution
 {
     Task FallbackExecute(Exception ex, HaEntityStateChange stateChange, CancellationToken ct);
+}
+```
+
+Sometimes you only care about the state property and the attributes are of little importance. For example, you may be using a "Number" helper provided by Home Assistant to track some state. In that case you could implement `IAutomation<float>`. If you choose to only specify the type for the "state" property, the attributes will be typed as `JsonElement`.
+
+Here is a more complete example
+``` csharp
+
+public class MyNumberTracker : IAutomation<float>, IFallbackExecution
+{
+    public async Task Execute(HaEntityStateChange<HaEntityState<float, JsonElement>> stateChange, CancellationToken ct)
+    {
+        float trackerValue = stateChange.New.State;
+        // implement
+    }
+
+    public async Task FallbackExecute(Exception ex, HaEntityStateChange stateChange, CancellationToken ct)
+    {
+        // not likely to ever be called for a float
+        // very useful for custom integrations
+    }
+
+    public IEnumerable<string> TriggerEntityIds()
+    {
+        yield return "input_number.my_number_helper";
+    }
 }
 ```
 
