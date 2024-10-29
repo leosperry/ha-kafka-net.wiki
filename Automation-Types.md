@@ -1,6 +1,6 @@
 `V10`
 
-There are two ways of creating automations. You can either use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface or write individual automations. This page covers the later of those two methods. When writing individual automations, simply create a class and implement one of the supported interface options which are.
+There are two ways of creating automations. You can either use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface or write individual automations. This page covers the later of those two methods. When writing individual automations, simply create a class and implement one of the supported interface options:
 * `IAutomation`
 * `IAutomation<Tstate>`
 * `IAutomation<Tstate, Tatt>`
@@ -11,7 +11,11 @@ There are two ways of creating automations. You can either use the [`IAutomation
 * `ISchedulableAutomation<Tstate>`
 * `ISchedulableAutomation<Tstate, Tatt>`
 
-All of the above interfaces implement the `IAutomationBase` interface. When implementing a generic automation, type conversion from the raw state change will be handled for you. If you choose to only specify the type for the "state" property, the attributes will be typed as `JsonElement`.
+All of the above interfaces implement the `IAutomationBase` interface. 
+
+When implementing a generic automation, type conversion from the raw state change will be handled for you. If you choose to only specify the type for the "state" property, the attributes will be typed as `JsonElement`.
+
+> Note: When implementing one of the generic options, it is advisable (not required) to also implement the `IFallbackExecution` method. If type conversion fails, its one method `FallbackExecute` will be called. Conversion could fail if there is a breaking change in either Home Assistant or an integration you have enabled.
 
 # IAutomationBase
 ```csharp 
@@ -115,6 +119,30 @@ Unlike the conditional automation that uses a `TimeSpan`, the schedulable automa
 
 Scheduling is a complex topic. For more ideas on how you should schedule automations see [Scheduling](https://github.com/leosperry/ha-kafka-net/wiki/Scheduling)
 
+# Generic Automations
+The generic versions of automations handle type conversion. For example, if you implemented `IAutomation`, you might have code that looks like this: 
+``` csharp
+   public async Task Execute(HaEntityStateChange stateChange, CancellationToken ct)
+    {
+        var lightStateChange =  stateChange.ToOnOff<ColorLightModel>();
+        // work with stronly typed properties
+    }
+```
+
+Alternatively, you can implement `IAutomation<OnOff, ColorLightModel>` :
+``` csharp
+    public async Task Execute(HaEntityStateChange<HaEntityState<OnOff, JsonElement>> stateChange, CancellationToken ct)
+    {
+        // no conversion needed 
+    });
+```
+In the fist example, you may have additional code to check that the type conversion succeeded or use a `try/catch` to account for breaking changes in either Home Assistant or an integration you have enabled. HaKafkaNet provides another interface for placing that type of code. the `IFallbackExecution` interface has one method that will be called if type conversion fails.
+``` csharp
+public interface IFallbackExecution
+{
+    Task FallbackExecute(Exception ex, HaEntityStateChange stateChange, CancellationToken ct);
+}
+```
 
 
 
