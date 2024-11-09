@@ -1,5 +1,7 @@
+`V10.1`
+
 HaKafkaNet is driven by state changes published by Home Assistant. Here's an example of a typical state from a light pushed by Home Assistant into Kafka:
-```js
+``` json
 {
     "attributes": {
         "brightness": 41,
@@ -24,7 +26,10 @@ HaKafkaNet is driven by state changes published by Home Assistant. Here's an exa
 The top level properties and context properties will always be sent. The state will be a string, but could represent a number depending on the entity. For example power meters or plugs with power reporting capabilities will typically put a decimal number in the state. The attributes sent are completely up to the integration which exposes the device and its entities.
 
 # HaEntityStateChange&lt;T&gt;
-Automations are sent an `HaStateChange<HaEntityState>`.
+Non-generic automations are sent an `HaStateChange<HaEntityState>`.
+
+Generic automations are sent `HaStateChange<HaEntityState<Tstate,Tatt>>`
+
 ```csharp 
 public record HaEntityStateChange<T>
 {
@@ -38,7 +43,7 @@ The `Old` and `New` properties will represent states as exposed by Home Assistan
 > See [Event Timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) for more information on the `EventTiming` property.
 
 # HaEntityState<Tstate, Tattributes>
-The instances of `HaEntityState` sent to automations derive from `HaEntityState<string, JsonElement>` where the generic properties represent the state and attributes respectively. Here is a simplified definition of `HaEntityState<Tstate, Tattributes>`.
+The instances of `HaEntityState` sent to non-generic automations derive from `HaEntityState<string, JsonElement>` where the generic properties represent the state and attributes respectively. Here is a simplified definition of `HaEntityState<Tstate, Tattributes>`.
 ```csharp 
 public record HaEntityState<Tstate, Tattributes> 
 {    
@@ -62,7 +67,38 @@ public record HaEntityState<Tstate, Tattributes>
 }
 ```
 
-It also has an explicit operator defined for converting from type `HaEntityState` to aid in getting access to strognly typed states and attributes. For more information see [State Extension Methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods).
+# Type conversion
+There are several [State extension methods](https://github.com/leosperry/ha-kafka-net/wiki/State-Extension-Methods) to help with converting the raw `HaEntityState` into one that is strongly-typed for your needs, for example `ToColorLight()` returns  `HaEntityState<OnOff, ColorLightModel>`. Under the hood, this conversion is done with an explicit cast. 
+``` csharp
+HaEntityState rawState = null; // from an entity provider or passed into an automation
+HaEntityState onOffState = (HaEntityState<OnOff, ColorLightModel>)rawState;
+```
+The helper methods are there so you don't need to remember all the combinations of `Tstate`/`Tatt`, and there are helper methods for you to choose the types you want also.
+
+## Choosing the right type
+
+The cast operation can throw an exception if the conversion cannot happen. 
+
+Imagine if you wanted an `HaEntityState<float, JsonElement>` for a temperature sensor, but the sensor is offline, and so its "state" property in Home Assistant is "unavailable". In that case "unavailable" cannot be converted into a `float` and so an exception will be thrown. 
+
+That is why the `ToFloatTyped()` method returns `HaEntityState<float?, JsonElement>>`. Since the `State` property is nullable, instead of throwing an exception, it sets `State` to `null`.
+
+## Enums
+Several built-in enums account for this possibility. For example, the `OnOff` enumeration, commonly used for switches and contact sensors, has values that represent "unknown" and "unavailable". Therfore, the `ToOnOff()` method returns `HaEntityState<OnOff, JsonElement>`. Notice that `OnOff` is not `OnOff?`. When creating your own enums, it is recommended that the first two values be `Unknown` and `Unavailable`.
+
+## When to choose a nullable type
+
+In most cases, for non-enum value types, you likely want to choose a nullable type, especially when using the `IUpdatingEntityProvider`. The one exception to this may be when creating a generic automation and you have `TriggerOnBadState` set to `true` for your `AutomationMetaData`. When using a generic automation, you can choose to implement `IFallbackExecution` which has a method that will be called when conversion fails. In this case, if you implemented `IAutomation<float?, JsonElement>` and the state was "unavailable", the conversion wouldn't fail, and the fallback method would not be called.
+
+
+
+
+
+
+
+
+
+
 
 
 
