@@ -75,6 +75,8 @@ HaEntityState onOffState = (HaEntityState<OnOff, ColorLightModel>)rawState;
 ```
 The helper methods are there so you don't need to remember all the combinations of `Tstate`/`Tatt`, and there are helper methods for you to choose the types you want also.
 
+> Note: Type conversion for entities returned from the [Updating Entity Provider](https://github.com/leosperry/ha-kafka-net/wiki/Updating-Entity-Provider) are not done with a hard cast. However, the considerations are very similar to what is described here.
+
 ## Choosing the right type
 
 The cast operation can throw an exception if the conversion cannot happen. 
@@ -84,7 +86,9 @@ Imagine if you wanted an `HaEntityState<float, JsonElement>` for a temperature s
 That is why the `ToFloatTyped()` method returns `HaEntityState<float?, JsonElement>>`. Since the `State` property is nullable, instead of throwing an exception, it sets `State` to `null`.
 
 ## Enums
-Several built-in enums account for this possibility. For example, the `OnOff` enumeration, commonly used for switches and contact sensors, has values that represent "unknown" and "unavailable". Therfore, the `ToOnOff()` method returns `HaEntityState<OnOff, JsonElement>`. Notice that `OnOff` is not `OnOff?`. When creating your own enums, it is recommended that the first two values be `Unknown` and `Unavailable`.
+Several built-in enums account for this possibility. For example, the `OnOff` enumeration, commonly used for switches and contact sensors, has values that represent "unknown" and "unavailable". Therfore, the `ToOnOff()` method returns `HaEntityState<OnOff, JsonElement>`. Notice that `OnOff` is not `OnOff?`. 
+
+> Note: When creating your own enums, for example when using a drop-down helper entity, it is recommended that the first two values be `Unknown` and `Unavailable` if you will be using them as the state of an entity. 
 
 ## When to choose a nullable type
 
