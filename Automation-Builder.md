@@ -72,8 +72,8 @@ Below is a list of methods that extend various automation info objects returned 
 * For, ForMinutes, ForHours - specifies when a delayable automation should run after the When/While returns true
 * GetNextScheduled - For use with Schedulable automations. You should only use this method if not using the `While` and `For` methods. This method takes a lambda that takes the state change like the while method and should return a `DateTime` to specify when the automation should be scheduled
 * SetReschedulable - For use with schedulable automations
-* ShouldExecutePastEvents - For use with durable automations
-* ShouldContinueOnError - For use with durable automations
+* ShouldExecutePastEvents - For use with schedulable automations
+* ShouldContinueOnError - For use with delayable automations
 * MakeDurable - makes a schedulable automation use Durable timings
 * WithTimings - Sets the timings of an automation. Note this will override `MakeDurable` and vice versa
 * TriggerOnBadState - allows your automation to trigger if the state is "unknown" or "unavailable"
