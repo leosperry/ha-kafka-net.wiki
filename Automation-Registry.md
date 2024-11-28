@@ -80,44 +80,7 @@ public interface IAutomationFactory
 You can also write extension methods of the Automation Factory and call them in your registry. The interface includes a reference to `IHaServices` for your convenience.
 
 # IAutomationBuilder interface
-The automation builder allows for quickly creating automations using a fluent syntax. It has 4 methods for creating automations.
+See [Automation Builder](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Builder) for details.
 
-```csharp 
-public interface IAutomationBuilder
-{
-    SimpleAutomationBuildingInfo CreateSimple(bool enabledAtStartup = true);
-    ConditionalAutomationBuildingInfo CreateConditional(bool enabledAtStartup = true);
-    SchedulableAutomationBuildingInfo CreateSchedulable(bool reschdulable = false, bool enabledAtStartup = true);
-    SunAutommationBuildingInfo CreateSunAutomation(SunEventType sunEvent, bool enabledAtStartup = true);
-}
-```
-> Note: there are a few more methods in the interface for injecting services into callbacks. That functionality is deprecated and will not be supported in future versions. It is recommended to inject the `IHaServices` or other services into your `IAutomationRegistry` and call them when creating your automations.  
-
-There are three methods for creating automations based on the [Automation Type](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), and one for creating [Sun based automations](https://github.com/leosperry/ha-kafka-net/wiki/Sun-Automations). 
-
-Each of these methods will return some version of the abstract `AutomationBuildingInfo` object, which in turn has extension methods for setting up the automation. Depending on the method you call, you will have different options for setting up the automation. 
-
-Many of the extension methods are completely optional for setting up things like meta data to display on your dashboard. These methods will have defaults. For example, if you omit the `WithName` method, it will default to the type name of the automation.
-
-Some methods are required. 
-* For simple automations, you must call `WithExecution`. 
-* For conditional automations, you must call `When` and `Then`.
-* For schedulable automations, you must call `GetNextScheduled` and `WithExecution`
-* For sun automations, you must call, `WithExecution` 
-
-For all automations created with the builder, you must call the `Build` method which will construct your automation with all the options you provided.
-
-Here's just one example of how you could use a builder.
-```csharp 
-    _builder.CreateConditional(false)
-        .WithName("Office Light Off When No Motion")
-        .WithDescription("from builder")
-        .WithTriggers(OFFICE_MOTION)
-        .When(stateChange => stateChange.New.State == "off")
-        .ForMinutes(5)
-        .Then(ct => _services.Api.LightTurnOff(OFFICE_LIGHT, ct))
-        .Build();
-```
-In this example the `IHaServices` object named `_services` had been injected into the constructor.
 
 
