@@ -4,6 +4,8 @@ In Home Assistant, there is a concept of a "mode" for an automation. The possibl
 
 HaKafkaNet also has these modes, and they behave very similarly. However, HaKafkaNet adds one additional `Smart` mode which is the default. This documentation applies to the `Execute` method of simple automations and the `ContinuesToBeTrue` method of delayed automations. See Delayed Automations below for more details. 
 
+To set the mode of an automation, either update its [`Metadata`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Metadata) or use the `WithMode` method of the [`IAutomationBuilder`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Builder).
+
 ## Single
 For automations created in Home Assistant this is the default. This mode ensures that only one execution runs at a time. While an automation is running, subsequent triggers are ignored. This is the most performant mode, but it has the draw-back that the last (most recent) trigger could be ignored.
 
