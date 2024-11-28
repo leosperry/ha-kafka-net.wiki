@@ -1,21 +1,35 @@
-`V9.2`
+`V10.2`
 
-In Home Assistant, there is a concept of a "mode" for an automation. The possible values for this mode are:
-* Single
-* Restart
-* Queued
-* Parallel
+In Home Assistant, there is a concept of a "mode" for an automation. The possible values for this mode are `Single`, `Restart`, `Queued`, and `Parallel`. See [Home Assistant documentation](https://www.home-assistant.io/docs/automation/modes/) for exact details. Modes are important when your entities trigger faster than your automations can run. They are a mechanism you can use to ensure your system does not become overburdened. 
 
-HaKafkaNet does not think about scheduling in these terms. This article is to describe the differences. Firstly, there is no concept of Queued, or Restart. Although you could implement this functionality yourself.
+HaKafkaNet also has these modes, and they behave very similarly. However, HaKafkaNet adds one additional `Smart` mode which is the default. This documentation applies to the `Execute` method of simple automations and the `ContinuesToBeTrue` method of delayed automations. See Delayed Automations below for more details. 
 
-## Simple Automations
-For automations that implement the `IAutomation` interface directly, your automation will fire every time an associated entity has a state change. All triggering of automations in HaKafKaNet in this sense run in what Home Assistant would call "Parallel".
+## Single
+For automations created in Home Assistant this is the default. This mode ensures that only one execution runs at a time. While an automation is running, subsequent triggers are ignored. This is the most performant mode, but it has the draw-back that the last (most recent) trigger could be ignored.
 
-## Delayed Automations
+## Restart
+This mode attempts to ensure that at any point, only one execution is running. It does this by requesting a cancellation via the cancellation token passed to your automation.
+> Note: If your code does not utilize the state of the cancellation token, you could still end up with multiple thread execution.
+
+## Queued
+Similar to `Single` this mode does ensure only one execution at a time. However, any triggers during an execution are queued. All triggers will execute sequentially.
+> Note: HaKafkaNet does not implement `MaxQueueLength`. If your trigger continues to fire, this could put pressure on your system's memory
+
+## Parallel
+Prior to version 10.2, this was the default in HaKafkaNet. All triggers will run in parallel. If not managed appropriately, this mode can lead to thread pool exhaustion. 
+
+## Smart
+This is the default mode for HaKafkaNet. Its behavior is nearly identical to `Single`. However, instead of ignoring subsequent triggers, it keeps track of the most recent trigger. After an automation runs, if there is a tracked trigger, it will also execute. This ensures that the most recent state is always represented.
+
+
+# Delayed Automations
 All automations that implement the `IDelayableAutomation` interface, which includes both `ICondionalAutomation` and `ISchedulableAutomation` will only have 1 instance of a delay per instance of the automation. So, in a way this aligns with what Home Assistant would call "Single". 
 
-## Final thoughts
-* HaKafkanet does not take an explicit stance on parallelism other than what was described above. 
-* Generally speaking, simple automations run in parallel, while delayed automations run in what Home Assistant calls "Single"
+Example:
+* An entity triggers a delayed automation rapidly. 
+* The mode selected will determine how often and when the `ContinuesToBeTrue` method is called.
+* After the first time that `ContinuesToBeTrue` returns `true`, the execution will be scheduled.
+* As long as the trigger continues to return `true`, the execution will happen exactly 1 time. Executions are not scheduled multiple times for multiple triggers.
 
-In your automation you could enforce Single, Restart, or Queued, but it is up to you. Each time your automation executes, it will be on a separate thread. So, you'll need to account for shared resources amongst multiple threads and possibly create your own `CancellationTokenSource`. In the case that you do need to create your own `CancellationTokenSource`, it is recommended to use the `CancellationTokenSource.CreateLinkedTokenSource(cancellationToken)` method, which will allow your tokens to also be linked to shutdown events. This is a strategy used internally in the `DelayableAutomationWrapper` to keep track of running delays.
+
+
