@@ -16,7 +16,10 @@ The automation builder provides methods for quickly writing automations. To use 
     }
 ```
 
-The builder has several methods and overloads for creating Simple, Conditional, Schedulable, and Sun automations. When using a generic method, the state change passed to your `WithExecution` method will match appropriately. 
+The builder has several methods and overloads for creating Simple, Conditional, Schedulable, and Sun automations. 
+
+When using a generic method, the state change passed to your `WithExecution` method will match appropriately. Each of these methods will return some version of the abstract `AutomationBuildingInfo` object, which in turn has extension methods for setting up the automation. Depending on the method you call, you will have different options for setting up the automation. 
+
 
 ``` csharp
 public interface IAutomationBuilder
