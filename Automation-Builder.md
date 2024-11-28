@@ -45,7 +45,7 @@ At a minimum, to create an automation with the builder,
 * Specify the execution
 * Call `Build()`
 
-> Note: depending on the `Create` method called, there may be other requirements. For example, any schedulable automation requires you call the `While` method and one of the `For` methods to specify the duration.
+> Note: depending on the `Create` method called, there may be other requirements. For example, any conditional automation requires you call the `When` method and one of the `For` methods to specify the duration.
 
 Here is an example of creating a strongly-typed and durable automation.
 ``` csharp
