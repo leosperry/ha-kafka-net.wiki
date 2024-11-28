@@ -124,7 +124,7 @@ var app = builder.Build();
 //NLog.LogManager.Configuration = new NLogLoggingConfiguration(builder.Configuration.GetSection("NLog"));
 // this ensures that LogManager.Configuration is not null when HaKafkaNet wires up log tracing.
 
-await app.StartHaKafkaNet(config);
+await app.StartHaKafkaNet();
 
 app.MapGet("/", () => Results.Redirect("hakafkanet"));
 
