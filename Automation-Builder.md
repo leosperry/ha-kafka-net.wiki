@@ -61,7 +61,7 @@ Here is an example of creating a strongly-typed and durable automation.
 ```
 Notice that `ToOnOff()` did not need to be called because the state change is already typed appropriately.
 
-Below is a list of methods that extend various automation info objects returned by the builder.
+Below is a list of methods that extend various automation info objects returned by the builder. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for details of each type.
 
 * WithName - sets the name of the automation. If you do not specify a name, one will be created for you.
 * WithDescription - sets the optional description
