@@ -16,7 +16,8 @@ Similar to `Single` this mode does ensure only one execution at a time. However,
 > Note: HaKafkaNet does not implement `MaxQueueLength`. If your trigger continues to fire, this could put pressure on your system's memory
 
 ## Parallel
-Prior to version 10.2, this was the default in HaKafkaNet. All triggers will run in parallel. If not managed appropriately, this mode can lead to thread pool exhaustion. 
+Prior to version 10.2, this was the default behavior in HaKafkaNet. All triggers will run in parallel. 
+> Note: this mode can lead to thread pool exhaustion. 
 
 ## Smart
 This is the default mode for HaKafkaNet. Its behavior is nearly identical to `Single`. However, instead of ignoring subsequent triggers, it keeps track of the most recent trigger. After an automation runs, if there is a tracked trigger, it will also execute. This ensures that the most recent state is always represented.
