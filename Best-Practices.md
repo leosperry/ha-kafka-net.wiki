@@ -55,17 +55,7 @@ For example, in an automation, I may have a line that looks like this:
 
 ```await _api.TurnOn(Lights.FrontPorch)```
 
-If you would like a fast way to get all the entities in your home, go to the Template Editor in your Developer tools in Home Assistant, and paste the following code
-```
-namespace MyHome
-{ {% for d in states | groupby('domain') %}
-    public class {{ d[0].title() }}
-    { {% for e in states[d[0]] %} {% set name = e.entity_id.split('.')[1].title().replace('_', '') %}{% set cleanedName = ("_" + name) if name | regex_match('^\d+', ignorecase=false) or d[0].title() == name else name %}
-        public const string {{cleanedName}} = "{{e.entity_id}}";{% endfor %}      
-    }
-{% endfor %}
-}
-```
+If you would like a fast way to get all the entities in your home, use the provided [jinja template](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.jinja)
 
 # SystemMonitor
 Home Assistant sends all entity states via Kafka. However, there are some things you might want to know from HA that are not specific to HA. Make sure to add the automations from [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml). Also checkout the [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs) for inspiration.
