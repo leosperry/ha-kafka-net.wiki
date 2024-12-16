@@ -146,7 +146,7 @@ The example app provides a [`Dockerfile`](https://github.com/leosperry/ha-kafka-
 
 ## 7. Optional - Refine your set up
 * Use the [jinja template](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.jinja) to quickly wire up all entity ID's in your home.
-* Enable Log Tracing if you have not done so already.
+* Enable [Log Tracing](https://github.com/leosperry/ha-kafka-net/wiki/Tracing#configuring-log-capturing) if you have not done so already.
 * Set up a [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor)
 * Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
