@@ -1,3 +1,6 @@
+`V11`
+> Note: Version 11 will introduce capabilities for integration testing using standard methodologies. It will support many more use cases. The `HaKafkaNet.TestHarness` NuGet package will be deprecated.
+
 `V10`
 
 With HaKafkaNet, tests are a first-class citizen. Depending on the method you use for creating your automations, there are two recommended approaches to automated testing.
