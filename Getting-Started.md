@@ -136,8 +136,8 @@ If you set up with the `program.cs` above, you will be presented with the dashbo
 Detailed information for UI found [here](https://github.com/leosperry/ha-kafka-net/wiki/UI)
 
 ## 5. Create your automations
-* [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations)
-* [Tutorial: Long Running Automations (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced))
+* [Tutorial: Creating Automations](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial-%E2%80%90-Creating-Automations)
+* [Tutorial: Long Running Automations (advanced)](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial-%E2%80%90-Long-running-automations-(advanced))
 
 ## 6. Setup Deployment
 The example app provides a [`Dockerfile`](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Dockerfile) and [`docker-compose.yml`](https://github.com/leosperry/ha-kafka-net/blob/main/example/docker-compose.yml). Copy them to your environment and modify appropriately. Then, from the command line, in the same directory, as the `docker-compose.yml` file, run the following commands:
