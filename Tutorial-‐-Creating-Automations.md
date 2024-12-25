@@ -162,7 +162,7 @@ static class FactoryExtensions
 ```
 Now we can use this method from any of our registries and register it with the registrar.
 
-If you've read this far, you may also find [the advanced tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Long-running-automations-(advanced)) beneficial. 
+If you've read this far, you may also find [the advanced tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial-%E2%80%90-Creating-Automations) beneficial. 
 
 For some inspiration of what is possible, here are a few links from the author's home set up.
 * [Garage service](https://github.com/leosperry/MyHome/blob/main/MyHome/Services/GarageService.cs) - This service tries to make sure the garage is closed. Unfortunately, sometimes tilt sensors can be unreliable and contact sensors with moving doors can be hard to adjust (especially if a little snow gets trapped under the door).

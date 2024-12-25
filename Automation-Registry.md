@@ -16,7 +16,7 @@ public interface IAutomationRegistry
 ```
 At startup, the framework will look for all implementations and call the `Register` method exactly once. Only one implementation is required, but you could have multiple if you want to structure your code by area or other strategy. By injecting an `IAutomationFactory` and/or an `IAutomationBuilder` into your registry, you can create automations as described below. 
 
-Alternatively, you can write your own `IAutomation`, `IConditionalAutomation`, or `IDelayableAutomation` implementations and construct them in your registry. See [Tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial:-Creating-Automations) for more information on creating automations from scratch.
+Alternatively, you can write your own `IAutomation`, `IConditionalAutomation`, or `IDelayableAutomation` implementations and construct them in your registry. See [Tutorial](https://github.com/leosperry/ha-kafka-net/wiki/Tutorial-%E2%80%90-Creating-Automations) for more information on creating automations from scratch.
 
 # IRegistrar
 The registrar has several methods for registering your automations with overloads for registering single or multiple automations.
