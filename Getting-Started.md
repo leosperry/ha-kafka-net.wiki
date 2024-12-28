@@ -151,3 +151,4 @@ The example app provides a [`Dockerfile`](https://github.com/leosperry/ha-kafka-
 * Set up [Open Telemetry](https://github.com/leosperry/ha-kafka-net/wiki/Open-Telemetry-Instrumentation)
 * [Tips and Tricks](https://github.com/leosperry/ha-kafka-net/wiki/Tips-and-Tricks)
 * [Best Practices](https://github.com/leosperry/ha-kafka-net/wiki/Best-Practices)
+* Set up [unit and/or integration](https://github.com/leosperry/ha-kafka-net/wiki/Automated-Testing) tests.
