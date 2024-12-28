@@ -1,62 +1,54 @@
 `V11`
-> Note: Version 11 will introduce capabilities for integration testing using standard methodologies. It will support many more use cases. The `HaKafkaNet.TestHarness` NuGet package will be deprecated.
-
-`V10`
 
 With HaKafkaNet, tests are a first-class citizen. Depending on the method you use for creating your automations, there are two recommended approaches to automated testing.
 
-For clarity, I will define two types of testing.
-* Unit Testing - This means that your tests will test and verify the logic within a single class.
-* Component Testing - These tests will test/verify behavior across multiple classes.
+For clarity, I will define two types of test.
+* Unit Tests - A test that runs in memory and verifies the logic within a single class.
+* Integration Test - Also runs in memory, but verifies the entire stack, only mocking external dependencies. 
 
-If you implement one of the `IAutomation`, `IConditionalAutomation`, or `ISchedulableAutmation` interfaces directly as described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), Unit Testing is recommended.
+If you implement `IAutomation`, `IConditionalAutomation`, `ISchedulableAutmation` interface, or any of their generic counterparts, as described [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types), unit tests are recommended.
 
-If your automations are created via the `IAutomationRegistry` interface as describe [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry), component testing is the recommended approach. 
+If your automations are created via the `IAutomationRegistry` interface as describe [here](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry), integration tests are recommended. 
 
-# Unit Testing
+# Unit Tests
 There are no restrictions for unit testing your automations. HaKafkaNet has been designed with heavy use of interfaces. Choose any testing framework you are comfortable with. 
 
-# Component Testing - soon to be deprecated in favor of integration testing.
-With automations created by either the `IAutomationFactory` or `IAutomationBuilder`, unit testing is not as straight forward. For these automations, you will be passing callbacks into the framework where they will be executed. To help aid in these types of tests, a `TestHarness` has been created for you to use. It can be pulled into your test projet via [a separate nuget package](https://www.nuget.org/packages/HaKafkaNet.TestHarness). It works by accepting your `IAutomationRegistry` instance and provides a means of giving state changes to the framework. When the state is passed in, your automations will trigger with the same automation manager used internally by the framework. You can find an example of using the `TestHarness` [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs). The nuget package has only 2 dependencies. HaKafkaNet and [Moq](https://github.com/devlooped/moq).
+# Integration Tests
+If you are not familiar with in-memory integration tests, it is highly recommended to read [this documentation](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-9.0) from Microsoft as there are several steps needed to enable this type of testing.
 
-The `TestHarness` has several properties to help you 
-```csharp 
-    public Mock<IHaEntityProvider> EntityProvider { get; private set; }
-    public Mock<IHaApiProvider> ApiProvider { get; private set; }
-    public Mock<IHaStateCache> Cache { get; private set; }
-    public Mock<IHaServices> Services { get; private set; }
-    public IAutomationFactory Factory { get; private set; }
-    public IAutomationBuilder Builder { get; private set; }
-```
-`V10`
-The first 4 are [helper services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) that you would commonly pass into your registry. The last two will return you the real implementations of the factory and the builder.
-
-> Note: The test harness does not currently support generic automations added in Version 10.
-
-## Setting up Mocks
-The `TestHarness` constructor has an optional parameter for setting up what services will return. You can see it used in the [example tests](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/Automations/LightOnRegistryTests.cs) where "off" is passed in. The means that by default, any calls to any of the services which return state, will send back an object with "off" as the state.
-
-## Initialize
-You must call one of the `Initialize()` overloads. Through these overloads, you can pass in any number of automations an/or registries. You can also pass in an instance of your `ISystemMonitor`. This will allow you to test complex interactions.
-
-There are also a couple overloads for setting up generic method returns.
-
-```csharp 
-public void SetServiceGenericDefaults<T>(string state) where T : new()
-public void SetServiceGenericDefaults<T>(string state, T atttributes)
-```
-These are designed for when you are getting entities with strongly typed attributes. For example:
-```csharp 
-_entityProvider.GetEntityState<SunAttributes>("sun.sun")
+First, ensure that your `Program` class is visible to your test project either by making internals visible to your test project or adding this line of code to the end of your `Program.cs` file which changes your autogenerated `Program` class to have a public modifier.
+``` csharp
+public partial class Program { }
 ```
 
-## Send State
-Finally, for the "act" portion of your tests, you call one of the `SendSate()` overloads. This will cause the internal automation manager to trigger your automations exactly the same way as if they had come from the state manager which reads the Kafka Topic.
+Next, you need a test fixture. Reference [this example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/HaKafkanetFixture.cs) and create a fixture using a `WebApplicationFactory`. You must call the `ConfigureForIntegrationTests` method with an `IHaApiProvider` object. The example uses `Moq`, but you can use any mocking framework of choice. You can optionally pass an `IDistributedCache` implementation. An in-memory cache will be used if you do not provide one and should cover most scenarios.
 
-## System Monitor
-If you pass in an `ISystemMonitor` to your `Initialize()` method described above, the `UnhandledException` callback will trigger just like in your production instance. For testing the other to callbacks of the monitor, the test harness has 2 methods to help you.
-```csharp 
-public void RaiseStateHandlerInitialized()
-public void RaiseBadState(params BadEntityState[] badStates)
-```
+The example also sets the environment to "Test", and is recommended. You should add an "appsettings.Test.json" file to your application (not to the test project).
+
+> Note: integration tests will test your entire application, including anything registered in program.cs such as an open telemetry integration. You may not want logs from tests going to your logging infrastructure, or you might, but if you, you will want to configure them differently so that you can tell the difference between logs coming from your tests, and logs coming from your production environment.
+
+Finally, inject the fixture into your test class as demonstrated in the [smoke tests](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/IntegrationTests/SmokeTests.cs). 
+
+## Test Helper
+Most of the time when you write this kind of integration test, you are testing web endpoints. In those scenarios, you would use the fixture to create an `HttpClient`. In addition to providing a client which you can use to test HaKafkaNet endpoints (or your own endpoints), your fixture exposes a `TestHelper` class with several methods to enable Kafka integration tests specifically the `SendState` methods.
+
+### `SendState(HaEntityState state, int delay = default)`
+This method has 2 arguments. The first is the state that will trigger your automations. The second is the amount of time to delay before returning. 
+
+> In HaKafkaNet, all automations run asynchronously and in parallel on their own threads. The async tasks created by your automations are not awaited. This ensures that long running processes will not prevent other state changes from being handled. Because the threads are not awaited, you have no way of knowing exactly when they will complete, and as such, you must wait some time for them to complete. By default, the framework will wait 100ms. This number was chosen based on the authors environment.  Most of the time, your automations will complete in as little as 10ms. However, setting it this low leads to flappy tests. A hundred milliseconds should cover most situations. You can adjust this number up or down based on your infrastructure.
+
+### `SetDelay(int delay)`
+This sets the default delay used by both the `SendState` and `AdvanceTime` methods.
+
+### AdvanceTime(TimeSpan time, int delay = -1)
+Use this method to test any [delayable](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#idelayableautomation) automations. This includes any [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) automations. 
+> Note: The `TestHelper` also exposes the `FakeTimeProvider` which you can call directly. However, you will need to manually await a delay.
+
+### `HaEntityState Make(string entityId, string state, DateTimeOffset time = default)`
+Use this method to make state objects for use with the `SendState` methods. Several overloads are provided for creating strongly typed states.
+
+### `Func<string, CancellationToken, (HttpResponseMessage, HaEntityState?)> Api_GetEntity_Response(string state = "unknown")`
+This method and its overloads are designed specifically to aid mocking of `IHaApiProvider` when your automations rely on a call to get the state of an entity without using the cache. You can see an example of its use [here](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp.Tests/IntegrationTests/LightOnRegistryTests.cs).
+
+ 
 
