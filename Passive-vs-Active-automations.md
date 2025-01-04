@@ -8,7 +8,7 @@ When an automation is active, an `IAutomatinActivator` (internally used) can act
 2. It uses the latest state of those to use as a state change to trigger the automation.
 3. If no state can be found, an exception is thrown.
 
-Setting an automation to active causes the automation to be actively triggered:
+Setting an automation to active causes the automation to be actively triggered at the following times:
 
 1. At startup, after initialization
 2. If the automation is `IDelayableAutomation` (all conditional and schedulable) after a delayed execution
