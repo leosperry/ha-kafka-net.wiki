@@ -1,33 +1,37 @@
-When it comes to automations, there are a myriad ways you may want to schedule them. A lot of the time, your automations will respond to state changes immediately, and so little extra effort is needed. The schedule is "run right now". However, things are not always so straight forward. This page covers most of things you should consider when scheduling automations.
+`V11.1.3`
+
+When it comes to automations, there are a myriad ways you may want to schedule them. Often, your automations will respond to state changes immediately, and so the schedule is "run right now". However, things are not always so straight forward. This page covers the things you should consider when scheduling automations.
 
 # Pre-startup
-This is a brief precautionary topic. HaKafkaNet allows you to respond to events that occurred before starting via reading Kafka topics. When evaluating how your automations are scheduled, keep in mind that, if you are handling pre-startup events, extra care is needed. For example, if you told the automation to run X number of minutes after the state change, and you told your automation to handle pre-startup events, you may end up with unexpected flickering of lights or other devices.
+This is a brief precautionary topic. HaKafkaNet allows you to respond to events that occurred before startup via reading Kafka topics. If you are handling pre-startup events, extra care is needed. For example, you can tell the automation to run X number of minutes after a state change, and quite often this is what you want; it is the basis of [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) automations. However, you could end up with unexpected flickering of lights or other devices if you have too many durable automations affecting the same devices.
 
 # Regular schedules
-HaKafka was built specifically to handle state changes. Sometimes you may want to run automations on a regular schedule, for example: every day at 7am. HaKafkaNet does not handle this scenario directly; it responds to state changes. For this kind of schedule you have a few options. First, Home Assistant offers a few helper entities, specifically the "Schedule" helper and the "Times of the Day Sensor". You can set up these helpers in Home Assistant, and they will fire state changes that you can respond to.
-> Note: Future versions may add regularly scheduled automations. Requirements for such a system are being determined. 
+Sometimes you may want to run automations on a regular schedule, for example: every day at 7am. HaKafkaNet does not schedule things directly; it responds to Home Assistant states, and Home Assistant offers helper entities for tracking time, specifically the "Schedule", "Times of the Day Sensor", and "Date and/or Time" helpers. Per the [best practices](https://github.com/leosperry/ha-kafka-net/wiki/Best-Practices#thoughtful-design) you should use these helpers to make schedules. This also means that you can manage schedules via Home Assistant dashboards.
  
-> Note: the "Date and/or time" helper does not fire state changes at the appointed time. It acts more like a variable. Because it is set for a specific time and/or date, and does not change by itself, it won't change at the scheduled time, and therefore does not trigger a state change, which means it is not usually suitable for triggering automations. You can of course read the value of one of these helpers through the API. If the time and/or date of the sensor does change for any reason, then it will trigger a state change.
-
-Alternatively, if you want to handle schedules completely in code, consider using one of the many scheduling libraries out there such as [Coravel](https://docs.coravel.net/Scheduler/). If you choose that route, you can still inject the `IHaServices` interface from HaKafkaNet in your scheduled tasks.
-
-Another option is to take advantage of the fact that the `sun.sun` entity in Home Assistant sends state changes periodically throughout the day. You won't know exactly when it will run, but it will run several times throughout the day/night. You can then use this state change to check another value, _e.g. a "Date and/or time" helper_ and schedule something.
+> Note: the "Date and/or time" helper does not fire state changes at the appointed time. It acts more like a variable. HaKafkaNet typically responds to state changes, but the "Date and/or Time" helper does not change. When using one of these helpers, you must set the automation to be [Active](https://github.com/leosperry/ha-kafka-net/wiki/Passive-vs-Active-automations).
 
 # Delayed
-HaKafkaNet offers you 2 ways to schedule automations directly via either the `IConditionalAutomation` or the `ISchedulableAutomation` interfaces. For both of these cases, internally it uses a simple `Task.Delay()` mechanism. At most, automations like this will have 1 instance of a delay per instance of your automation.
-> Note: Per Microsoft documentation, the `Task.Delay()` method can only be delayed for a maximum of just over 49 days. Hopefully, that shouldn't be an issue for you. In cases like that, I would recommend using one of the helper entities above. If it is for a calendar integration, where events could be more spread out, you could potentially have something that runs on a schedule to check for events. 
+HaKafkaNet offers you 2 ways to schedule automations directly via either the `IConditionalAutomation` or the `ISchedulableAutomation` interfaces. For both of these cases, internally it uses a simple `Task.Delay()` mechanism. At most, you will have one instance of a delay per instance of your automation.
 
 # Time Delayed
-Often you want to do things like automatically turn off a light when it has been on for X minutes. For these scenarios, use the `IConditionalAutomation`.
+You may want to do things like automatically alert on a speaker if the back door has been open for more than 10 seconds. For these scenarios, use the `IConditionalAutomation`.
 > Note: The `IConditionalAutomation` interface does not create [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) automations, and is best for short, non-critical automations.
 
-# Specific Time
-When a state change contains information about when to schedule something, use the `ISchedulableAutomation` interface. 
-> Note: You can use this automation type to make delayed automations [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) by using the `LastUpdatedDate` property of an entity's state. The pre-built durable automations use this tactic.
+# Scheduled
+The `ISchedulableAutomation` interface allows you to schedule things to happen at specific times. This is the best option for things like:
+* turn off a light after it has been on for a while
+* alert you when the garage has been open for an hour
+* calendar integrations
+* take action every x days
+
+All [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations) automations are of this type.
 
 # Other scenarios.
-If none of the above options work for you, you could implement the `IDelayableAutomation` interface. This is the interface that both conditional and schedulable automations implement. It does come with it's own pitfalls. In this case, you can implement the abstract `DelayableAutomationBase` class. In order to register an automation of this type, you'll also need to provide a `DelayEvaluator<T>` to the Register method of the `IRegistrar` in your `IAutomationRegistry`
+If none of the above options work for you, you could implement the `IDelayableAutomation` interface. This is the interface that both conditional and schedulable automations implement. It does come with it's own pitfalls. In this case, you can implement the abstract `DelayableAutomationBase` class.
 
-Finally, your last option is to implement the `IAutomation` interface directly. You have the most freedom with this option, but none of the complexities of scheduling will be handled for you.
+You could also to implement the `IAutomation` interface directly. You have the most freedom with this option, but none of the complexities of scheduling will be handled for you.
+
+Finally, you could use an external library such as _Hang Fire_, _Quartz.net_ or _Coravel_, but integrating them with a Home Assistant dashboard would take significant effort.
+
 
 
