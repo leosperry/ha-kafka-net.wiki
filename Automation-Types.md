@@ -1,4 +1,4 @@
-`V10`
+`V11`
 
 There are two ways of creating automations. You can either use the [`IAutomationRegistry`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface or write individual automations. This page covers the later of those two methods. When writing individual automations, simply create a class and implement one of the supported interface options:
 
