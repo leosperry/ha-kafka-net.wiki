@@ -1,4 +1,4 @@
-`V9.2`
+`V11.1.3`
 
 This page details everything that happens when you call `StartHaKafkaNet()`. The following is a step by step of startup activities with expected behavior. During startup a collection of `IInitializationError` is created to hold onto any and all errors where possible. In the text below, if you see "error is saved" it means that it was added to this collection.
 
@@ -24,6 +24,7 @@ If you need asynchronous operations to happen at startup, implement the `IInitia
     - If a `Register` method throws an exception, the error is saved and the automations that are actually registered will depend on when the exception was thrown. Any automations registered with the `IRegistrar` prior to the exception being throw will be enabled.
     - Automation Keys are assigned
   - Any automation that implements the `IInitializeOnStartup` interface will have its `Initialize` method called. If any errors occur, they will be saved.
+  - Immediately following initialization, if the automation `IsActive`, it will be [activated](https://github.com/leosperry/ha-kafka-net/wiki/Passive-vs-Active-automations).
 * Finally, if any errors occurred, HaKafkaNet will attempt to notify you.
   - If no `ISystemMonitor` has been implemented, a persistent notification will be sent to Home Assistant.
   - Otherwise, all instances (you should have only 1) of `ISystemMonitor` will have their `InitializationFailure` method called.
