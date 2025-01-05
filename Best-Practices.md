@@ -1,3 +1,5 @@
+`11.1.3`
+
 This page has more tips and tricks the author has learned while building out his home. Target audience for this document is seasoned professionals and novice alike.
 
 # Folder Structure
@@ -31,34 +33,41 @@ I'm a huge fan of Clean Architecture. Therefore, I tend to structure my projects
 
 As you can see, you might have services and automations and registries living in the same folder that is room specific. 
 
-# Device Ids
-You'll find that you want to interact with a device/sensor throughout several files. Having one place to store your entity ids makes it easy to reuse them and not make typos in your automations. You can see above that I created this file in my `Models` folder. Here is a brief example of what yours might look like
+# Entity Ids
+Home Assistant uses a string to identify all entities. Keeping track of these strings can be tedious. To that end, a [Jinja2 template](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.jinja) has been provided. Copy the template into the [template tab](http://homeassistant.local:8123/developer-tools/template) of your developer tools in Home Assistant. Here is a snippet of what the output would look like:
 
 ``` csharp
-namespace MyHome.Prototype;
-
-public class Lights
-{
-    public const string
-        Light1 = "light.light1",
-        Light2 = "light.light2";
+public class Labels
+{ 
+    public const string Bedtimeoff = "bedtimeoff";
+    public const string OfficeSwitches = "office_switches";
+    public const string BasementLights = "basement_lights";
+    // ... more labels
 }
 
-public class Sensors
+public class Areas
+{  
+    public const string LivingRoom = "living_room"; 
+    public const string Kitchen = "kitchen"; 
+    public const string Bedroom = "bedroom"; 
+    public const string FrontRoom = "front_room"; 
+    // ... more areas
+}
+
+public class Binary_Sensor
+{  
+    public const string RemoteUi = "binary_sensor.remote_ui"; 
+    public const string MbrMotionGroup = "binary_sensor.mbr_motion_group"; 
+    // ... entities
+}
+
+public class ALL_THE_OTHER_DOMAINS_IN_YOUR_HOME
 {
-    public const string
-        BasementMotion = "binary_sensor.basement_motion",
-        FrontPorchMotion = "binary_sensor.front_porch_motion";
 }
 ```
-For example, in an automation, I may have a line that looks like this:
 
-```await _api.TurnOn(Lights.FrontPorch)```
-
-If you would like a fast way to get all the entities in your home, use the provided [jinja template](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.jinja)
-
-# SystemMonitor
-Home Assistant sends all entity states via Kafka. However, there are some things you might want to know from HA that are not specific to HA. Make sure to add the automations from [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml). Also checkout the [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs) for inspiration.
+# System Monitor
+Home Assistant sends all entity states via Kafka. However, there are some things you might want to know from HA that are not specific to entities. Make sure to add the automations from [`hakafkanet.yaml`](https://github.com/leosperry/ha-kafka-net/blob/main/infrastructure/hakafkanet.yaml). Also, checkout the [Example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/SystemMonitorExample.cs) for inspiration.
 
 # Automations
 While you can make powerful and reusable automations. I find most of the automations I write are created with the `IAutomationBuilder` in a room specific `IAutomationRegistry`. There are an infinite number of ways to structure your registries. However, this is the general pattern that I have settled on. As I've built out a few dozen automations, this seems the be the easiest way to maintain a registry.
@@ -70,15 +79,15 @@ namespace MyHome.Registries;
 
 public class ExampleRegistry : IAutomationRegistry
 {
-    readonly IAutomationFactory _factory;
-    readonly IAutomationBuilder _builder;
+    readonly IStartupHelpers _helpers;
     readonly IHaServices _services;
+    readonly ILogger<TemplateRegistry> _logger;
 
-    public ExampleRegistry(IAutomationFactory factory, IAutomationBuilder builder, IHaServices services)
+    public ExampleRegistry(IStartupHelpers startupHelpers, IHaServices service, ILogger<TemplateRegistry> logger)
     {
-        _factory = factory;
-        _builder = builder;
-        _services = services;
+        this._helpers = startupHelpers;
+        this._services = service;
+        this._logger = logger;
     }
 
     public void Register(IRegistrar reg)
@@ -90,30 +99,29 @@ public class ExampleRegistry : IAutomationRegistry
         );
     }
 
-    private IAutomationBase TurnOnLightWithMotion()
+    IAutomationBase TurnOnLightWithMotion()
     {
-        return _builder.CreateSimple()
+        return _helpers.Builder.CreateSimple<OnOff>()
             .WithName("Office lights on motion")
             .WithTriggers(Sensors.OfficeMotion)
-            .WithExecution(async (sc, ct) =>{
-                var motionState = sc.ToOnOff();
-                if (!motionState.New.Bad() && motionState.New.IsOn())
+            .WithExecution(async (sc, ct) => { // sc is state change. ct is cancellation token
+                if (!sc.New.Bad() && sc.New.IsOn())
                 {
-                    await _services.Api.TurnOn(Lights.OfficeLights);
+                    await _services.Api.TurnOn(Lights.OfficeLights, ct);
                 }
             })
             .Build();
     }
 
-    private IAutomationBase TurnOnLightAtSunset()
+    IAutomationBase TurnOnLightAtSunset()
     {
-        return _factory.SunSetAutomation(
+        return _helpers.Factory.SunSetAutomation(
             ct => _services.Api.TurnOn(Lights.FrontPorchLight)
         );
     }
 }
 ```
-A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types.
+A registry might contain a dozen automations. This structure makes it easy to see what is registered and quickly find what I'm looking for. It also allows for mix of different automation styles/types. A [template registry](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/TemplateRegistry.cs) is provided in the example app.
 
 > Note: This registry makes use of the `TryRegister` method that takes in multiple `Func` objects. It is a best practice to use this method to register automations. If one of the methods throws an exception, instead of raising the exception immediately, it will add the error to the collection of errors reported at startup if there are any. This way, if one automation is in a bad state, it will not prevent other automations in this registry to be registered.
 
