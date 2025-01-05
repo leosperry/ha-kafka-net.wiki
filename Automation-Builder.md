@@ -42,6 +42,12 @@ public interface IAutomationBuilder
     SunAutommationBuildingInfo CreateSunAutomation(SunEventType sunEvent, bool enabledAtStartup = true);
 }
 ```
+> See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for detailed descriptions of each type.
+
+There are also a handful of [prebuilt automations](https://github.com/leosperry/ha-kafka-net/blob/main/src/HaKafkaNet/Implementations/AutomationBuilder/PrebuiltExtensions.cs) you can create with the automation builder. Use these as inspiration for writing your own reusable automations. 
+
+
+
 At a minimum, to create an automation with the builder, 
 * Call one of the `Create` methods
 * Specify one or more triggers
@@ -64,24 +70,29 @@ Here is an example of creating a strongly-typed and durable automation.
 ```
 Notice that `ToOnOff()` did not need to be called because the state change is already typed appropriately.
 
+## Methods
 Below is a list of methods that extend various automation info objects returned by the builder. See [Automation Types](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types) for details of each type.
 
+### Methods for all automation types
+* Build - constructs the automation with all user specified settings. Must be called to use with the `IAutomationRegistrar` 
 * WithName - sets the name of the automation. If you do not specify a name, one will be created for you.
 * WithDescription - sets the optional description
-* WithMode - sets the mode of the automation
-* WithAdditionalEntitiesToTrack - Sets additional entities to track. See System Monitor for more details.
-* When - for use with Conditional automations
-* While - for use with Schedulable automations
-* For, ForMinutes, ForHours - specifies when a delayable automation should run after the When/While returns true
-* GetNextScheduled - For use with Schedulable automations. You should only use this method if not using the `While` and `For` methods. This method takes a lambda that takes the state change like the while method and should return a `DateTime` to specify when the automation should be scheduled
-* SetReschedulable - For use with schedulable automations
-* ShouldExecutePastEvents - For use with schedulable automations
-* ShouldContinueOnError - For use with delayable automations
-* MakeDurable - makes a schedulable automation use Durable timings
-* WithTimings - Sets the timings of an automation. Note this will override `MakeDurable` and vice versa
+* WithMode - sets the [mode](https://github.com/leosperry/ha-kafka-net/wiki/Parallelism-and-threads-in-automations) of the automation
+* MakeActive - sets an automation to [active](https://github.com/leosperry/ha-kafka-net/wiki/Passive-vs-Active-automations)
+* WithAdditionalEntitiesToTrack - Sets additional entities to track. See [System Monitor](https://github.com/leosperry/ha-kafka-net/wiki/System-Monitor) for more details.
+* WithTimings - Sets the [timings](https://github.com/leosperry/ha-kafka-net/wiki/Event-Timings) of an automation. Note this will override `MakeDurable` and vice versa
 * TriggerOnBadState - allows your automation to trigger if the state is "unknown" or "unavailable"
 
+### Methods for any Delayable Automation (Schedulable or Delayable)
+* For, ForMinutes, ForHours - specifies when a delayable automation should execute after the When/While returns true
+* ShouldContinueOnError - Tells the framework what to return from `ContinuesToBeTrue` if an unhandled exception is thrown by user code.
+* ShouldExecutePastEvents - Sets [ShouldExecutePastEvents](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#shouldexecutepastevents) 
 
+### Methods for Schedulable Automations
+* While - Takes a lambda that returns a `bool` and accepts a `HaEntityStateChange` and `CancellationToken`. Indicates if the automation should be scheduled.
+* GetNextScheduled - You should only use this method if not using the `While` and `For` methods. See [documentation](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#getnextscheduled) for details.
+* SetReschedulable - Sets [`IsReschedulable`](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Types#isreschedulable)
+* MakeDurable - makes an automation [durable](https://github.com/leosperry/ha-kafka-net/wiki/Durable-Automations)
 
-
-
+### Methods for Conditional Automations
+* When - Takes a lambda that returns a `bool` and accepts a `HaEntityStateChange` and `CancellationToken`. Indicates if the automation should be scheduled.
