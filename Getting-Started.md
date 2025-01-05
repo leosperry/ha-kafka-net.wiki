@@ -1,3 +1,5 @@
+`V11.1.3`
+
 HaKafkaNet is the coming together of 3 things: 
 * Home Assistant
 * Kafka
