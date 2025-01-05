@@ -1,4 +1,4 @@
-`V10`
+`V11`
 
 After [setting up your environment](https://github.com/leosperry/ha-kafka-net/wiki/Getting-Started), the easiest way to start making automations is to use the [IAutomationRegistry](https://github.com/leosperry/ha-kafka-net/wiki/Automation-Registry) interface.  See the [Template Registry](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/TemplateRegistry.cs) in the example project and [Helper Services](https://github.com/leosperry/ha-kafka-net/wiki/Helper-services) documentation for more details on objects used in this article.
 
@@ -83,6 +83,8 @@ public class MotionBehaviorTutorial : IAutomation
 
     public async Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
     {
+        if (stateChange.ToOnOff().New.IsOff()) return; // don't do anything if the motion is not detected
+
         var homeState = await _services.EntityProvider.GetPersonEntity("person.name", cancellationToken);
         var isHome = homeState?.IsHome() ?? false;
 
@@ -113,16 +115,14 @@ At startup, the framework will wrap your automation in a wrapper which will call
 
 ## Reusing custom built automations
 The above automation works great for single use automations. However, we may want to use this automation for other parts of our home. First, we need to decorate the class with the `ExcludeFromDiscovery` attribute. This will tell the discovery process to ignore it and not create a singleton. Next we need to prepare it to accept different entities. Here is the same class with the necessary modifications.
-```csharp 
-using HaKafkaNet;
-namespace MyHome.Dev;
 
-[ExcludeFromDiscovery]
-public class MotionBehaviorTuttorial : IAutomation, IAutomationMeta
+This example also modified to use the strongly typed automation features introduced in version 10. 
+```csharp 
+public class MotionBehaviorTutorial : IAutomation<OnOff>, IAutomationMeta
 {
     readonly string _motion, _light;
     readonly IHaServices _services;
-    public MotionBehaviorTuttorial(string motion, string light, IHaServices services)
+    public MotionBehaviorTutorial(string motion, string light, IHaServices services)
     {
         _motion = motion;
         _light = light;
@@ -131,16 +131,18 @@ public class MotionBehaviorTuttorial : IAutomation, IAutomationMeta
 
     public IEnumerable<string> TriggerEntityIds() => [_motion];
 
-    public async Task Execute(HaEntityStateChange stateChange, CancellationToken cancellationToken)
+    public async Task Execute(HaEntityStateChange<HaEntityState<OnOff, JsonElement>> stateChange, CancellationToken ct)
     {
-        var homeState = await _services.EntityProvider.GetEntityState("input_boolean.am_home", cancellationToken);
-        var isHome = homeState?.State == "on";
+        if (stateChange.New.IsOff()) return; // don't do anything if the motion is not detected
+
+        var homeState = await _services.EntityProvider.GetPersonEntity("person.name", ct);
+        var isHome = homeState?.IsHome() ?? false;
 
         if (isHome)
             await _services.Api.TurnOn(_light);
         else
             await _services.Api.NotifyGroupOrDevice(
-                "device_tracker.my_phone", $"Motion was detected by {_motion}", cancellationToken);
+                "device_tracker.my_phone", $"Motion was detected by {_motion}", cancellationToken: ct);
     }
 
     public AutomationMetaData GetMetaData() =>
