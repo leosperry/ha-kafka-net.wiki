@@ -1,3 +1,5 @@
+`V11.1.3`
+
 Working with multi-button scene controllers can be tedious. HaKafkaNet streamlines this process with a few built in methods and classes. The best way to interact with scene controllers is to create an `IAutomation` specifically for the scene controller. Create a class that implements this interface and update as described below:
 
 # TriggerEntityIds
@@ -52,18 +54,18 @@ From here, you have all the information you need to execute your automations. On
             _ => Task.CompletedTask
         };
 ```
-# Complete Example
-Here is the whole class put together.
-```csharp
-public class SceneControllerAutomation : IAutomation
-{
-    public Task Execute(HaEntityStateChange stateChange, CancellationToken ct)
-    {
-        var sceneState = stateChange.ToSceneControllerEvent();
-        if (!sceneState.New.StateAndLastUpdatedWithin1Second()) return Task.CompletedTask;
+# Example `IAutomation_SceneController`
+The `IAutomation_SceneController` interface makes it even easier. It takes advantage of the strongly typed automations introduced in version 10 so that you don't need to call `ToSceneControllerEvent()`. Here is the complete [example](https://github.com/leosperry/ha-kafka-net/blob/main/example/HaKafkaNet.ExampleApp/Automations/SceneControllerAutomation.cs).
 
-        var btn = sceneState.EntityId.Last();
-        var key = sceneState.New.Attributes?.GetKeyPress();
+```csharp
+public class SceneControllerAutomation : IAutomation_SceneController
+{
+    public Task Execute(HaEntityStateChange<HaEntityState<DateTime?, SceneControllerEvent>> stateChange, CancellationToken ct)
+    {
+        if (!stateChange.New.StateAndLastUpdatedWithin1Second()) return Task.CompletedTask;
+
+        var btn = stateChange.EntityId.Last();
+        var key = stateChange.New.Attributes?.GetKeyPress();
 
         return (btn, key) switch
         {
@@ -76,7 +78,7 @@ public class SceneControllerAutomation : IAutomation
 
     // implement and await as needed
 
-    private Task HandleKey3or4DoublePressed() => Task.CompletedTask;
+    private Task HandleKey3or4DoublePressed() => Task.CompletedTask; 
 
     private Task HandleKey2Pressed() => Task.CompletedTask;
 
