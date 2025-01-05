@@ -1,3 +1,5 @@
+`V11.1.3`
+
 The automation builder provides methods for quickly writing automations. To use the automation builder, inject an `IAutomationBuilder` or `IStartupHelpers` (which has a `Builder` property) into any `IAutomationRegistry`. Here is a brief example.
 
 ``` csharp
